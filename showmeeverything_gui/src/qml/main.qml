@@ -1,4 +1,5 @@
-import Qt.labs.platform 1.1
+import QtCore
+import QtQuick.Dialogs
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
@@ -320,9 +321,9 @@ ApplicationWindow {
 
         title: "Save Output"
         folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
-        fileMode: FileDialog.SaveFile // This makes it a "Save As" dialog
+        fileMode: FileDialog.Save // This makes it a "Save As" dialog
         onAccepted: {
-            searchBackend.saveToFile(fileDialog.selectedFile.toString())
+            searchBackend.saveToFile(fileDialog.file.toString())
         }
     }
 
