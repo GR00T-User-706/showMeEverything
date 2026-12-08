@@ -49,7 +49,17 @@ SearchBackend::SearchBackend(QObject* parent)
     << "--boot" << "-B" << "boot" << "B"
     << "--lib" << "-L" << "lib" << "L"
     << "--bin" << "bin"
-    << "--sbin" << "sbin";
+    << "--sbin" << "sbin"
+
+    << "--not-installed" << "-n" << "not-installed" << "n"
+    << "--environment" << "--env" << "-e" << "environment" << "env" << "e"
+    << "--prefix" << "-t" << "prefix" << "t"
+    << "--less" << "less"
+    << "--sort" << "sort"
+    << "--glob" << "glob"
+    << "--type" << "type"
+    << "--full-help" << "full-help"
+    << "-v" << "--version" << "version";
 }
 void SearchBackend::runSearch(const QString& args)
 {
@@ -86,6 +96,16 @@ void SearchBackend::runSearch(const QString& args)
     };
     if (!argList.isEmpty() && aliases.contains(argList.first()))
         argList[0] = aliases.value(argList.first());
+
+    // Enforce the allowlist on every flag token; tokens after "--" are search terms.
+    for (int i = 0; i < argList.size(); ++i) {
+        if (argList.at(i) == "--")
+            break;
+        if (argList.at(i).startsWith('-') && !m_allowedArgs.contains(argList.at(i))) {
+            appendOutput("Error: flag not allowed by this GUI: " + argList.at(i) + "\nUse --help for available flags\n");
+            return;
+        }
+    }
 
     if (m_process && m_running) {
         m_process->terminate();
