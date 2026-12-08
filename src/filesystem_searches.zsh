@@ -10,13 +10,13 @@ search_home_directory() {
 
     if [ "$exclude_dotfiles" = true ]; then
         if [ "$REGEX" -eq 1 ]; then
-            find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type f 2>/dev/null | sme_grep "$1" | sme_sort
+            find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type f 2>/dev/null | sme_filter "$1" | sme_sort
         else
             find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -iname "*$1*" 2>/dev/null | sme_sort
         fi
     else
         if [ "$REGEX" -eq 1 ]; then
-            find "$HOME" -not -path "$exclude_dirs/*" -type f 2>/dev/null | sme_grep "$1" | sme_sort
+            find "$HOME" -not -path "$exclude_dirs/*" -type f 2>/dev/null | sme_filter "$1" | sme_sort
         else
             find "$HOME" -not -path "$exclude_dirs/*" -iname "*$1*" 2>/dev/null | sme_sort
         fi
@@ -33,18 +33,22 @@ search_system_dirs() {
         [ -d "$d" ] || continue
 
         if [ "$REGEX" -eq 1 ]; then
-            find "$d" -type f 2>/dev/null | sme_grep "$1" | sme_sort
+            find "$d" -type f 2>/dev/null | sme_filter "$1" | sme_sort
         else
             find "$d" -iname "*$1*" 2>/dev/null | sme_sort
         fi
     done
 }
 search_usr() {
-    local info="Searching /dir for $1..."
+    local info="Searching /usr for $1..."
     header0 "$info"
 
     [ -d /usr ] || return
-    find /usr -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /usr "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /usr "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_etc() {
@@ -52,7 +56,11 @@ search_etc() {
     header0 "$info"
 
     [ -d /etc ] || return
-    find /etc -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /etc "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /etc "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_sys() {
@@ -60,7 +68,11 @@ search_sys() {
     header0 "$info"
 
     [ -d /sys ] || return
-    find /sys -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /sys "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /sys "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_var() {
@@ -68,7 +80,11 @@ search_var() {
     header0 "$info"
 
     [ -d /var ] || return
-    find /var -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /var "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /var "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_opt() {
@@ -76,33 +92,53 @@ search_opt() {
     header0 "$info"
 
     [ -d /opt ] || return
-    find /opt -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /opt "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /opt "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_boot() {
     local info="Searching /boot for $1..."
     header0 "$info"
     [ -d /boot ] || return
-    find /boot -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /boot "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /boot "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_lib() {
     local info="Searching /lib for $1..."
     header0 "$info"
     [ -d /lib ] || return
-    find /lib -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /lib "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /lib "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_bin() {
     local info="Searching /bin for $1..."
     header0 "$info"
     [ -d /bin ] || return
-    find /bin -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /bin "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /bin "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
 
 search_sbin() {
     local info="Searching /sbin for $1..."
     header0 "$info"
     [ -d /sbin ] || return
-    find /sbin -iname "*$1*" "${EXCLUDES[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    if [ "$REGEX" -eq 1 ]; then
+        find /sbin "${EXCLUDES[@]}" 2>/dev/null | sme_filter "$1" | sme_sort
+    else
+        find /sbin "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_sort
+    fi
 }
