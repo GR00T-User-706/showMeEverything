@@ -117,7 +117,11 @@ void SearchBackend::runSearch(const QString& args)
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert("SMECLI_GUI_MODE", "1");
     m_process->setProcessEnvironment(env);
-    m_process->setProgram("showMeEverything");
+    // The CLI backend is configurable via SME_GUI_CLI; default to the zsh CLI.
+    QString program = qEnvironmentVariable("SME_GUI_CLI");
+    if (program.isEmpty())
+        program = "showMeEverything";
+    m_process->setProgram(program);
     m_process->setArguments(argList);
 
     connect(m_process, &QProcess::readyReadStandardOutput, this,
