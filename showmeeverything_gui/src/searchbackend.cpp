@@ -126,6 +126,8 @@ void SearchBackend::runSearch(const QString& args)
 
     connect(m_process, &QProcess::readyReadStandardOutput, this,
         &SearchBackend::onReadyReadStandardOutput);
+    connect(m_process, &QProcess::readyReadStandardError, this,
+        &SearchBackend::onReadyReadStandardError);
     connect(m_process,
         QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
         &SearchBackend::onProcessFinished);
@@ -165,6 +167,15 @@ void SearchBackend::onReadyReadStandardOutput()
         // Also accumulate full output for save/copy
         m_output += data;
         emit outputChanged();
+    }
+}
+void SearchBackend::onReadyReadStandardError()
+{
+    if (m_process) {
+        QString data = QString::fromUtf8(m_process->readAllStandardError());
+        m_output += data;
+        emit outputChanged();
+        emit outputLine(data);
     }
 }
 void SearchBackend::appendOutput(const QString& text)
