@@ -71,7 +71,19 @@ ApplicationWindow {
         "lib": "--lib",
         "L": "--lib",
         "bin": "--bin",
-        "sbin": "--sbin"
+        "sbin": "--sbin",
+        "not-installed": "--not-installed",
+        "n": "--not-installed",
+        "environment": "--environment",
+        "env": "--environment",
+        "e": "--environment",
+        "prefix": "--prefix",
+        "t": "--prefix",
+        "type": "--type",
+        "less": "--less",
+        "sort": "--sort",
+        "pipe": "--pipe",
+        "glob": "--glob"
     })
 
     // Helper functions
