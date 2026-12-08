@@ -117,4 +117,7 @@ EOF
 
     install -Dm644 "$repo_dir/LICENSE" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    install -Dm644 "$repo_dir/man/smecli.1" \
+        "$pkgdir/usr/share/man/man1/smecli.1"
 }
