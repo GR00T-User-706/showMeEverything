@@ -54,17 +54,17 @@ def main(argv=None):
     flag_argv=argv[:argv.index('--')] if '--' in argv else argv
     broad={'--ALL','-A','--all','--system','-R'}
     if sum(x in flag_argv for x in broad)>1:
-        print('WARNING: conflicting flags detected: ALL|all|system are mutually exclusive.'); return 1
+        print('WARNING: conflicting flags detected: ALL|all|system are mutually exclusive.',file=sys.stderr); return 1
     sme_types=args.type or 'f'
     if not re.fullmatch(r'[bcdflpsD]+(,[bcdflpsD]+)*',sme_types):
         print("smecli2: invalid --type value '%s' (allowed letters: b c d p f l s D, comma-separated)"%sme_types,file=sys.stderr); return 1
     config.SME_TYPES=sme_types
     actions=action_names(argv)
     if not actions:
-        print('smecli2: No search flags given'); print('smecli2: for more information try [smecli2 --help]'); return 1
+        print('smecli2: No search flags given',file=sys.stderr); print('smecli2: for more information try [smecli2 --help]',file=sys.stderr); return 1
     config.PIPE_MODE=args.pipe; config.COLOR_MODE=not args.pipe; config.REGEX=not args.glob; config.SORT_MODE=args.sort; config.EXCLUDE_DOTFILES=args.exclude_dotfiles
     terms=list(args.search_terms)+list(unknown)
-    try: emit(actions,terms,args.less)
+    try: emit(actions,terms,args.less and not args.pipe)
     except BrokenPipeError: return 0
     except Exception as exc: print('smecli2: '+str(exc),file=sys.stderr); return 1
     from .package_manager_searches.backend import diagnostics
