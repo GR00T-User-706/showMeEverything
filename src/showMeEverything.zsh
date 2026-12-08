@@ -285,8 +285,8 @@ smecli() {
     if { [ "$has_ALL" = true ] && [ "$has_all" = true ]; } || \
        { [ "$has_ALL" = true ] && [ "$has_system" = true ]; } || \
        { [  "$has_all" = true ] && [ "$has_system" = true ]; }; then
-        echo "WARNING: conflicting flags detected: ALL|all|system are mutually exclusive."
-        echo "$0: For more info try [$0 --help]: returning. with exit code 1"
+        echo "WARNING: conflicting flags detected: ALL|all|system are mutually exclusive." >&2
+        echo "$0: For more info try [$0 --help]: returning. with exit code 1" >&2
         return 1
     fi
     if [ "$has_ALL" = true ] || [ "$has_all" = true ]; then
@@ -296,7 +296,7 @@ smecli() {
                     # allowed (part of ALL/all)
                     ;;
                 *)
-                    echo "$0: when using ALL/all, only --less, --sort, --pipe, --glob, --excludeDotFiles, --type are allowed alongside"
+                    echo "$0: when using ALL/all, only --less, --sort, --pipe, --glob, --excludeDotFiles, --type are allowed alongside" >&2
                     return 1
                     ;;
             esac
@@ -308,7 +308,7 @@ smecli() {
     #=========================================================#
 
     if [ "$help_requested" = true ]; then
-        if [ "$use_less" = true ]; then
+        if [ "$use_less" = true ] && [ "$PIPE_MODE" -eq 0 ]; then
             show_help | less -R
         else
             show_help
@@ -317,8 +317,8 @@ smecli() {
     fi
 
     [ ${#actions[@]} -eq 0 ] && {
-        echo "$0: No search flags given"
-        echo "$0: for more information try [$0 --help]"
+        echo "$0: No search flags given" >&2
+        echo "$0: for more information try [$0 --help]" >&2
         return 1
     }
 
@@ -340,7 +340,7 @@ smecli() {
     rm -f -- "$SME_PACKAGE_ERROR_MARKER"
     #=========================================================#
 
-    if [ "$use_less" = true ]; then
+    if [ "$use_less" = true ] && [ "$PIPE_MODE" -eq 0 ]; then
         {
             for term in "${terms_to_search[@]}"; do
                 for fn in "${actions[@]}"; do
