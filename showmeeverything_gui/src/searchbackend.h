@@ -38,6 +38,7 @@ signals:
 private slots:
     void onProcessFinished(int exitCode, QProcess::ExitStatus exitStatus);
     void onReadyReadStandardOutput();
+    void onReadyReadStandardError();
 
 private:
     void appendOutput(const QString& text);
