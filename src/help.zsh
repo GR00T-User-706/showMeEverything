@@ -37,8 +37,10 @@ OUTPUT OPTIONS:
       Sort search results alphabetically, case-insensitive.
 
   --pipe
-      Machine-friendly output:
-      disables ANSI color, headers, and footer. Package backend errors are logged silently in pipe mode.
+      True machine-parseable output: stdout carries result lines only.
+      ANSI color, headers, and footer are disabled, --less is ignored,
+      and all warnings/diagnostics go to stderr. Package backend errors
+      are logged silently in pipe mode.
 
   --glob
       Use literal/glob-style matching instead of regex mode.
