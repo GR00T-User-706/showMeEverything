@@ -19,29 +19,6 @@ source "$SME_MODULE_DIR/filesystem_searches.zsh"
 source "$SME_MODULE_DIR/help.zsh"
 source "$SME_MODULE_DIR/termux_searches.zsh"
 
-sme_grep() {
-    local gropts=(-i)
-    # Regex mode vs glob/literal mode
-    if  [ "$REGEX" = 1 ]; then
-        gropts+=(-E)
-    else
-        gropts+=(-F)
-    fi
-
-    # blank pattern = match everything
-    local pattern="${1:-}"
-
-    # output mode only controls color
-    if [ "$PIPE_MODE" = 0 ] && [ "$COLOR_MODE" = 1 ] ; then
-        grep "${gropts[@]}" --color=always -- "$pattern"
-    elif  [ "$PIPE_MODE" = 1 ] && [ "$COLOR_MODE" = 0 ]; then
-        grep "${gropts[@]}" --color=never -- "$pattern"
-    else
-        echo "${RED}FATAL${NC}: invalid PIPE_MODE/COLOR_MODE state" >&2
-        exit 2
-    fi
-}
-
 sme_sort() {
     if [ "$SORT_MODE" = 1 ]; then
         sort -f
@@ -49,6 +26,90 @@ sme_sort() {
         cat
     fi
 }
+
+# Filter stdin line-by-line. $1 = negate(0/1), $2 = pattern clause.
+sme_clause() {
+    local neg="$1"
+    local gropts=(-i)
+    if  [ "$REGEX" = 1 ]; then
+        gropts+=(-E)
+    else
+        gropts+=(-F)
+    fi
+    if [ "$PIPE_MODE" = 0 ] && [ "$COLOR_MODE" = 1 ] ; then
+        gropts+=(--color=always)
+    elif  [ "$PIPE_MODE" = 1 ] && [ "$COLOR_MODE" = 0 ]; then
+        gropts+=(--color=never)
+    else
+        echo "${RED}FATAL${NC}: invalid PIPE_MODE/COLOR_MODE state" >&2
+        exit 2
+    fi
+    if [ "$neg" = 1 ]; then
+        grep "${gropts[@]}" -v -- "$2"
+    else
+        grep "${gropts[@]}" -- "$2"
+    fi
+}
+
+# Filter stdin against a full pattern supporting the combinators
+# AND, AND NOT, OR (case-insensitive, whitespace-delimited).
+# AND/AND NOT bind tighter than OR; evaluation is left to right.
+sme_filter() {
+    local pattern="${1:-}"
+    local lp="${pattern:l}"
+    if [[ "$lp" != *" and "* && "$lp" != *" or "* ]]; then
+        sme_clause 0 "$pattern"
+        return
+    fi
+    local tmp
+    tmp="$(mktemp "${TMPDIR:-/tmp}/sme-filter.XXXXXX")" || { sme_clause 0 "$pattern"; return; }
+    cat > "$tmp"
+    local -a toks
+    toks=("${(@f)$(printf '%s' "$pattern" | sed -E 's/([[:space:]]+(AND[[:space:]]+NOT|AND|OR)[[:space:]]+)/\n\1\n/gI')}")")
+    local -a alts=()
+    local cur="" t tl last_op=""
+    for t in "${toks[@]}"; do
+        t="${t#"${t%%[![:space:]]*}"}"
+        t="${t%"${t##*[![:space:]]}"}"
+        [ -z "$t" ] && continue
+        tl="${t:l}"
+        if [[ "$tl" == "and" || "$tl" == "and not" || "$tl" == "or" ]]; then
+            last_op="$tl"
+            continue
+        fi
+        local neg=0
+        [ "$last_op" = "and not" ] && neg=1
+        cur+="${cur:+$'\n'}${neg}${t}"
+        if [ "$last_op" = "or" ]; then
+            alts+=("$cur")
+            cur=""
+        fi
+        last_op=""
+    done
+    [ -n "$cur" ] && alts+=("$cur")
+    local out="$tmp.out"
+    : > "$out"
+    local a it neg clause result
+    for a in "${alts[@]}"; do
+        result="$tmp.alt"
+        local first=1
+        for it in "${(@f)a}"; do
+            neg="${it:0:1}"
+            clause="${it:1}"
+            if [ "$first" = 1 ]; then
+                sme_clause "$neg" "$clause" < "$tmp" > "$result"
+                first=0
+            else
+                sme_clause "$neg" "$clause" < "$result" > "$result.2"
+                mv "$result.2" "$result"
+            fi
+        done
+        cat "$result" >> "$out"
+    done
+    awk '!seen[$0]++' "$out"
+    rm -f -- "$tmp" "$tmp.out" "$tmp.alt" "$tmp.alt.2"
+}
+
 
 
 #header and footer functions for global use
