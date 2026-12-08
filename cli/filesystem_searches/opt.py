@@ -1,7 +1,7 @@
 import os
 from ..output.filtering import filter_results
+from .common import walk_entries,type_ok
 def search_opt(pattern=''):
     if not os.path.isdir('/opt'): return
-    for d,dirs,files in os.walk('/opt'):
-        dirs[:]=[x for x in dirs if x!='.cache']
-        for n in files: yield from filter_results([os.path.join(d,n)],pattern)
+    for p in walk_entries('/opt'):
+        if type_ok(p): yield from filter_results([p],pattern)
