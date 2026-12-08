@@ -43,6 +43,9 @@ data_files:
     source: packaging/smecli2
     perm: '755'
 
+  share/man/man1/smecli.1:
+    source: man/smecli.1
+
   lib/python3.14/site-packages/cli:
     source: cli
     source_recurse: true
