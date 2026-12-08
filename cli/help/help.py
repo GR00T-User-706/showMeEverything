@@ -15,7 +15,10 @@ HELP:
 OUTPUT OPTIONS:
   --less                 Internal interactive pager.
   --sort                 Sort results alphabetically, case-insensitive.
-  --pipe                 Machine-friendly output: disables color, headers, footer. Backend errors are logged silently.
+  --pipe                 True machine-parseable output: stdout carries result
+                         lines only. Disables color, headers, footer; ignores
+                         --less; warnings/diagnostics go to stderr. Backend
+                         errors are logged silently.
   --glob                 Literal/fixed-string matching.
   --type LETTERS         find -type letters to search: b c d p f l s D,
                          comma-separated (e.g. --type d, --type f,d).
@@ -106,8 +109,9 @@ OUTPUT OPTIONS:
       Sort search results alphabetically, case-insensitive.
 
   --pipe
-      Machine-friendly output:
-      disables ANSI color, headers, and footer. Package-manager stderr and failures
+      True machine-parseable output: stdout carries result lines only.
+      Disables ANSI color, headers, and footer, ignores --less, and sends
+      all warnings/diagnostics to stderr. Package-manager stderr and failures
       are written to the persistent error log without printing diagnostics.
 
   --glob
