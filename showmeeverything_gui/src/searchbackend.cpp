@@ -92,7 +92,12 @@ void SearchBackend::runSearch(const QString& args)
         {"usr", "--usr"}, {"U", "--usr"}, {"etc", "--etc"}, {"E", "--etc"},
         {"var", "--var"}, {"V", "--var"}, {"opt", "--opt"}, {"O", "--opt"},
         {"boot", "--boot"}, {"B", "--boot"}, {"lib", "--lib"}, {"L", "--lib"},
-        {"bin", "--bin"}, {"sbin", "--sbin"}
+        {"bin", "--bin"}, {"sbin", "--sbin"},
+        {"not-installed", "--not-installed"}, {"n", "--not-installed"},
+        {"environment", "--environment"}, {"env", "--environment"}, {"e", "--environment"},
+        {"prefix", "--prefix"}, {"t", "--prefix"},
+        {"type", "--type"}, {"less", "--less"}, {"sort", "--sort"},
+        {"pipe", "--pipe"}, {"glob", "--glob"}
     };
     if (!argList.isEmpty() && aliases.contains(argList.first()))
         argList[0] = aliases.value(argList.first());
