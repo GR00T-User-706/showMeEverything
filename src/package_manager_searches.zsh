@@ -66,15 +66,13 @@ sme_pm_run() {
             }
 
             #--------not installed----------#
-            pacman_search_not_installed() (
-                local PIPE_MODE=1
-                local COLOR_MODE=0
+            pacman_search_not_installed() {
                 local info="Searching Pacman for packages not installed: $1..."
                 header0 "$info"
                 comm -23 \
-                    <(sme_pm_run pacman not_installed_available "$1" pacman -Slq | sme_grep "$1" | sme_sort | sort -u) \
-                    <(sme_pm_run pacman not_installed_installed "$1" pacman -Qq | sort -u) | sme_sort
-            )
+                    <(sme_pm_run pacman not_installed_available "$1" pacman -Slq | sort -u) \
+                    <(sme_pm_run pacman not_installed_installed "$1" pacman -Qq | sort -u) | sme_grep "$1" | sme_sort
+            }
 
             # --------- files DB ---------- #
             pacman_files_db_search() {
@@ -113,8 +111,8 @@ sme_pm_run() {
                 local info="Searching APT for packages not installed: $1..."
                 header0 "$info"
                 comm -23 \
-                    <(sme_pm_run apt not_installed_available "$1" apt-cache pkgnames | sme_grep "$1" | sme_sort | sort -u) \
-                    <(sme_pm_run apt not_installed_installed "$1" dpkg-query -W -f='${binary:Package}\n' | sort -u) | sme_sort
+                    <(sme_pm_run apt not_installed_available "$1" apt-cache pkgnames | sort -u) \
+                    <(sme_pm_run apt not_installed_installed "$1" dpkg-query -W -f='${binary:Package}\n' | sort -u) | sme_grep "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
@@ -150,8 +148,8 @@ sme_pm_run() {
                 local info="Searching DNF for packages not installed: $1..."
                 header0 "$info"
                 comm -23 \
-                    <(sme_pm_run dnf not_installed_available "$1" dnf list available | awk 'NR > 1 {print $1}' | sed 's/\.[^.[:space:]]*$//' | sme_grep "$1" | sme_sort | sort -u) \
-                    <(sme_pm_run dnf not_installed_installed "$1" dnf list installed | awk 'NR > 1 {print $1}' | sed 's/\.[^.[:space:]]*$//' | sort -u) | sme_sort
+                    <(sme_pm_run dnf not_installed_available "$1" dnf list available | awk 'NR > 1 {print $1}' | sed 's/\.[^.[:space:]]*$//' | sort -u) \
+                    <(sme_pm_run dnf not_installed_installed "$1" dnf list installed | awk 'NR > 1 {print $1}' | sed 's/\.[^.[:space:]]*$//' | sort -u) | sme_grep "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
@@ -187,8 +185,8 @@ sme_pm_run() {
                 local info="Searching Zypper for packages not installed: $1..."
                 header0 "$info"
                 comm -23 \
-                    <(sme_pm_run zypper not_installed_available "$1" zypper search | awk 'NR > 4 {print $3}' | sme_grep "$1" | sme_sort | sort -u) \
-                    <(sme_pm_run zypper not_installed_installed "$1" rpm -qa --qf '%{NAME}\n' | sort -u) | sme_sort
+                    <(sme_pm_run zypper not_installed_available "$1" zypper search | awk 'NR > 4 {print $3}' | sort -u) \
+                    <(sme_pm_run zypper not_installed_installed "$1" rpm -qa --qf '%{NAME}\n' | sort -u) | sme_grep "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
@@ -224,8 +222,8 @@ sme_pm_run() {
                 local info="Searching APK for packages not installed: $1..."
                 header0 "$info"
                 comm -23 \
-                    <(sme_pm_run apk not_installed_available "$1" apk search | sed 's/-[0-9].*$//' | sme_grep "$1" | sme_sort | sort -u) \
-                    <(sme_pm_run apk not_installed_installed "$1" apk info | sort -u) | sme_sort
+                    <(sme_pm_run apk not_installed_available "$1" apk search | sed 's/-[0-9].*$//' | sort -u) \
+                    <(sme_pm_run apk not_installed_installed "$1" apk info | sort -u) | sme_grep "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
