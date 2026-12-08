@@ -46,6 +46,10 @@ OUTPUT OPTIONS:
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
 
+  --type LETTERS
+      find -type letters to search for: b c d p f l s D,
+      comma-separated (e.g. --type d or --type f,d). Default: f.
+
   -v, --version
       Print SME version/signature.
 
@@ -209,6 +213,13 @@ COMMON USE:
 
   Exclude dotfiles from HOME searches:
     smecli --home config --excludeDotFiles
+
+PATTERN COMBINATORS:
+  A search term may combine sub-patterns with AND, AND NOT, and OR
+  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
+  than OR; evaluation is left to right.
+    smecli --home "conf AND NOT backup"
+    smecli --path "bin OR sbin"
 
 NOTES:
   - Regex mode is enabled by default.
