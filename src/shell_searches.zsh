@@ -12,9 +12,9 @@ search_path() {
         [ -d "$dir" ] || continue
 
         if [ "$REGEX" -eq 1 ]; then
-            find "$dir" "${EXCLUDES[@]}" -type f 2>/dev/null | sme_filter "$1" | sme_sort
+            find "$dir" "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$dir" "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_filter "$1" | sme_sort
+            find "$dir" "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
         fi
     done < <(printf '%s\n' "$PATH" | tr ':' '\n')
 }
