@@ -73,4 +73,4 @@ def main(argv=None):
         print(f'Package-manager errors were logged to: {error_log}', file=sys.stderr)
     return 0
 
-if __name__=='__main__': main()
+if __name__=='__main__': sys.exit(main())
