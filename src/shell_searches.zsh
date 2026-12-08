@@ -12,9 +12,9 @@ search_path() {
         [ -d "$dir" ] || continue
 
         if [ "$REGEX" -eq 1 ]; then
-            find "$dir" "${EXCLUDES[@]}" -type f 2>/dev/null | sme_grep "$1" | sme_sort
+            find "$dir" "${EXCLUDES[@]}" -type f 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$dir" "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_grep "$1" | sme_sort
+            find "$dir" "${EXCLUDES[@]}" -iname "*$1*" 2>/dev/null | sme_filter "$1" | sme_sort
         fi
     done < <(printf '%s\n' "$PATH" | tr ':' '\n')
 }
@@ -24,9 +24,9 @@ search_loaded_commands() {
     header0 "$info"
 
     if [ "$current_shell" = "zsh" ]; then
-        eval 'print -rl -- ${(k)commands}' | sme_grep "$1" | sme_sort
+        eval 'print -rl -- ${(k)commands}' | sme_filter "$1" | sme_sort
     elif [ "$current_shell" = "bash" ]; then
-        compgen -c | sme_grep "$1" | sme_sort
+        compgen -c | sme_filter "$1" | sme_sort
     fi
 }
 
@@ -35,9 +35,9 @@ search_builtins() {
     header0 "$info"
 
     if [ "$current_shell" = "zsh" ]; then
-        eval 'print -rl -- ${(k)builtins}' | sme_grep "$1" | sme_sort
+        eval 'print -rl -- ${(k)builtins}' | sme_filter "$1" | sme_sort
     elif [ "$current_shell" = "bash" ]; then
-        compgen -b | sme_grep "$1" | sme_sort
+        compgen -b | sme_filter "$1" | sme_sort
     fi
 }
 
@@ -46,16 +46,16 @@ search_shell_functions() {
     header0 "$info"
 
     if [ "$current_shell" = "zsh" ]; then
-        eval 'print -rl -- ${(k)functions}' | sme_grep "$1" | sme_sort
+        eval 'print -rl -- ${(k)functions}' | sme_filter "$1" | sme_sort
     elif [ "$current_shell" = "bash" ]; then
-        compgen -A function | sme_grep "$1" | sme_sort
+        compgen -A function | sme_filter "$1" | sme_sort
     fi
 }
 
 search_aliases() {
     local info="Searching shell aliases for $1..."
     header0 "$info"
-    alias | sme_grep "$1" | sme_sort
+    alias | sme_filter "$1" | sme_sort
 }
 
 search_manpages() {
@@ -64,9 +64,9 @@ search_manpages() {
 
     if command -v apropos >/dev/null 2>&1; then
         if [ -z "$1" ]; then
-            apropos . 2>/dev/null | sme_grep "$1" | sme_sort
+            apropos . 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            apropos "$1" 2>/dev/null | sme_grep "$1" | sme_sort
+            apropos "$1" 2>/dev/null | sme_filter "$1" | sme_sort
         fi
     fi
 }
@@ -76,14 +76,14 @@ search_systemd_units() {
     header0 "$info"
 
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl list-unit-files 2>/dev/null | sme_grep "$1" | sme_sort
+        systemctl list-unit-files 2>/dev/null | sme_filter "$1" | sme_sort
     fi
 }
 
 search_running_processes() {
     local info="Searching running processes for $1..."
     header0 "$info"
-    ps aux 2>/dev/null | sme_grep "$1" | sme_sort
+    ps aux 2>/dev/null | sme_filter "$1" | sme_sort
 }
 
 loaded_kernel_modules() {
@@ -91,6 +91,6 @@ loaded_kernel_modules() {
     header0 "$info"
 
     if command -v lsmod >/dev/null 2>&1; then
-        lsmod 2>/dev/null | sme_grep "$1" | sme_sort
+        lsmod 2>/dev/null | sme_filter "$1" | sme_sort
     fi
 }
