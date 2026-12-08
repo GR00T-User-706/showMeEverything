@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os,sys,shutil,tempfile,termios,tty
+import os,sys,re,shutil,tempfile,termios,tty
 from . import config
 from .help.help import show_help, show_full_help
 from .search.arguments import parse_arguments
@@ -55,6 +55,10 @@ def main(argv=None):
     broad={'--ALL','-A','--all','--system','-R'}
     if sum(x in flag_argv for x in broad)>1:
         print('WARNING: conflicting flags detected: ALL|all|system are mutually exclusive.'); return 1
+    sme_types=args.type or 'f'
+    if not re.fullmatch(r'[bcdflpsD]+(,[bcdflpsD]+)*',sme_types):
+        print("smecli2: invalid --type value '%s' (allowed letters: b c d p f l s D, comma-separated)"%sme_types,file=sys.stderr); return 1
+    config.SME_TYPES=sme_types
     actions=action_names(argv)
     if not actions:
         print('smecli2: No search flags given'); print('smecli2: for more information try [smecli2 --help]'); return 1
