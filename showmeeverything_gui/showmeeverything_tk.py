@@ -45,6 +45,16 @@ FLAG_GROUPS = {
     "lib": ["--lib", "-L"],
     "bin": ["--bin"],
     "sbin": ["--sbin"],
+    "not-installed": ["--not-installed", "-n"],
+    "environment": ["--environment", "--env", "-e"],
+    "prefix": ["--prefix", "-t"],
+    "less": ["--less"],
+    "sort": ["--sort"],
+    "pipe": ["--pipe"],
+    "glob": ["--glob"],
+    "type": ["--type"],
+    "full-help": ["--full-help"],
+    "version": ["-v", "--version"],
 }
 ALLOWED_ARGS = [arg for group in FLAG_GROUPS.values() for arg in group]
 ARG_MAP = {arg: group[0] for group in FLAG_GROUPS.values() for arg in group}
