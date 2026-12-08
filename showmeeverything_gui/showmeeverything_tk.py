@@ -9,9 +9,13 @@ import os
 import shlex
 
 
-SEARCH_SCRIPT = shutil.which("showMeEverything")
+# The CLI backend is configurable via SME_GUI_CLI. This is the Python GUI,
+# so it pairs with the Python CLI (smecli2) by default.
+SEARCH_SCRIPT = os.environ.get("SME_GUI_CLI")
 if not SEARCH_SCRIPT:
-    SEARCH_SCRIPT = "/usr/local/bin/showMeEverything"  # fallback
+    SEARCH_SCRIPT = shutil.which("smecli2") or shutil.which("showMeEverything")
+if not SEARCH_SCRIPT:
+    SEARCH_SCRIPT = "/usr/local/bin/smecli2"  # fallback
 
 FLAG_GROUPS = {
     "ALL": ["--ALL", "-A"],
