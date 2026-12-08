@@ -172,6 +172,11 @@ smecli() {
            --excludeDotFiles|--nodot) exclude_dotfiles=true ;;
             --less) use_less=true ;;
             --sort) SORT_MODE=1 ;;
+            --type)
+                shift
+                SME_TYPES="${1:-f}"
+            ;;
+            --type=*) SME_TYPES="${1#--type=}" ;;
             --pipe)
                 PIPE_MODE=1
                 COLOR_MODE=0
@@ -260,6 +265,11 @@ smecli() {
         shift
     done
 
+    if [[ ! "$SME_TYPES" =~ ^[bcdflpsD]+(,[bcdflpsD]+)*$ ]]; then
+        echo "$0: invalid --type value '$SME_TYPES' (allowed letters: b c d p f l s D, comma-separated)" >&2
+        return 1
+    fi
+
     #=========================================================#
     # CHECK FOR CONFLICTING SEARCH OPTIONS
     #=========================================================#
@@ -286,7 +296,7 @@ smecli() {
                     # allowed (part of ALL/all)
                     ;;
                 *)
-                    echo "$0: when using ALL/all, only --less, --sort, --pipe, --glob --excludeDotFiles are allowed alongside"
+                    echo "$0: when using ALL/all, only --less, --sort, --pipe, --glob, --excludeDotFiles, --type are allowed alongside"
                     return 1
                     ;;
             esac
