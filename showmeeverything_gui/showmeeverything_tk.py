@@ -83,6 +83,13 @@ def run_search_thread(arg):
     first = parts[0]
     if first in ARG_MAP:
         parts[0] = ARG_MAP[first]
+    # Enforce the allowlist on every flag token; tokens after "--" are search terms.
+    for i, token in enumerate(parts):
+        if token == "--":
+            break
+        if token.startswith("-") and token not in ALLOWED_ARGS:
+            append_text(f"Error: flag not allowed by this GUI: {token}\nUse Help for available flags\n")
+            return
     cmd = [SEARCH_SCRIPT, *parts]
     try:
         env = os.environ.copy()
