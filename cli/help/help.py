@@ -17,9 +17,19 @@ OUTPUT OPTIONS:
   --sort                 Sort results alphabetically, case-insensitive.
   --pipe                 Machine-friendly output: disables color, headers, footer. Backend errors are logged silently.
   --glob                 Literal/fixed-string matching.
+  --type LETTERS         find -type letters to search: b c d p f l s D,
+                         comma-separated (e.g. --type d, --type f,d).
+                         Default: f.
   --excludeDotFiles,
   --nodot                Exclude dotfiles from HOME searches.
   -v, --version          Print SME version/signature.
+
+PATTERN COMBINATORS:
+  A search term may combine sub-patterns with AND, AND NOT, and OR
+  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
+  than OR; evaluation is left to right.
+    smecli2 --home "conf AND NOT backup"
+    smecli2 --path "bin OR sbin"
 
 SEARCH FLAGS:
   --ALL, -A              Aggressive full scan.
@@ -105,6 +115,10 @@ OUTPUT OPTIONS:
 
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
+
+  --type LETTERS
+      find -type letters to search for: b c d p f l s D,
+      comma-separated (e.g. --type d or --type f,d). Default: f.
 
   -v, --version
       Print SME version/signature.
@@ -264,6 +278,13 @@ COMMON USE:
 
   Exclude dotfiles from HOME searches:
     smecli2 --home config --excludeDotFiles
+
+PATTERN COMBINATORS:
+  A search term may combine sub-patterns with AND, AND NOT, and OR
+  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
+  than OR; evaluation is left to right.
+    smecli2 --home "conf AND NOT backup"
+    smecli2 --path "bin OR sbin"
 
 NOTES:
   - Regex mode is enabled by default.
