@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.5.1]
+
+### Fixes
+
+- drop stray trailing quote in sme_filter token split (6051ffb8)
+
+### Documentation
+
+- add smecli(1) man page and ship it in termux/arch packages (30c850a1)
+
+### Maintenance
+
+- version bump (3963c07d)
+
+
 ## [3.5.0]
 
 ### Features
