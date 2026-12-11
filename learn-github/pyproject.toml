@@ -37,10 +37,53 @@ classifiers = [
     "Topic :: Software Development :: Learning",
 ]
 
-# Runtime dependencies. These are the "import" needs of the package itself.
-# Version specifiers: >=, <=, ==, !=, ~= (compatible release).
+# --- Dependencies -----------------------------------------------------------
+# These are the "import" needs of the package itself: other people's code that
+# your code cannot run without. The syntax of each string is defined by
+# PEP 508 (https://packaging.python.org/en/latest/specifications/dependency-
+# specifiers/) and reads like an English sentence.
+#
+# THE VERSION SYMBOLS, IN PLAIN WORDS (defined by PEP 440, "version
+# specifiers" — https://peps.python.org/pep-0440/):
+#
+#   >=2.31   "this version or anything newer"   (what you guessed — it IS
+#            greater-than-or-equal. 2.31 and 3.0 both satisfy it)
+#   <=2.31   "this version or anything older"   (2.31 and 1.0 satisfy it)
+#   ==2.31   "EXACTLY 2.31, nothing else"       (a pin)
+#   !=2.31   "anything EXCEPT 2.31"             (avoid a known-bad release)
+#   ~=2.31   "2.31-ish"  = >=2.31, <3.0  → patch/minor updates OK, no big jump.
+#            The ~ "locks" the first digits: ~=2.31.0 means >=2.31.0, <2.32.
+#            Reading rule: everything up to the SECOND-TO-LAST digit is
+#            frozen; the last digit may grow.
+#   >2.31 / <2.31   strictly newer / strictly older (rarely needed)
+#
+# Combinations with a comma mean AND:  "requests>=2.31,<3"  = at least 2.31
+# but strictly below 3 (the <3 guards you from a future breaking major).
+#
+# WHERE DO THE VERSION NUMBERS COME FROM? (the honest answer: you look
+# them up — nobody memorizes them)
+#
+#   1. https://pypi.org/project/<name>/ — the package's page; "Release
+#      history" in the sidebar lists every version ever published.
+#   2. In a terminal:  pip index versions <name>   (needs pip >= 21.2)
+#   3. Classic trick:  pip install <name>==        (the == with nothing after
+#      it makes pip error out and print ALL available versions)
+#   4. What's installed right now:  pip show <name>  /  pip freeze
+#
+# WHICH ONE SHOULD YOU WRITE?
+#   - For a LIBRARY (others will pip install yours): be loose. Write the
+#     name alone, or name + a floor ("pytest>=8.0"). You don't know what
+#     versions your users already have, so don't over-constrain them.
+#     If you omit the version entirely, pip installs the latest it can find —
+#     perfectly legal and very common:  dependencies = ["requests"]
+#   - For an APP/DEPLOYMENT (a server, a Docker image, CI): pin exact
+#     versions with == of what you actually tested. That job belongs in
+#     requirements.txt — see that file and docs/packaging.md.
+#
 # Keep this list SHORT — dependencies are a liability, not an asset.
 dependencies = []
+# Example of what a real one looks like:
+# dependencies = ["requests>=2.31,<3", "rich~=13.7"]
 
 # --- Optional extras --------------------------------------------------------
 # Named groups users can install on top of the base package:
@@ -56,6 +99,37 @@ dev = [
 # Installing this package creates a real `learn-github` command on your PATH
 # that calls main() in learn_github/cli.py. This is how CLI tools (pip, ruff,
 # pytest themselves) are exposed.
+#
+# ANATOMY OF THE LINE (this is the part everyone forgets — it's just a
+# template with two blanks):
+#
+#     <command-you-type> = "<dotted.path.to.module>:<function-name>"
+#
+#   LEFT of "=" — the command name. 100% your choice; make it memorable,
+#   lowercase, hyphens allowed (but NOT in the right side — see below).
+#
+#   RIGHT of "=" — WHERE the function lives, written as an import path:
+#     • dots replace slashes/folders, going from the top-level package down
+#     • the ":" means "the function (or class) inside that module"
+#     • NO parentheses — you name the function, you don't call it
+#     • the package name must not contain hyphens (Python can't import
+#       "my-cool-lib"), which is why packages are snake_case on this side
+#
+#   RECIPE, from the file tree:
+#       src/learn_github/cli.py   contains   def main(argv=None):
+#         → src/learn_github/cli.py  becomes  learn_github.cli   (drop src/,
+#           drop .py, join with dots)
+#         → append ":main"                                     
+#         → "learn_github.cli:main"
+#
+#   More examples to pattern-match against:
+#       def run() in src/mypkg/__init__.py   →  mypkg:run
+#       def serve() in src/mypkg/web/server.py →  mypkg.web.server:serve
+#       class App.cli() in src/mypkg/app.py    →  mypkg.app:App.cli  (rare;
+#              methods work but plain module-level functions are the norm)
+#
+#   The function must be importable the moment the package is imported, so
+#   define it at the top level of the module, not inside another function.
 [project.scripts]
 learn-github = "learn_github.cli:main"
 

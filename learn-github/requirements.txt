@@ -11,6 +11,17 @@
 #
 # Format: one requirement per line, same syntax as `pip install` arguments.
 # A bare name means "any version"; pinning with == freezes a known-good one.
+#
+# HOW TO FIND A VERSION NUMBER (nobody memorizes these — you look them up):
+#   • pypi.org/project/<name>/ → "Release history" in the sidebar
+#   • `pip index versions <name>` in a terminal
+#   • the trick `pip install <name>==` errors out and lists every version
+#   • `pip show <name>` / `pip freeze` — what's installed right now
+#
+# HOW TO CHOOSE: for apps/CI, pin == the version you actually tested with
+# (start from `pip freeze` and trim it down). The symbol meanings (>=, ~=,
+# != ...) are written out in plain words in pyproject.toml above, and defined
+# by PEP 440: https://peps.python.org/pep-0440/
 # ============================================================================
 
 # This playground's runtime has zero third-party dependencies on purpose:
