@@ -1,0 +1,24 @@
+# ============================================================================
+# requirements.txt — the "application dependencies" file.
+#
+# Relationship with pyproject.toml (common confusion — read docs/packaging.md):
+#
+#   pyproject.toml  = what a PACKAGE needs     (metadata, declared to PyPI/pip)
+#   requirements.txt = what a DEPLOYMENT needs (exact, reproducible install)
+#
+# Typical real-world use: applications, CI jobs, Docker images, servers.
+# Libraries usually have only pyproject.toml; apps usually have both.
+#
+# Format: one requirement per line, same syntax as `pip install` arguments.
+# A bare name means "any version"; pinning with == freezes a known-good one.
+# ============================================================================
+
+# This playground's runtime has zero third-party dependencies on purpose:
+# `python -m learn_github` works with a stock Python interpreter.
+# If it needed, say, requests, the line would look like:
+#
+# requests==2.32.3          # exact pin — used for reproducible deploys
+# requests>=2.31,<3         # bounded range — used for more flexible apps
+
+# The dev tools, kept in a separate file so production installs can skip them:
+-r requirements-dev.txt
