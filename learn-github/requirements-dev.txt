@@ -1,6 +1,0 @@
-# Tools for developing and verifying this project.
-# Separate from requirements.txt so end users / production never need them.
-# Install with:  pip install -r requirements-dev.txt
-
-pytest>=8.0        # test runner: collects tests/test_*.py, runs asserts
-ruff>=0.5          # linter (ruff check .) + formatter (ruff format .)
