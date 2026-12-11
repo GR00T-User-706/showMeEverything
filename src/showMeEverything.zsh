@@ -308,11 +308,7 @@ smecli() {
     #=========================================================#
 
     if [ "$help_requested" = true ]; then
-        if [ "$use_less" = true ] && [ "$PIPE_MODE" -eq 0 ]; then
-            show_help | less -R
-        else
-            show_help
-        fi
+        show_help | less -R
         return 0
     fi
 
