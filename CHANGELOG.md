@@ -1,5 +1,62 @@
 # Changelog
 
+## [3.6.0]
+
+### Features
+
+- complete flag groups in Tkinter GUI (14531e9e)
+- pair Tkinter GUI with smecli2, overridable via SME_GUI_CLI (c0d4fb62)
+- flag aliases for new flags in QML UI (1f10d745)
+- bare-word aliases for new flags in QML backend (4283a45c)
+- make QML GUI CLI backend configurable via SME_GUI_CLI (c95de5b3)
+- honor --type in smecli2 PATH search (ff001a06)
+- honor --type in smecli2 system-dirs search (3105fedb)
+- typed dotfile-aware home walk in smecli2 (fa9b250e)
+- honor --type in smecli2 sbin search (e189bca0)
+- honor --type in smecli2 bin search (963bf3f7)
+- honor --type in smecli2 lib search (1a01191e)
+- honor --type in smecli2 boot search (ef670cf6)
+- honor --type in smecli2 opt search (af4fe1a4)
+- honor --type in smecli2 var search (be26cfeb)
+- honor --type in smecli2 sys search (b9a864ed)
+- honor --type in smecli2 etc search (3c8c5fb6)
+- honor --type in smecli2 usr search (7f05135b)
+- typed filesystem walk helper for smecli2 (a81ab2ea)
+- validate --type in smecli2 (584158f8)
+- parse --type value in smecli2 arguments (56ae5d3e)
+- AND/AND NOT/OR combinators in smecli2 matcher (5570e2dc)
+- default SME_TYPES to f in smecli2 config (f2583086)
+- apply SME_TYPES to zsh filesystem searches (d005079a)
+- apply SME_TYPES to zsh PATH search (eab68ec2)
+- add --type parsing and validation to zsh CLI (552b498c)
+- route remaining zsh package searches through sme_filter (13f2e8bc)
+- route zsh shell searches through sme_filter (4974bacf)
+- add sme_clause/sme_filter AND/AND NOT/OR stage to zsh CLI (28192f66)
+- default SME_TYPES to f in zsh config (0ec831e7)
+
+### Fixes
+
+- enforce flag allowlist in Tkinter GUI (3bd41354)
+- Qt6-compatible dialogs in QML UI (1423a9cb)
+- stream CLI stderr into QML output view (b2d6e45c)
+- enforce flag allowlist in QML backend (366cf8e0)
+- declare stderr read handler in QML backend (ab8b7b18)
+- true pipe mode in smecli2 (warnings to stderr, pager off) (392cdf0a)
+- propagate exit status from smecli2 main() (a902d4e3)
+- true pipe mode in zsh CLI (stdout results only, pager off) (54a59aec)
+- guard termux prefix search and fix find -type (df353594)
+- honor regex mode in zsh single-dir searches (305d1935)
+- keep comm inputs plain in zsh not-installed package searches (113c84b1)
+
+### Documentation
+
+- add guided GitHub & Python packaging playground (#6) (5d9e2a90)
+- document pipe-mode stdout guarantee in smecli2 help (9c3d5f54)
+- document --type and pattern combinators in smecli2 help (d5e3f79c)
+- document pipe-mode stdout guarantee in zsh help (454f56d2)
+- document --type and pattern combinators in zsh help (d8622d48)
+
+
 ## [3.5.1]
 
 ### Fixes

@@ -1,0 +1,355 @@
+SVF will synchronize metadata to version 3.6.0.
+SVF will update discovered synchronization targets in the project configuration.
+  {'type': 'yaml', 'file': 'showmeeverything-termux.yaml', 'key': 'control.Version'}
+  {'type': 'toml', 'file': 'learn-github/pyproject.toml', 'key': 'project.version'}
+  {'type': 'shell', 'file': 'learn-github/src/learn_github/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'packaging/arch/cli/PKGBUILD', 'key': 'pkgver'}
+  {'type': 'shell', 'file': 'packaging/arch/gui/PKGBUILD', 'key': 'pkgver'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/certifi/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distlib/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distro/distro.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/idnadata.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/uts46data.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/msgpack/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pygments/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/requests/__version__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/resolvelib/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli_w/__init__.py', 'key': '__version__'}
+  {'type': 'shell', 'file': 'learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/truststore/__init__.py', 'key': '__version__'}
+canonical_version: 3.6.0
+discovered_targets:
+  -
+    type: yaml
+    file: showmeeverything-termux.yaml
+    key: control.Version
+  -
+    type: toml
+    file: learn-github/pyproject.toml
+    key: project.version
+  -
+    type: shell
+    file: learn-github/src/learn_github/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: packaging/arch/cli/PKGBUILD
+    key: pkgver
+  -
+    type: shell
+    file: packaging/arch/gui/PKGBUILD
+    key: pkgver
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/certifi/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distlib/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distro/distro.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/idnadata.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/uts46data.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/msgpack/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pygments/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/requests/__version__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/resolvelib/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli_w/__init__.py
+    key: __version__
+  -
+    type: shell
+    file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/truststore/__init__.py
+    key: __version__
+configuration:
+  file: /data/data/com.termux/files/home/Development/showMeEverything/.semver-forge.toml
+  previous_targets:
+    -
+      type: text
+      file: VERSION
+    -
+      type: shell
+      file: src/config.zsh
+      key: SME_VERSION
+    -
+      type: yaml
+      file: showmeeverything-termux.yaml
+      key: control.Version
+    -
+      type: shell
+      file: packaging/arch/cli/PKGBUILD
+      key: pkgver
+    -
+      type: shell
+      file: packaging/arch/gui/PKGBUILD
+      key: pkgver
+  proposed_targets:
+    -
+      type: text
+      file: VERSION
+    -
+      type: shell
+      file: src/config.zsh
+      key: SME_VERSION
+    -
+      type: yaml
+      file: showmeeverything-termux.yaml
+      key: control.Version
+    -
+      type: shell
+      file: packaging/arch/cli/PKGBUILD
+      key: pkgver
+    -
+      type: shell
+      file: packaging/arch/gui/PKGBUILD
+      key: pkgver
+    -
+      type: toml
+      file: learn-github/pyproject.toml
+      key: project.version
+    -
+      type: shell
+      file: learn-github/src/learn_github/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/certifi/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distlib/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distro/distro.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/idnadata.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/uts46data.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/msgpack/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pygments/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/requests/__version__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/resolvelib/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli_w/__init__.py
+      key: __version__
+    -
+      type: shell
+      file: learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/truststore/__init__.py
+      key: __version__
+  changed: True
+synchronization:
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/VERSION
+    old_version: 3.6.0
+    new_version: 3.6.0
+    changed: False
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/src/config.zsh
+    old_version: 3.6.0
+    new_version: 3.6.0
+    changed: False
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/showmeeverything-termux.yaml
+    old_version: 3.6.0
+    new_version: 3.6.0
+    changed: False
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/cli/PKGBUILD
+    old_version: 3.6.0
+    new_version: 3.6.0
+    changed: False
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/gui/PKGBUILD
+    old_version: 3.6.0
+    new_version: 3.6.0
+    changed: False
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/pyproject.toml
+    old_version: 0.1.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/src/learn_github/__init__.py
+    old_version: 0.1.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/__init__.py
+    old_version: 26.3.1
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/certifi/__init__.py
+    old_version: 2026.10.23
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distlib/__init__.py
+    old_version: 0.4.4
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/distro/distro.py
+    old_version: 1.9.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/idnadata.py
+    old_version: 18.0.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/idna/uts46data.py
+    old_version: 18.0.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/msgpack/__init__.py
+    old_version: 1.2.4
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pygments/__init__.py
+    old_version: 2.21.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/__init__.py
+    old_version: 1.3.3
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/requests/__version__.py
+    old_version: 2.34.2
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/resolvelib/__init__.py
+    old_version: 1.2.1
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli/__init__.py
+    old_version: 2.3.2
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/tomli_w/__init__.py
+    old_version: 1.2.0
+    new_version: 3.6.0
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/learn-github/myvenv/lib/python3.14/site-packages/pip/_vendor/truststore/__init__.py
+    old_version: 0.10.5
+    new_version: 3.6.0
+    changed: True
+authorized: True
+SVF will record the current Git history boundary in /data/data/com.termux/files/home/Development/showMeEverything/.semver-forge.toml; the version remains 3.6.0.
+current: 3.6.0
+next: 3.6.0
+impact: null
+commit_count: 0
+changed: False
+authorized: True
+synchronization: []
+changelog: null
+/data/data/com.termux/files/usr/bin/termux-create-package
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+/data/data/com.termux/files/usr/bin/makepkg
+==> ERROR: PKGBUILD does not exist.
+From github.com:GR00T-User-706/showMeEverything
+   7bec600..6c14233  main       -> origin/main
+error: Your local changes to the following files would be overwritten by merge:
+	learn-github/pyproject.toml
+Please commit your changes or stash them before you merge.
+Aborting
+Updating 7bec600..6c14233
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  showmeeverything-cli
+1 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Need to get 0 B/47.7 kB of archives.
+After this operation, 125 kB of additional disk space will be used.
+Get:1 /data/data/com.termux/files/home/Development/showMeEverything/showmeeverything-cli_3.6.0_all.deb showmeeverything-cli all 3.6.0 [47.7 kB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 127689 files and directories currently installed.)
+Preparing to unpack .../showmeeverything-cli_3.6.0_all.deb ...
+Unpacking showmeeverything-cli (3.6.0) over (3.5.1) ...
+Setting up showmeeverything-cli (3.6.0) ...
+Processing triggers for mandoc (1.14.6-8) ...

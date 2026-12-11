@@ -1,7 +1,28 @@
 #!/data/data/com.termux/files/usr/bin/zsh
+log_it() {
+	local SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+	local LOG_LOCAL_DIR="$SCRIPT_DIR/.logs/updates"
+	local LOG_SYSTEM_DIR="$HOME/.logs/showmeeverything/updates"
+	local log_name="$(date +%F)-Update.log"
+	if [[ ! -d "$LOG_LOCAL_DIR" ]]; then
+		mkdir -p "$LOG_LOCAL_DIR"
+	fi
+	
+	if [[ ! -d "$LOG_SYSTEM_DIR" ]]; then
+		mkdir -p "$LOG_SYSTEM_DIR"
+	fi
+	
+	{
+		set_ver
+		build_pkg
+		update_repo
+		install_sme
+	} 2>&1 | tee -a "$LOG_LOCAL_DIR/$log_name" >> "$LOG_SYSTEM_DIR/$log_name"
+}
+
 set_ver() {
-	svf sync --discover || return
-	svf next || return
+	svf sync --yes || return
+	svf next --yes || return
 }
 build_pkg() {
 	if command -v termux-create-package; then
@@ -26,10 +47,8 @@ update_repo() {
 }
 
 install_sme() {
-	ver="$(cat ./VERSION)
+	ver="$(cat ./VERSION)"
 	apt install -y "./showmeeverything-cli_${ver}_all.deb" || return
 }
-set_ver
-build_pkg
-update_repo
-install_sme
+
+log_it

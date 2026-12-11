@@ -1,8 +1,8 @@
 control:
   Package: showmeeverything-cli
-  Version: 3.5.1
+  Version: 3.6.0
   Architecture: all
-  Maintainer: GR00T-User-706
+  Maintainer: GR00T-User-706:johnathon brock mattson mccarty
   Depends: python
   Description: |-
     showMeEverything command-line tools

@@ -13,28 +13,172 @@
 ## Repository Layout
 ```
 showMeEverything
-├── install
+.
+├── AGENTS.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
-├── showMeEverything            # CLI # CORE FILE, dependancy for the guis 
-│           # EVERYTHING BELOW IS OPTIONAL 
-├── showmeeverything_gui         # QML/C++ + optional Python GUI
-│   ├── README                    # GUI build instructions
-│   ├── showmeeverything_gui.pro # qmake project file 
-│   ├── showmeeverything_tk.py   # optional Python Tkinter GUI fallback
-│   │
-│   ├── src
-│   │   ├── main.cpp
-│   │   ├── qml
-│   │   │   └── main.qml
-│   │   ├── searchbackend.cpp
-│   │   └── searchbackend.h
-│   │
-│   ├── assets  # only needed for the GUI applications 
-│   │   ├── com.github.gr00t-user-706.showmeeverything-gui-python.desktop # optional
-│   │   ├── com.github.gr00t-user-706.showmeeverything-gui-qml.desktop  #optional
-│   │   └── showMeEverything.png
-│   └── resources.qrc
+├── VERSION
+├── agent.py
+├── archive
+│   ├── cli
+│   │   └── smecli.py
+│   ├── install-linux-modular
+│   ├── install-termux
+│   ├── install-termux-modular
+│   ├── modular.system
+│   │   ├── install-linux-modular
+│   │   └── install-termux-modular
+│   ├── original_scripts
+│   │   ├── install-origins
+│   │   ├── install-termux
+│   │   └── showMeEverything
+│   ├── packages
+│   │   ├── showmeeverything-cli_3.1.0_all.deb
+│   │   ├── showmeeverything-cli_3.2.1_all.deb
+│   │   ├── showmeeverything-cli_3.4.0_all.deb
+│   │   ├── showmeeverything-cli_3.4.1_all.deb
+│   │   ├── showmeeverything-cli_3.4.2_all.deb
+│   │   ├── showmeeverything-cli_3.4.3_all.deb
+│   │   ├── showmeeverything-cli_3.5.0_all.deb
+│   │   └── showmeeverything-cli_3.5.1_all.deb
+│   ├── shell_searches.zsh.tmp
+│   ├── showMeEverything.zsh.tmp
+│   └── zip.archives
+│       └── showMeEverything-modular.zip
+├── cli
+│   ├── __init__.py
+│   ├── config.py
+│   ├── environment_searches
+│   │   ├── __init__.py
+│   │   ├── environment.py
+│   │   └── shell_variables.py
+│   ├── filesystem_searches
+│   │   ├── __init__.py
+│   │   ├── bin.py
+│   │   ├── boot.py
+│   │   ├── common.py
+│   │   ├── etc.py
+│   │   ├── home.py
+│   │   ├── lib.py
+│   │   ├── opt.py
+│   │   ├── sbin.py
+│   │   ├── sys.py
+│   │   ├── system.py
+│   │   ├── usr.py
+│   │   └── var.py
+│   ├── help
+│   │   ├── __init__.py
+│   │   └── help.py
+│   ├── output
+│   │   ├── __init__.py
+│   │   ├── filtering.py
+│   │   ├── footer.py
+│   │   ├── header.py
+│   │   └── sorting.py
+│   ├── package_manager_searches
+│   │   ├── __init__.py
+│   │   ├── apk
+│   │   │   ├── __init__.py
+│   │   │   ├── files.py
+│   │   │   ├── installed.py
+│   │   │   ├── not_installed.py
+│   │   │   └── repository.py
+│   │   ├── apt
+│   │   │   ├── __init__.py
+│   │   │   ├── files.py
+│   │   │   ├── installed.py
+│   │   │   ├── not_installed.py
+│   │   │   └── repository.py
+│   │   ├── backend.py
+│   │   ├── detection.py
+│   │   ├── dnf
+│   │   │   ├── __init__.py
+│   │   │   ├── files.py
+│   │   │   ├── installed.py
+│   │   │   ├── not_installed.py
+│   │   │   └── repository.py
+│   │   ├── files.py
+│   │   ├── installed.py
+│   │   ├── not_installed.py
+│   │   ├── pacman
+│   │   │   ├── __init__.py
+│   │   │   ├── files.py
+│   │   │   ├── installed.py
+│   │   │   ├── not_installed.py
+│   │   │   └── repository.py
+│   │   ├── repository.py
+│   │   └── zypper
+│   │       ├── __init__.py
+│   │       ├── files.py
+│   │       ├── installed.py
+│   │       ├── not_installed.py
+│   │       └── repository.py
+│   ├── search
+│   │   ├── __init__.py
+│   │   ├── actions.py
+│   │   ├── arguments.py
+│   │   └── search.py
+│   ├── shell_searches
+│   │   ├── __init__.py
+│   │   ├── aliases.py
+│   │   ├── builtins.py
+│   │   ├── commands.py
+│   │   ├── functions.py
+│   │   ├── kernel_modules.py
+│   │   ├── manpages.py
+│   │   ├── path.py
+│   │   ├── processes.py
+│   │   └── systemd.py
+│   └── smecli.py
+├── docs
+│   └── PROJECT_STANDARDS.md
+├── install
+├── man
+│   └── smecli.1
+├── packaging
+│   ├── arch
+│   │   ├── cli
+│   │   │   └── PKGBUILD
+│   │   └── gui
+│   │       └── PKGBUILD
+│   └── smecli2
+├── showmeeverything-termux.yaml
+├── showmeeverything_gui
+│   ├── README
+│   ├── assets
+│   │   ├── com.github.gr00t-user-706.showmeeverything-gui-python.desktop
+│   │   ├── com.github.gr00t-user-706.showmeeverything-gui-qml.desktop
+│   │   ├── new_smegpy_icon.png
+│   │   ├── new_smegui_icon.png
+│   │   ├── showMeEverything.png
+│   │   └── smecli_manpage.md
+│   ├── resources.qrc
+│   ├── showmeeverything_gui.pro
+│   ├── showmeeverything_tk.py
+│   └── src
+│       ├── main.cpp
+│       ├── qml
+│       │   └── main.qml
+│       ├── searchbackend.cpp
+│       └── searchbackend.h
+├── src
+│   ├── config.zsh
+│   ├── filesystem_searches.zsh
+│   ├── help.zsh
+│   ├── package_manager_searches.zsh
+│   ├── shell_searches.zsh
+│   ├── showMeEverything.launcher
+│   ├── showMeEverything.zsh
+│   └── termux_searches.zsh
+├── technical_documentation_for_showMeEverything
+│   └── showMeEverything.texi
+├── termux-update.sh
+├── uninstall.sh
+├── uninstall.sh.save
+└── update.zsh
+
+32 directories, 132 files
 ```
 # <CENTER> For Detailed Documentation go to <br/>[smecli wiki](https://github.com/GR00T-User-706/showMeEverything.wiki.git)
 
