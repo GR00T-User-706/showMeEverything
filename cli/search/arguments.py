@@ -7,7 +7,7 @@ def parse_arguments(argv):
     values={k:False for k in set(FLAGS.values())}
     values.update({k:False for k in ('help','full_help','version','less','sort','pipe','glob','exclude_dotfiles')})
     values['type']='f'
-    terms=[]; stop=False; i=0
+    terms=[]; unknown=[]; stop=False; i=0
     while i<len(argv):
         arg=argv[i]
         if stop:
@@ -31,5 +31,10 @@ def parse_arguments(argv):
             values[FLAGS[arg]]=True; i+=1; continue
         if arg in MODIFIERS:
             values[MODIFIERS[arg]]=True; i+=1; continue
+        if arg.startswith('-') and arg!='-':
+            # Looks like a flag but matches nothing: keep it as a search term
+            # (old behavior) but surface it so typos like --hrlp or imagined
+            # flags like --apt are visible instead of silently swallowed.
+            unknown.append(arg)
         terms.append(arg); i+=1
-    return SimpleNamespace(**values,search_terms=terms), []
+    return SimpleNamespace(**values,search_terms=terms), unknown
