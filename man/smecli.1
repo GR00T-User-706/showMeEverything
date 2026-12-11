@@ -1,0 +1,304 @@
+.TH SMECLI 1 "2026-12-08" "showMeEverything 3.4.3" "User Commands"
+.SH NAME
+smecli \- system-wide introspection and recursive search emitter
+.SH SYNOPSIS
+.B smecli
+.RI [ OPTIONS ]
+.RI [ SEARCH_TERM ...]
+.br
+.B smecli
+.RI [ SEARCH_FLAGS... ]
+.RI [ OPTIONS ]
+.RI [ SEARCH_TERM ...]
+.SH DESCRIPTION
+.B smecli
+is a multi-domain system introspection tool. It emits raw search results
+across shell runtime state, running processes, systemd units, kernel
+modules, package-manager databases, and the filesystem, streamed directly
+to stdout.
+.PP
+At least one search flag is required. Multiple
+.I SEARCH_TERM
+arguments are searched independently, and the search term is optional for
+most flags (an empty search matches everything, which can produce enormous
+output). Use
+.B --less
+or redirect output when running broad scans.
+.PP
+Regex matching is the default;
+.B --glob
+switches to literal/glob-style matching. Pattern combinators
+.B AND ,
+.B "AND NOT"
+and
+.B OR
+(case-insensitive, whitespace-delimited) may be embedded in a search term;
+.B AND
+and
+.B "AND NOT"
+bind tighter than
+.BR OR ,
+evaluation is left to right.
+.SH OPTIONS
+.SS Output options
+.TP
+.BR \-\-less
+Page output through
+.BR "less \-R" .
+.TP
+.BR \-\-sort
+Sort results alphabetically, case-insensitive.
+.TP
+.BR \-\-pipe
+True machine-parseable mode: stdout carries result lines only. ANSI color,
+headers, and the footer are disabled,
+.B \-\-less
+is ignored, and all warnings/diagnostics go to stderr. Package-backend
+errors are logged silently in pipe mode. Use this mode whenever the output
+is consumed by another program, including command substitution.
+.TP
+.BR \-\-glob
+Use literal/glob-style matching instead of regex mode.
+.TP
+.BR \-\-excludeDotFiles ", " \-\-nodot
+Exclude dotfiles from HOME-based searches.
+.TP
+.BR \-\-type " LETTERS"
+Restrict filesystem walks to
+.BR find \-type
+letters: b c d p f l s D, comma-separated (e.g.
+.BR "f,d" ).
+Default: f.
+.TP
+.BR \-v ", " \-\-version
+Print version/signature.
+.TP
+.BR \-h ", " \-\-help
+Show built-in help.
+.SS Search groups
+.TP
+.BR \-\-ALL ", " \-A
+Aggressive full scan: PATH, commands, builtins, aliases, functions,
+manpages, systemd units, running processes, kernel modules, package
+repository, installed packages, package file DB, not-installed packages,
+HOME, system directories, and the termux $PREFIX. Very large output,
+especially without a search term.
+.TP
+.B \-\-all
+Broad user/system scan without the full system-directory sweep: PATH,
+commands, builtins, aliases, functions, manpages, systemd units, running
+processes, package searches, and HOME. Safer than
+.BR \-\-ALL .
+.SS Shell search flags
+.TP
+.BR \-\-aliases ", " \-a
+Search loaded shell aliases.
+.TP
+.BR \-\-builtins ", " \-b
+Search shell builtins.
+.TP
+.BR \-\-command ", " \-c
+Search the loaded shell command list.
+.TP
+.BR \-\-functions ", " \-f
+Search loaded shell functions.
+.TP
+.BR \-\-path ", " \-P
+Search executable files in $PATH.
+.SS Documentation / process flags
+.TP
+.BR \-\-manpages ", " \-\-man ", " \-M
+Search manpage descriptions with
+.BR apropos .
+.TP
+.BR \-\-process ", " \-x
+Search running processes.
+.TP
+.BR \-\-systemd ", " \-s
+Search systemd unit files.
+.TP
+.BR \-\-modules ", " \-m
+Search loaded kernel modules.
+.SS Termux search flag
+.TP
+.BR \-\-prefix ", " \-t
+Search the termux-specific $PREFIX.
+.SS Package search flags
+.TP
+.BR \-\-packages ", " \-p ", " \-\-pkg
+Search the detected package manager repository/database.
+.TP
+.BR \-\-installed ", " \-i
+Search installed packages.
+.TP
+.BR \-\-not\-installed ", " \-n
+Search packages available in repositories but not installed.
+.TP
+.BR \-\-files ", " \-F
+Search the package-managed file database / file ownership.
+.PP
+Package manager selection (restricts package searches to one backend):
+.BR \-\-apt ", " \-\-pacman ", " \-\-dnf ", " \-\-zypper ", " \-\-apk .
+Without one of these, every detected supported package manager is queried.
+.SS Filesystem search flags
+.TP
+.BR \-\-home ", " \-H
+Search $HOME.
+.TP
+.BR \-\-system ", " \-R
+Search major system directories: /bin, /boot, /dev, /etc, /home, /lib,
+/lib64, /mnt, /opt, /proc, /run, /sbin, /srv, /sys, /tmp, /usr, /var.
+.TP
+.B \-\-usr, " \-U"; search /usr.
+.TP
+.B \-\-etc, " \-E"; search /etc.
+.TP
+.B \-\-var, " \-V"; search /var.
+.TP
+.B \-\-opt, " \-O"; search /opt.
+.TP
+.B \-\-boot, " \-B"; search /boot.
+.TP
+.B \-\-lib, " \-L"; search /lib.
+.TP
+.B \-\-bin; search /bin.
+.TP
+.B \-\-sbin; search /sbin.
+.SS Mutually exclusive modes
+.BR \-\-ALL ,
+.B \-\-all
+and
+.B \-\-system
+must not be combined; conflicting combinations are rejected with exit
+status 1.
+.SH EXIT STATUS
+.TP
+.B 0
+Search ran (even if nothing matched).
+.TP
+.B 1
+Usage error: no search flag, conflicting broad-scan flags, or an invalid
+.B \-\-type
+value.
+.SH EXAMPLES
+.TP
+Basic searches
+.B smecli \-\-path python
+.br
+.B smecli \-\-installed firefox
+.br
+.B smecli \-\-home notes
+.br
+.B smecli \-\-systemd ssh
+.br
+.B smecli \-c python ssh git
+.TP
+Broad scans
+.B smecli \-\-all network \-\-less
+.br
+.B smecli \-\-ALL usb \-\-less
+.TP
+Pattern combinators
+.B smecli \-\-home "conf AND NOT backup"
+.br
+.B smecli \-\-path "bin OR sbin"
+.TP
+Machine-parseable output
+.B smecli \-\-installed python \-\-pipe
+.PP
+.SS Use cases with command substitution
+Because
+.B \-\-pipe
+keeps stdout to result lines only, its output is safe to capture with
+.B $(...)
+in shell scripts.
+.PP
+Mass-install every matching package that is not yet installed (APT):
+.PP
+.RS
+.nf
+sudo apt install \-y $(smecli \-\-not\-installed \-\-apt \-\-pipe '^python3\-')
+.fi
+.RE
+.PP
+Mass-install matching packages with Pacman:
+.PP
+.RS
+.nf
+sudo pacman \-S \-\-noconfirm $(smecli \-\-not\-installed \-\-pacman \-\-pipe '^vlc')
+.fi
+.RE
+.PP
+Reinstall (or verify) every installed package whose name matches:
+.PP
+.RS
+.nf
+sudo apt install \-y \-\-reinstall $(smecli \-\-installed \-\-apt \-\-pipe '^libssl')
+.fi
+.RE
+.PP
+Find which installed package owns a file path fragment and act on it:
+.PP
+.RS
+.nf
+smecli \-\-files \-\-pipe libssl | xargs \-n1 dpkg \-S
+.fi
+.RE
+.PP
+List binaries available on PATH that match a pattern, for scripting:
+.PP
+.RS
+.nf
+for bin in $(smecli \-\-path \-\-pipe 'git'); do command \-v "$bin"; done
+.fi
+.RE
+.PP
+Audit running processes and feed the matches into another tool:
+.PP
+.RS
+.nf
+smecli \-\-process \-\-pipe ssh | xargs \-r ps \-o pid,user,args \-p
+.fi
+.RE
+.PP
+Back up configuration dotfiles by name pattern:
+.PP
+.RS
+.nf
+tar czf conf.tgz $(smecli \-\-home \-\-glob \-\-pipe '*.conf')
+.fi
+.RE
+.PP
+Capture a full-system dump for forensics:
+.PP
+.RS
+.nf
+smecli \-\-ALL a > system_dump.txt
+.fi
+.RE
+.PP
+Post-filter a broad scan in a pipeline:
+.PP
+.RS
+.nf
+smecli \-\-ALL a | grep ssh | less
+.fi
+.RE
+.SH FILES
+.TP
+.I $PREFIX/lib/showMeEverything/showMeEverything.zsh
+Main Zsh implementation (Termux package layout);
+.I /usr/lib/showMeEverything/showMeEverything.zsh
+on Arch.
+.TP
+.I $PREFIX/bin/smecli
+Entry point on PATH.
+.SH SEE ALSO
+.BR apropos (1),
+.BR find (1),
+.BR pacman (8),
+.BR apt (8),
+.BR systemctl (1),
+.BR ps (1)
+.SH AUTHOR
+Zenrich Shadowstep / GR00T-User-706 <crypto_code_weaver_syndicate@proton.me>

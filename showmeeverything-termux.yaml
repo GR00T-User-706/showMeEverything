@@ -1,6 +1,6 @@
 control:
   Package: showmeeverything-cli
-  Version: 3.4.3
+  Version: 3.5.1
   Architecture: all
   Maintainer: GR00T-User-706
   Depends: python
@@ -42,6 +42,9 @@ data_files:
   bin/smecli2:
     source: packaging/smecli2
     perm: '755'
+
+  share/man/man1/smecli.1:
+    source: man/smecli.1
 
   lib/python3.14/site-packages/cli:
     source: cli

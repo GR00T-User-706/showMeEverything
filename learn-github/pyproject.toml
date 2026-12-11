@@ -1,0 +1,83 @@
+# ============================================================================
+# pyproject.toml — THE official, standard file that describes a Python project.
+#
+# Before ~2020 every tool had its own config file (setup.py, setup.cfg,
+# tox.ini, .flake8, ...). PEP 518/621 unified them: now pyproject.toml is the
+# single place where you declare what your project is, what it depends on,
+# and how tools should behave. If a repo has no setup.py but has this file,
+# that is the modern, recommended setup.
+#
+# TOML format: [section] headers, key = value. Strings in quotes, lists in
+# brackets, inline tables in braces. Comments start with # (like this one).
+# ============================================================================
+
+# --- Build system -----------------------------------------------------------
+# Tells pip HOW to build this project into an installable package.
+# "setuptools" is the classic default; alternatives are hatchling, flit,
+# poetry-core, pdm-backend. You rarely need to touch this block.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# --- Project metadata (PEP 621) ---------------------------------------------
+# Everything here appears on PyPI if you publish, and is used by pip.
+[project]
+name = "learn-github-playground"          # pip-install name (hyphens ok)
+version = "0.1.0"                         # single source of truth for the version
+description = "A tiny annotated project for learning GitHub and Python packaging"
+readme = "README.md"                      # becomes the long description on PyPI
+requires-python = ">=3.10"                # minimum Python you support
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["learning", "github", "packaging", "example"]
+# Classifiers are a controlled vocabulary pip/PyPI use for filtering:
+# https://pypi.org/classifiers/
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Learning",
+]
+
+# Runtime dependencies. These are the "import" needs of the package itself.
+# Version specifiers: >=, <=, ==, !=, ~= (compatible release).
+# Keep this list SHORT — dependencies are a liability, not an asset.
+dependencies = []
+
+# --- Optional extras --------------------------------------------------------
+# Named groups users can install on top of the base package:
+#   pip install learn-github-playground[dev]
+# Convention: "dev" or "test" for contributor tooling, "docs" for docs builds.
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",       # test runner
+    "ruff>=0.5",         # linter + formatter (one tool, very fast)
+]
+
+# --- Console scripts --------------------------------------------------------
+# Installing this package creates a real `learn-github` command on your PATH
+# that calls main() in learn_github/cli.py. This is how CLI tools (pip, ruff,
+# pytest themselves) are exposed.
+[project.scripts]
+learn-github = "learn_github.cli:main"
+
+# --- Where the source code lives -------------------------------------------
+# "src layout": the importable package lives inside src/, NOT at repo root.
+# Why? Because tests and scripts can only import the INSTALLED package, so you
+# can never accidentally test the repo folder instead of the real package.
+# The alternative ("flat layout") works too but has this classic footgun.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# --- Tool configuration (lives here instead of scattered dotfiles) ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]                    # where pytest looks for tests
+addopts = "-ra"                          # show summary of all outcomes
+
+[tool.ruff]
+line-length = 100                        # match most modern Python projects
+target-version = "py310"
+src = ["src", "tests"]                   # enables isort-style import sorting
+
+[tool.ruff.lint]
+# Rule families, opt-in: E/W = pycodestyle, F = pyflakes, I = import order,
+# UP = modernize old syntax, B = likely bugs.
+select = ["E", "W", "F", "I", "UP", "B"]

@@ -65,7 +65,7 @@ sme_filter() {
     tmp="$(mktemp "${TMPDIR:-/tmp}/sme-filter.XXXXXX")" || { sme_clause 0 "$pattern"; return; }
     cat > "$tmp"
     local -a toks
-    toks=("${(@f)$(printf '%s' "$pattern" | sed -E 's/([[:space:]]+(AND[[:space:]]+NOT|AND|OR)[[:space:]]+)/\n\1\n/gI')}")")
+    toks=("${(@f)$(printf '%s' "$pattern" | sed -E 's/([[:space:]]+(AND[[:space:]]+NOT|AND|OR)[[:space:]]+)/\n\1\n/gI')}")
     local -a alts=()
     local cur="" t tl last_op=""
     for t in "${toks[@]}"; do
