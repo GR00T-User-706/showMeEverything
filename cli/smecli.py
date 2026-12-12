@@ -75,6 +75,13 @@ def main(argv=None):
     config.CUSTOM_SEARCH_PATH=args.custom_path or None
     config.PACKAGE_MANAGER_FILTERS=args.package_managers
     actions=action_names(argv)
+    broad_mode=any(flag in flag_argv for flag in ('--ALL','-A','--all'))
+    if broad_mode:
+        allowed={'environment','path','command','builtins','aliases','functions','manpages','systemd','process','modules','packages','installed','files','not_installed','home','system','prefix'}
+        rejected=[name for name in actions if name not in allowed]
+        if rejected:
+            print('smecli2: when using --all/--ALL, custom searches and non-group actions are not allowed alongside.',file=sys.stderr)
+            return 1
     package_actions={'packages','installed','files','not_installed'}
     if args.package_managers and not package_actions.intersection(actions):
         print('smecli2: package-manager selectors require a package search flag (--pkg, --installed, --files, or --not-installed).',file=sys.stderr)
