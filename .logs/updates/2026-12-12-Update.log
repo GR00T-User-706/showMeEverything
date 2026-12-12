@@ -181,3 +181,25 @@ attempting to build Arch CLI package showMeEverything-cli
 ==> ERROR: Could not resolve all dependencies.
 Arch CLI build failed; skipping GUI build
 Already up to date.
+[main 1f4f925] build: generated new packages
+ 9 files changed, 129 insertions(+), 6 deletions(-)
+ create mode 100644 showmeeverything-cli_3.7.0_all.deb
+To github.com:GR00T-User-706/showMeEverything.git
+   8a8460f..1f4f925  main -> main
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  showmeeverything-cli
+1 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Need to get 0 B/50.2 kB of archives.
+After this operation, 11.3 kB of additional disk space will be used.
+Get:1 /data/data/com.termux/files/home/Development/showMeEverything/showmeeverything-cli_3.7.0_all.deb showmeeverything-cli all 3.7.0 [50.2 kB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 145860 files and directories currently installed.)
+Preparing to unpack .../showmeeverything-cli_3.7.0_all.deb ...
+Unpacking showmeeverything-cli (3.7.0) over (3.6.2) ...
+Setting up showmeeverything-cli (3.7.0) ...
+Processing triggers for mandoc (1.14.6-8) ...
