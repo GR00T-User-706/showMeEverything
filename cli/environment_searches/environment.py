@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 from ..output.filtering import matches
+from .shell_variables import search_shell_variables
 
 _ENV_NAME = re.compile(r"\b[A-Z][A-Z0-9_]{2,}\b")
 _ASSIGNMENT = re.compile(r"\b(export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?:=|:)")
@@ -133,6 +134,7 @@ def search_environment(pattern=""):
     seen = set()
     sources = (
         _current_environment(pattern),
+        search_shell_variables(pattern),
         _systemd_environment(pattern),
         _process_environments(pattern),
         _environment_files(pattern),
