@@ -121,10 +121,15 @@ header0() {
     echo "#=========================================================#"
 }
 footer() {
-    [ "$PIPE_MODE" -eq 1 ] && return
+    local diagnostic="${2:-}"
     local TODAY="$(date +%c)"
     local info="$(echo "${TODAY} ${SHELL} ${USER} ${HOST}")"
-    header0 "$info"
+
+    if [ "$PIPE_MODE" -ne 1 ]; then
+        header0 "$info" "${1:-}"
+    fi
+
+    [ -n "$diagnostic" ] && print -u2 -- "$diagnostic"
 }
 
 # --- Common exclude rules ---
@@ -142,6 +147,7 @@ smecli() {
     local has_all=false
     local has_system=false
     local package_manager_filter=""
+    local custom_search_path=""
     if [ "${SMECLI_GUI_MODE:-0}" -eq 1 ]; then
         PIPE_MODE=1
     COLOR_MODE=0
@@ -257,6 +263,15 @@ smecli() {
             --var | -V ) actions+=(search_var) ;;
             --opt |  -O ) actions+=(search_opt) ;;
             --prefix | -t ) actions+=(search_termux_prefix) ;;
+            --custom-path)
+                shift
+                if [ $# -eq 0 ] || [ -z "$1" ] || [[ "$1" == -* ]]; then
+                    print -u2 -- "ERROR: --custom-path requires a directory path argument"
+                    return 2
+                fi
+                custom_search_path="$1"
+                actions+=(search_custom_path)
+            ;;
             --help | -h ) help_requested=true ;;
             *)
                 search_terms+=("$1")
@@ -323,6 +338,11 @@ smecli() {
     [ ${#terms_to_search[@]} -eq 0 ] && terms_to_search=("")
 
     #=========================================================#
+    # CUSTOM PATH SEARCH CONFIGURATION
+    #=========================================================#
+    CUSTOM_SEARCH_PATH="$custom_search_path"
+
+    #=========================================================#
     # PACKAGE MANAGER SELECTION
     #=========================================================#
     if [ -n "$package_manager_filter" ]; then
@@ -352,13 +372,12 @@ smecli() {
         done
     fi
 
-    footer
     if [[ -f "$SME_PACKAGE_ERROR_MARKER" ]]; then
-        if (( ! PIPE_MODE )); then
-            local error_log_path="${SME_ERROR_LOG:-${XDG_STATE_HOME:-$HOME/.local/state}/showmeeverything/errors.log}"
-            print -u2 -- "Package-manager errors were logged to: $error_log_path"
-        fi
+        local error_log_path="${SME_ERROR_LOG:-${XDG_STATE_HOME:-$HOME/.local/state}/showmeeverything/errors.log}"
         rm -f -- "$SME_PACKAGE_ERROR_MARKER"
+        footer "" "Package-manager errors were logged to: $error_log_path"
+    else
+        footer
     fi
 }
 
