@@ -360,6 +360,10 @@ smecli() {
     # CUSTOM PATH SEARCH CONFIGURATION
     #=========================================================#
     CUSTOM_SEARCH_PATH="$custom_search_path"
+    if [ -n "$custom_search_path" ] && [ ! -d "$custom_search_path" ]; then
+        print -u2 -- "ERROR: custom search path is not a directory: $custom_search_path"
+        return 2
+    fi
 
     #=========================================================#
     # PACKAGE MANAGER SELECTION
