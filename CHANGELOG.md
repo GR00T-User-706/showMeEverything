@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.6.2]
+
+### Fixes
+
+- handle Ctrl-C cleanly and warn on unknown dash-options (d3d0d14c)
+- add backend subprocess timeout and stdin=DEVNULL to prevent hangs (7ffcc5e5)
+
+### Maintenance
+
+- built v3.6.1 package and usyncronized verwion files (ae8ee3c1)
+
+
 ## [3.6.1]
 
 ### Performance

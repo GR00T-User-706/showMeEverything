@@ -1,0 +1,83 @@
+SVF will synchronize metadata to version 3.6.1.
+-
+  file: /data/data/com.termux/files/home/Development/showMeEverything/VERSION
+  old_version: 3.6.1
+  new_version: 3.6.1
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/showMeEverything/src/config.zsh
+  old_version: 3.6.1
+  new_version: 3.6.1
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/showMeEverything/showmeeverything-termux.yaml
+  old_version: 3.6.1
+  new_version: 3.6.1
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/cli/PKGBUILD
+  old_version: 3.6.1
+  new_version: 3.6.1
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/gui/PKGBUILD
+  old_version: 3.6.1
+  new_version: 3.6.1
+  changed: False
+SVF will update the project version from 3.6.1 to 3.6.2.
+SVF will update configured version targets and /data/data/com.termux/files/home/Development/showMeEverything/CHANGELOG.md.
+current: 3.6.1
+next: 3.6.2
+impact: patch
+commit_count: 5
+changed: True
+authorized: True
+synchronization:
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/VERSION
+    old_version: 3.6.1
+    new_version: 3.6.2
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/src/config.zsh
+    old_version: 3.6.1
+    new_version: 3.6.2
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/showmeeverything-termux.yaml
+    old_version: 3.6.1
+    new_version: 3.6.2
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/cli/PKGBUILD
+    old_version: 3.6.1
+    new_version: 3.6.2
+    changed: True
+  -
+    file: /data/data/com.termux/files/home/Development/showMeEverything/packaging/arch/gui/PKGBUILD
+    old_version: 3.6.1
+    new_version: 3.6.2
+    changed: True
+changelog:
+  path: /data/data/com.termux/files/home/Development/showMeEverything/CHANGELOG.md
+  changed: True
+  authorized: True
+  notes: ### Fixes
+
+- handle Ctrl-C cleanly and warn on unknown dash-options (d3d0d14c)
+- add backend subprocess timeout and stdin=DEVNULL to prevent hangs (7ffcc5e5)
+
+### Maintenance
+
+- built v3.6.1 package and usyncronized verwion files (ae8ee3c1)
+
+/data/data/com.termux/files/usr/bin/termux-create-package
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+/data/data/com.termux/files/usr/bin/makepkg
+==> ERROR: PKGBUILD does not exist.
+Already up to date.
