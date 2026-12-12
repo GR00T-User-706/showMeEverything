@@ -39,17 +39,26 @@ SEARCH FLAGS:
   --all                  Broad scan without system-directory sweep.
   --environment, --env, -e
                          Search environment and shell variables.
-  --environment, --env, -e\n                         Search environment, shell variables, process\n                         environments, environment configuration, and\n                         application-defined environment variables.
+  --environment, --env, -e
+                         Search environment, shell variables, process
+                         environments, environment configuration, and
+                         application-defined environment variables.
   --aliases, -a          Search aliases.
   --builtins, -b         Search shell builtins.
   --command, -c          Search loaded commands.
   --functions, -f        Search shell functions.
-  --path, -P             Search PATH.\n  --prefix, -t           Search Termux $PREFIX.\n  --custom-path DIR      Search an explicitly selected directory.\n  --apt, --pacman, --dnf, --zypper, --apk\n                         Restrict package searches; multiple selectors combine.
+  --path, -P             Search PATH.
+  --prefix, -t           Search Termux $PREFIX.
+  --custom-path DIR      Search an explicitly selected directory.
+  --apt, --pacman, --dnf, --zypper, --apk
+                         Restrict package searches; multiple selectors combine.
   --manpages, --man, -M  Search manpage descriptions.
   --process, -x          Search running processes.
   --systemd, -s          Search systemd units.
   --modules, -m          Search loaded kernel modules.
-  --packages, -p, --pkg  Search package repository/database.\n  --apt, --pacman, --dnf, --zypper, --apk\n                         Select one or more package managers.
+  --packages, -p, --pkg  Search package repository/database.
+  --apt, --pacman, --dnf, --zypper, --apk
+                         Select one or more package managers.
   --installed, -i        Search installed packages.
   --not-installed, -n    Search packages not installed.
   --files, -F            Search package file database.
