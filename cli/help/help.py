@@ -50,8 +50,6 @@ SEARCH FLAGS:
   --path, -P             Search PATH.
   --prefix, -t           Search Termux $PREFIX.
   --custom-path DIR      Search an explicitly selected directory.
-  --apt, --pacman, --dnf, --zypper, --apk
-                         Restrict package searches; multiple selectors combine.
   --manpages, --man, -M  Search manpage descriptions.
   --process, -x          Search running processes.
   --systemd, -s          Search systemd units.
@@ -142,7 +140,7 @@ SEARCH GROUPS:
       environment, shell variables, PATH, commands, builtins, aliases,
       functions, manpages, systemd units, running processes, kernel modules,
       package repository, installed packages, package file DB,
-      not-installed packages, HOME, and system directories.
+      not-installed packages, HOME, system directories, and the Termux prefix.
 
       WARNING:
       Very large output, especially without SEARCH_TERM.
@@ -181,6 +179,13 @@ SHELL SEARCH FLAGS:
   --path, -P
       Search executable files in $PATH.
 
+  --prefix, -t
+      Search the Termux $PREFIX when running inside Termux.
+
+  --custom-path DIRECTORY
+      Search the explicitly supplied directory. DIRECTORY is required and
+      this opt-in search is excluded from --all and --ALL.
+
 DOCUMENTATION / PROCESS FLAGS:
   --manpages, --man, -M
       Search manpage descriptions with apropos.
@@ -197,6 +202,11 @@ DOCUMENTATION / PROCESS FLAGS:
 PACKAGE SEARCH FLAGS:
   --packages, -p, --pkg
       Search every detected package manager repository/database.
+
+  --apt, --pacman, --dnf, --zypper, --apk
+      Restrict package searches to the selected manager(s). Multiple
+      selectors combine, and their order does not affect selection.
+      These selectors require a package search flag.
 
   --installed, -i
       Search installed packages.
