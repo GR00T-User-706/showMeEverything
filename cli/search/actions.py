@@ -13,6 +13,8 @@ def action_names(argv):
     else:
         out=[]
     for arg in flag_argv:
+        if arg in ('--ALL','-A','--all'):
+            continue
         if arg in FLAGS and FLAGS[arg] not in out:
             out.append(FLAGS[arg])
     return out
