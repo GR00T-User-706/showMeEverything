@@ -142,7 +142,9 @@ PACKAGE SEARCH FLAGS:
   --apk
       Restrict package searches to APK.
 
-  Multiple selectors may be combined in any order.\n  Without one of these flags, package searches query every detected supported package manager.\n  Selectors require a package search flag.
+  Multiple selectors may be combined in any order.
+  Without one of these flags, package searches query every detected supported package manager.
+  Selectors require a package search flag.
 
 FILESYSTEM SEARCH FLAGS:
   --custom-path DIRECTORY
