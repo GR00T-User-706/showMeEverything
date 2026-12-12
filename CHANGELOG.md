@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.1]
+
+### Fixes
+
+- added 5he missing entry to the termux build file. (0022963f)
+
+
 ## [3.7.0]
 
 ### Features
