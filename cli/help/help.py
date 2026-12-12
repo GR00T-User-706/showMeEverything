@@ -13,7 +13,7 @@ HELP:
       --full-help        Show detailed help.
 
 OUTPUT OPTIONS:
-  --less                 Internal interactive pager.
+  --less                 Stream output through less -R when available.
   --sort                 Sort results alphabetically, case-insensitive.
   --pipe                 True machine-parseable output: stdout carries result
                          lines only. Disables color, headers, footer; ignores
@@ -110,7 +110,7 @@ HELP:
 
 OUTPUT OPTIONS:
   --less
-      Internal interactive pager.
+      Stream output through less -R when available; use the internal pager as fallback.
 
   --sort
       Sort search results alphabetically, case-insensitive.
