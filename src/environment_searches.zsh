@@ -34,6 +34,8 @@ search_environment() {
     fi
 
     local -a env_files=(
+        "$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.zshrc" "$HOME/.zlogin"
+        "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.bashrc" "$HOME/.profile"
         /etc/environment /etc/profile /etc/bash.bashrc /etc/zshenv
         /etc/zprofile /etc/zshrc /etc/profile.d/*(N)
         /etc/environment.d/*(N) /usr/lib/environment.d/*(N)
@@ -53,10 +55,11 @@ search_environment() {
     local root
     for root in "$HOME/.config" /etc /usr/share/doc /usr/share/man; do
         [[ -d "$root" ]] || continue
-        grep -RIEoh '([A-Z][A-Z0-9_]{2,})' "$root" 2>/dev/null |
-            sort -u | while IFS= read -r name; do
-                print -r -- "$name=<defined/documented> [$root]"
-            done >> "$tmp"
+        grep -RIlE "environment variable|env(ironment)?[[:space:]]+var|export[[:space:]]+" "$root" 2>/dev/null | while IFS= read -r file; do
+            grep -Eoh "[A-Z][A-Z0-9_]{2,}" "$file" 2>/dev/null | sort -u | while IFS= read -r name; do
+                print -r -- "$name=<defined/documented> [$file]"
+            done
+        done >> "$tmp"
     done
 
     awk '!seen[$0]++' "$tmp" | sme_filter "$pattern"
