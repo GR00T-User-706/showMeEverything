@@ -1,5 +1,6 @@
-"""Detect every available supported package manager, not just the first."""
+"""Detect supported package managers and apply explicit user selection."""
 import shutil
+from .. import config
 
 def get_package_managers():
     managers = []
@@ -13,7 +14,7 @@ def get_package_managers():
         managers.append("zypper")
     if shutil.which("apk"):
         managers.append("apk")
-    selected = getattr(__import__('..config', fromlist=['PACKAGE_MANAGER_FILTERS']), 'PACKAGE_MANAGER_FILTERS', [])
+    selected = config.PACKAGE_MANAGER_FILTERS
     return [manager for manager in managers if not selected or manager in selected]
 
 def get_package_manager():
