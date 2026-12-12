@@ -1,4 +1,5 @@
 import os
+from .. import config
 from ..output.filtering import filter_results
 from .common import type_ok
 
@@ -8,7 +9,7 @@ def search_termux_prefix(pattern=''):
         return
     for directory, dirs, files in os.walk(prefix):
         entries = list(files)
-        if 'd' in ('f',):
+        if 'd' in (config.SME_TYPES or 'f').split(','):
             entries.extend(dirs)
         for name in entries:
             path = os.path.join(directory, name)
