@@ -16,6 +16,7 @@ BASIC EXAMPLES:
   smecli --path python
   smecli --installed firefox
   smecli --home notes
+  smecli --custom-path /path/to/search notes
   smecli --all network
   smecli --ALL usb --less
   smecli --systemd ssh
@@ -138,6 +139,10 @@ PACKAGE SEARCH FLAGS:
   Without one of these flags, package searches query every detected supported package manager.
 
 FILESYSTEM SEARCH FLAGS:
+  --custom-path DIRECTORY
+      Search the explicitly supplied directory. DIRECTORY is required.
+      This opt-in search is not included in --all or --ALL.
+
   --home, -H
       Search $HOME.
 
