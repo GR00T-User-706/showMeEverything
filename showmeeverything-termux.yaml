@@ -21,6 +21,9 @@ data_files:
     - bin/showMeEverything
     - bin/smecli
 
+  lib/showMeEverything/environment_searches.zsh:
+    source: src/environment_searches.zsh
+
   lib/showMeEverything/config.zsh:
     source: src/config.zsh
 
