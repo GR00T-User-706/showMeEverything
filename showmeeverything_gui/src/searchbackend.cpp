@@ -34,6 +34,7 @@ SearchBackend::SearchBackend(QObject* parent)
     << "--packages" << "-p" << "--pkg" << "packages" << "pkg" << "p"
 
     << "--path" << "-P" << "path" << "P"
+    << "--custom-path" << "custom-path"
 
     << "--systemd" << "-s" << "systemd" << "s"
 
@@ -87,6 +88,7 @@ void SearchBackend::runSearch(const QString& args)
         {"process", "--process"}, {"x", "--process"},
         {"packages", "--packages"}, {"pkg", "--packages"}, {"p", "--packages"},
         {"path", "--path"}, {"P", "--path"},
+        {"custom-path", "--custom-path"},
         {"systemd", "--systemd"}, {"s", "--systemd"},
         {"system", "--system"}, {"R", "--system"},
         {"usr", "--usr"}, {"U", "--usr"}, {"etc", "--etc"}, {"E", "--etc"},
