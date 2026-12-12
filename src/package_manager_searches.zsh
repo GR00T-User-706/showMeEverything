@@ -3,7 +3,7 @@ readonly SME_SIG_PKGMAN="gr00t-user--706"
 # Persist package-manager errors outside the result stream.
 typeset -g SME_PACKAGE_ERRORS_LOGGED=0
 typeset -g SME_PACKAGE_ERROR_LOG=""
-typeset -g SME_PACKAGE_ERROR_MARKER="${TMPDIR:-/tmp}/sme-pm-errors-$$"
+typeset -ga SME_PACKAGE_MANAGER_FILTERS=()\ntypeset -g SME_PACKAGE_ERROR_MARKER="${TMPDIR:-/tmp}/sme-pm-errors-$$"
 sme_pm_run() {
     local manager="$1" operation="$2" term="$3"; shift 3
     local tmp condition log_path
@@ -35,10 +35,12 @@ sme_pm_run() {
             command -v dnf >/dev/null 2>&1 && managers+=(dnf)
             command -v zypper >/dev/null 2>&1 && command -v rpm >/dev/null 2>&1 && managers+=(zypper)
             command -v apk >/dev/null 2>&1 && managers+=(apk)
-            if [[ -n "${SME_PACKAGE_MANAGER_FILTER:-}" ]]; then
-                local selected=()
+            if (( ${#SME_PACKAGE_MANAGER_FILTERS[@]} > 0 )); then
+                local selected=() requested
                 for manager in "${managers[@]}"; do
-                    [[ "$manager" == "$SME_PACKAGE_MANAGER_FILTER" ]] && selected+=("$manager")
+                    for requested in "${SME_PACKAGE_MANAGER_FILTERS[@]}"; do
+                        [[ "$manager" == "$requested" ]] && selected+=("$manager")
+                    done
                 done
                 managers=("${selected[@]}")
             fi
