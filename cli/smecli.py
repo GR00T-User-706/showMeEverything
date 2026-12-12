@@ -30,23 +30,36 @@ def pager(path):
 
 def emit(actions,terms,use_pager):
     terms = terms or [""]
-    f=tempfile.NamedTemporaryFile('w+',encoding='utf-8',delete=False); path=f.name
+    stream = tempfile.NamedTemporaryFile('w+',encoding='utf-8',delete=False) if use_pager else None
+    path = stream.name if stream else None
+    output = stream if stream else sys.stdout
     try:
         for term in terms:
             for name,results in execute(actions,term):
-                if not config.PIPE_MODE: f.write('#=========================================================#\nSearching '+name+' for '+term+'...\n#=========================================================#\n')
-                for result in results: f.write(result+'\n')
-        if not config.PIPE_MODE: f.write('#=========================================================#\n'+config.terminal_info()+'\n#=========================================================#\n')
-        f.close()
-        if use_pager: pager(path)
+                if not config.PIPE_MODE:
+                    output.write('#=========================================================#\nSearching '+name+' for '+term+'...\n#=========================================================#\n')
+                    if not use_pager: output.flush()
+                for result in results:
+                    output.write(result+'\n')
+                    if not use_pager: output.flush()
+        if not config.PIPE_MODE:
+            output.write('#=========================================================#\n'+config.terminal_info()+'\n#=========================================================#\n')
+        if use_pager:
+            stream.close()
+            pager(path)
         else:
-            with open(path,encoding='utf-8') as out: shutil.copyfileobj(out,sys.stdout)
+            output.flush()
     finally:
-        try: os.unlink(path)
-        except OSError: pass
+        if stream and not stream.closed: stream.close()
+        if path:
+            try: os.unlink(path)
+            except OSError: pass
 
 def main(argv=None):
-    argv=list(sys.argv[1:] if argv is None else argv); args,unknown=parse_arguments(argv)
+    argv=list(sys.argv[1:] if argv is None else argv); args,unknown,errors=parse_arguments(argv)
+    if errors:
+        for error in errors: print('smecli2: ERROR: '+error,file=sys.stderr)
+        return 2
     if args.full_help: show_full_help(); return 0
     if args.help: show_help(); return 0
     if args.version:
@@ -59,7 +72,20 @@ def main(argv=None):
     if not re.fullmatch(r'[bcdflpsD]+(,[bcdflpsD]+)*',sme_types):
         print("smecli2: invalid --type value '%s' (allowed letters: b c d p f l s D, comma-separated)"%sme_types,file=sys.stderr); return 1
     config.SME_TYPES=sme_types
+    config.CUSTOM_SEARCH_PATH=args.custom_path or None
+    config.PACKAGE_MANAGER_FILTERS=args.package_managers
     actions=action_names(argv)
+    package_actions={'packages','installed','files','not_installed'}
+    if args.package_managers and not package_actions.intersection(actions):
+        print('smecli2: package-manager selectors require a package search flag (--pkg, --installed, --files, or --not-installed).',file=sys.stderr)
+        return 2
+    if args.package_managers:
+        from .package_manager_searches.detection import get_package_managers
+        available=get_package_managers()
+        missing=[name for name in args.package_managers if name not in available]
+        if missing:
+            print('smecli2: requested package manager(s) unavailable: '+', '.join(missing),file=sys.stderr)
+            return 2
     if not actions:
         print('smecli2: No search flags given',file=sys.stderr); print('smecli2: for more information try [smecli2 --help]',file=sys.stderr); return 1
     config.PIPE_MODE=args.pipe; config.COLOR_MODE=not args.pipe; config.REGEX=not args.glob; config.SORT_MODE=args.sort; config.EXCLUDE_DOTFILES=args.exclude_dotfiles
