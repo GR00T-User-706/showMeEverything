@@ -3,7 +3,8 @@ readonly SME_SIG_PKGMAN="gr00t-user--706"
 # Persist package-manager errors outside the result stream.
 typeset -g SME_PACKAGE_ERRORS_LOGGED=0
 typeset -g SME_PACKAGE_ERROR_LOG=""
-typeset -ga SME_PACKAGE_MANAGER_FILTERS=()\ntypeset -g SME_PACKAGE_ERROR_MARKER="${TMPDIR:-/tmp}/sme-pm-errors-$$"
+typeset -ga SME_PACKAGE_MANAGER_FILTERS=()
+typeset -g SME_PACKAGE_ERROR_MARKER="${TMPDIR:-/tmp}/sme-pm-errors-$$"
 sme_pm_run() {
     local manager="$1" operation="$2" term="$3"; shift 3
     local tmp condition log_path
@@ -114,7 +115,8 @@ sme_pm_run() {
                 header0 "$info"
                 comm -23 \
                     <(sme_pm_run apt not_installed_available "$1" apt-cache pkgnames | sort -u) \
-                    <(sme_pm_run apt not_installed_installed "$1" dpkg-query -W -f='${binary:Package}\n' | sort -u) | sme_filter "$1" | sme_sort
+                    <(sme_pm_run apt not_installed_installed "$1" dpkg-query -W -f='${binary:Package}
+' | sort -u) | sme_filter "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
@@ -179,7 +181,8 @@ sme_pm_run() {
             zypper_installed_packages_search() {
                 local info="Searching installed Zypper packages for $1..."
                 header0 "$info"
-                sme_pm_run zypper installed_search "$1" rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sme_filter "$1" | sme_sort
+                sme_pm_run zypper installed_search "$1" rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}
+' | sme_filter "$1" | sme_sort
             }
 
             #--------not installed----------#
@@ -188,7 +191,8 @@ sme_pm_run() {
                 header0 "$info"
                 comm -23 \
                     <(sme_pm_run zypper not_installed_available "$1" zypper search | awk 'NR > 4 {print $3}' | sort -u) \
-                    <(sme_pm_run zypper not_installed_installed "$1" rpm -qa --qf '%{NAME}\n' | sort -u) | sme_filter "$1" | sme_sort
+                    <(sme_pm_run zypper not_installed_installed "$1" rpm -qa --qf '%{NAME}
+' | sort -u) | sme_filter "$1" | sme_sort
             }
 
             # --------- files DB ---------- #
