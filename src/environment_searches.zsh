@@ -9,12 +9,9 @@ search_environment() {
         print -r -- "$line [current environment]"
     done >> "$tmp"
 
-    # Include variables visible in the invoking Zsh process, including
-    # non-exported shell variables.
-    typeset -pm 2>/dev/null | sed -E 's/^typeset[^ ]* //' | while IFS= read -r line; do
-        [[ "$line" == *=* ]] && print -r -- "$line [shell variable]"
-    done >> "$tmp"
-
+    # Startup-file assignments are scanned below, matching the Python
+    # implementation's shell-variable discovery without reporting this
+    # function's own local variables.
     if command -v systemctl >/dev/null 2>&1; then
         systemctl show-environment 2>/dev/null | while IFS= read -r line; do
             print -r -- "$line [systemd system]"
