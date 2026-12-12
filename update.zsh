@@ -25,14 +25,50 @@ set_ver() {
 	svf next --yes || return
 }
 build_pkg() {
-	if command -v termux-create-package; then
-		termux-create-package ./showmeeverything-termux.yaml || TCP_BUILD="failed"
-		TCP_BUILD="success"
+	local REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+	if command -v termux-create-package >/dev/null 2>&1; then
+		echo "attempting to build Termux package showmeeverything"
+		if (cd "$REPO_ROOT" && termux-create-package ./showmeeverything-termux.yaml); then
+			TCP_BUILD="success"
+		else
+			TCP_BUILD="failed"
+		fi
+	else
+		TCP_BUILD="unavailable"
 	fi
-	if command -v makepkg; then
-		makepkg ./packaging/arch/{cli,gui}/PKGBUILD || ARCH_BUILD="failed"
-		ARCH_BUILD="success"
+
+	if command -v makepkg >/dev/null 2>&1; then
+		echo "attempting to build Arch CLI package showMeEverything-cli"
+		if (cd "$REPO_ROOT/packaging/arch/cli" && makepkg); then
+			ARCH_CLI_BUILD="success"
+		else
+			ARCH_CLI_BUILD="failed"
+		fi
+
+		if [[ "$ARCH_CLI_BUILD" == "success" ]]; then
+			echo "attempting to build Arch GUI package showMeEverything-gui"
+			if (cd "$REPO_ROOT/packaging/arch/gui" && makepkg); then
+				ARCH_GUI_BUILD="success"
+			else
+				ARCH_GUI_BUILD="failed"
+			fi
+		else
+			ARCH_GUI_BUILD="skipped"
+			echo "Arch CLI build failed; skipping GUI build"
+		fi
+
+		if [[ "$ARCH_CLI_BUILD" == "success" ]] && [[ "$ARCH_GUI_BUILD" == "success" ]]; then
+			ARCH_BUILD="success"
+		else
+			ARCH_BUILD="failed"
+		fi
+	else
+		ARCH_CLI_BUILD="unavailable"
+		ARCH_GUI_BUILD="skipped"
+		ARCH_BUILD="unavailable"
 	fi
+
 	if [[ "$ARCH_BUILD" == "failed" ]] && [[ "$TCP_BUILD" == "failed" ]]; then
 		echo "both builds failed exit code 1" && exit 1
 	fi
