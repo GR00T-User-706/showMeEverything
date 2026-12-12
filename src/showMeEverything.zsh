@@ -18,6 +18,7 @@ source "$SME_MODULE_DIR/package_manager_searches.zsh"
 source "$SME_MODULE_DIR/filesystem_searches.zsh"
 source "$SME_MODULE_DIR/help.zsh"
 source "$SME_MODULE_DIR/termux_searches.zsh"
+source "$SME_MODULE_DIR/environment_searches.zsh"
 
 sme_sort() {
     if [ "$SORT_MODE" = 1 ]; then
@@ -146,7 +147,7 @@ smecli() {
     local has_ALL=false
     local has_all=false
     local has_system=false
-    local package_manager_filter=""
+    local -a package_manager_filters=()
     local custom_search_path=""
     if [ "${SMECLI_GUI_MODE:-0}" -eq 1 ]; then
         PIPE_MODE=1
@@ -190,11 +191,11 @@ smecli() {
                 FOOTER=0
             ;;
             --glob) REGEX=0 ;;
-            --apt) package_manager_filter="apt" ;;
-            --pacman) package_manager_filter="pacman" ;;
-            --dnf) package_manager_filter="dnf" ;;
-            --zypper) package_manager_filter="zypper" ;;
-            --apk) package_manager_filter="apk" ;;
+            --apt) package_manager_filters+=(apt) ;;
+            --pacman) package_manager_filters+=(pacman) ;;
+            --dnf) package_manager_filters+=(dnf) ;;
+            --zypper) package_manager_filters+=(zypper) ;;
+            --apk) package_manager_filters+=(apk) ;;
             -v|--version)
                 echo "SME_VERSION: $SME_VERSION"
                 echo "SME_SIGNATURE: $SME_SIGNATURE"
