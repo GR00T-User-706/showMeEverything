@@ -142,3 +142,32 @@ search_sbin() {
         find /sbin "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
     fi
 }
+
+# Search one explicitly selected filesystem path. This search is opt-in and is
+# deliberately excluded from the --all and --ALL action groups.
+search_custom_path() {
+    local search_root="${CUSTOM_SEARCH_PATH:-}"
+    local info="Searching custom path $search_root for $1..."
+
+    if [ -z "$search_root" ] || [ ! -d "$search_root" ]; then
+        print -u2 -- "ERROR: custom search path is missing or is not a directory: $search_root"
+        return 1
+    fi
+
+    header0 "$info"
+
+    if [ "$exclude_dotfiles" = true ]; then
+        if [ "$REGEX" -eq 1 ]; then
+            find "$search_root" -type "$SME_TYPES" ! -path '*/.*' 2>/dev/null | sme_filter "$1" | sme_sort
+        else
+            find "$search_root" -type "$SME_TYPES" ! -path '*/.*' -iname "*$1*" 2>/dev/null | sme_sort
+        fi
+    else
+        if [ "$REGEX" -eq 1 ]; then
+            find "$search_root" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
+        else
+            find "$search_root" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        fi
+    fi
+}
+
