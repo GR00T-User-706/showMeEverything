@@ -64,8 +64,11 @@ def main(argv=None):
         print('smecli2: No search flags given',file=sys.stderr); print('smecli2: for more information try [smecli2 --help]',file=sys.stderr); return 1
     config.PIPE_MODE=args.pipe; config.COLOR_MODE=not args.pipe; config.REGEX=not args.glob; config.SORT_MODE=args.sort; config.EXCLUDE_DOTFILES=args.exclude_dotfiles
     terms=list(args.search_terms)+list(unknown)
+    if unknown:
+        print('smecli2: WARNING: unknown option(s) '+' '.join(unknown)+' treated as search term(s); for valid flags try [smecli2 --help]',file=sys.stderr)
     try: emit(actions,terms,args.less and not args.pipe)
     except BrokenPipeError: return 0
+    except KeyboardInterrupt: print('smecli2: interrupted',file=sys.stderr); return 130
     except Exception as exc: print('smecli2: '+str(exc),file=sys.stderr); return 1
     from .package_manager_searches.backend import diagnostics
     errors_logged, error_log = diagnostics()
