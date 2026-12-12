@@ -103,32 +103,27 @@ def _application_variables(pattern):
     # Discover documented/configured variable names without executing applications.
     roots = [Path.home() / ".config", Path("/etc"), Path("/usr/share/doc"), Path("/usr/share/man")]
     seen = set()
+    context = re.compile(r"(?i)(environment variable|env(?:ironment)?\\s+var|export\\s+)")
     for root in roots:
         if not root.exists():
             continue
         try:
-            candidates = root.rglob("*")
+            for path in root.rglob("*"):
+                if not path.is_file() or path in seen:
+                    continue
+                seen.add(path)
+                try:
+                    with path.open("r", encoding="utf-8", errors="ignore") as stream:
+                        if not any(context.search(line) for line in stream):
+                            continue
+                    with path.open("r", encoding="utf-8", errors="ignore") as stream:
+                        for line in stream:
+                            for name in _ENV_NAME.findall(line):
+                                yield from _emit(name, "<defined/documented>", str(path), pattern)
+                except OSError:
+                    continue
         except OSError:
             continue
-        count = 0
-        for path in candidates:
-            if count >= 5000:
-                break
-            if not path.is_file() or path in seen:
-                continue
-            seen.add(path)
-            count += 1
-            try:
-                if path.stat().st_size > 2 * 1024 * 1024:
-                    continue
-                text = path.read_text(encoding="utf-8", errors="ignore")
-            except (OSError, UnicodeDecodeError):
-                continue
-            if not re.search(r"(?i)(environment variable|env(?:ironment)?\s+var|export\s+)", text):
-                continue
-            for name in _ENV_NAME.findall(text):
-                yield from _emit(name, "<defined/documented>", str(path), pattern)
-
 
 def search_environment(pattern=""):
     seen = set()
