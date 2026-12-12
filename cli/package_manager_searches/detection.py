@@ -13,7 +13,8 @@ def get_package_managers():
         managers.append("zypper")
     if shutil.which("apk"):
         managers.append("apk")
-    return managers
+    selected = getattr(__import__('..config', fromlist=['PACKAGE_MANAGER_FILTERS']), 'PACKAGE_MANAGER_FILTERS', [])
+    return [manager for manager in managers if not selected or manager in selected]
 
 def get_package_manager():
     """Compatibility alias; now returns the complete list."""
