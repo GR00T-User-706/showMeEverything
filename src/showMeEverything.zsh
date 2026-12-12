@@ -204,6 +204,7 @@ smecli() {
 
             --ALL | -A )
                 actions+=(
+                    search_environment
                     search_path
                     search_loaded_commands
                     search_builtins
@@ -224,6 +225,7 @@ smecli() {
             ;;
             --all )
                 actions+=(
+                    search_environment
                     search_path
                     search_loaded_commands
                     search_builtins
@@ -346,10 +348,31 @@ smecli() {
     #=========================================================#
     # PACKAGE MANAGER SELECTION
     #=========================================================#
-    if [ -n "$package_manager_filter" ]; then
-        SME_PACKAGE_MANAGER_FILTER="$package_manager_filter"
-    else
-        unset SME_PACKAGE_MANAGER_FILTER
+    SME_PACKAGE_MANAGER_FILTERS=("${package_manager_filters[@]}")
+    if [ ${#package_manager_filters[@]} -gt 0 ]; then
+        local has_package_action=false manager
+        for fn in "${actions[@]}"; do
+            case "$fn" in
+                search_package_repo|search_installed_packages|search_package_files_db|search_packages_not_installed) has_package_action=true ;;
+            esac
+        done
+        if [ "$has_package_action" = false ]; then
+            print -u2 -- "ERROR: package-manager selectors require --pkg, --installed, --files, or --not-installed"
+            return 2
+        fi
+        for manager in "${package_manager_filters[@]}"; do
+            case "$manager" in
+                apt) command -v apt-cache >/dev/null 2>&1 && command -v dpkg-query >/dev/null 2>&1 ;;
+                pacman) command -v pacman >/dev/null 2>&1 ;;
+                dnf) command -v dnf >/dev/null 2>&1 ;;
+                zypper) command -v zypper >/dev/null 2>&1 && command -v rpm >/dev/null 2>&1 ;;
+                apk) command -v apk >/dev/null 2>&1 ;;
+            esac
+            if [ $? -ne 0 ]; then
+                print -u2 -- "ERROR: requested package manager is unavailable: $manager"
+                return 2
+            fi
+        done
     fi
 
     #=========================================================#
