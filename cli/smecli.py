@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os,sys,re,shutil,tempfile,termios,tty
+import os,sys,re,shutil,tempfile,termios,tty,subprocess
 from . import config
 from .help.help import show_help, show_full_help
 from .search.arguments import parse_arguments
@@ -30,27 +30,37 @@ def pager(path):
 
 def emit(actions,terms,use_pager):
     terms = terms or [""]
-    stream = tempfile.NamedTemporaryFile('w+',encoding='utf-8',delete=False) if use_pager else None
+    live_pager = use_pager and sys.stdin.isatty() and sys.stdout.isatty() and shutil.which('less')
+    fallback_pager = use_pager and sys.stdin.isatty() and sys.stdout.isatty() and not live_pager
+    stream = tempfile.NamedTemporaryFile('w+',encoding='utf-8',delete=False) if fallback_pager else None
     path = stream.name if stream else None
-    output = stream if stream else sys.stdout
+    process = subprocess.Popen(['less','-R'],stdin=subprocess.PIPE,text=True) if live_pager else None
+    output = stream if stream else (process.stdin if process else sys.stdout)
     try:
         for term in terms:
             for name,results in execute(actions,term):
                 if not config.PIPE_MODE:
                     output.write('#=========================================================#\nSearching '+name+' for '+term+'...\n#=========================================================#\n')
-                    if not use_pager: output.flush()
+                    output.flush()
                 for result in results:
                     output.write(result+'\n')
-                    if not use_pager: output.flush()
+                    output.flush()
         if not config.PIPE_MODE:
             output.write('#=========================================================#\n'+config.terminal_info()+'\n#=========================================================#\n')
-        if use_pager:
-            stream.close()
-            pager(path)
-        else:
             output.flush()
+    except BrokenPipeError:
+        pass
     finally:
-        if stream and not stream.closed: stream.close()
+        if process:
+            try:
+                process.stdin.close()
+            except (BrokenPipeError, OSError):
+                pass
+            process.wait()
+        if stream:
+            stream.close()
+        if fallback_pager:
+            pager(path)
         if path:
             try: os.unlink(path)
             except OSError: pass
@@ -100,7 +110,6 @@ def main(argv=None):
     if unknown:
         print('smecli2: WARNING: unknown option(s) '+' '.join(unknown)+' treated as search term(s); for valid flags try [smecli2 --help]',file=sys.stderr)
     try: emit(actions,terms,args.less and not args.pipe)
-    except BrokenPipeError: return 0
     except KeyboardInterrupt: print('smecli2: interrupted',file=sys.stderr); return 130
     except Exception as exc: print('smecli2: '+str(exc),file=sys.stderr); return 1
     from .package_manager_searches.backend import diagnostics
