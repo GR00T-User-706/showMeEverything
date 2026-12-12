@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.1]
+
+### Performance
+
+- made the help pipe output into less for ease of use and access (0f53adfa)
+
+
 ## [3.6.0]
 
 ### Features
