@@ -53,6 +53,7 @@ ApplicationWindow {
         "p": "--packages",
         "path": "--path",
         "P": "--path",
+        "custom-path": "--custom-path",
         "systemd": "--systemd",
         "s": "--systemd",
         "system": "--system",
