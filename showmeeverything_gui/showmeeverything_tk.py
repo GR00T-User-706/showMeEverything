@@ -34,6 +34,7 @@ FLAG_GROUPS = {
     "process": ["--process", "-x"],
     "packages": ["--packages", "-p", "--pkg"],
     "path": ["--path", "-P"],
+    "custom-path": ["--custom-path"],
     "systemd": ["--systemd", "-s"],
     "system": ["--system", "-R"],
     "excludeDotFiles": ["--excludeDotFiles", "--nodot"],
