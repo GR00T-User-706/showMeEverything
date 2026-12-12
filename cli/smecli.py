@@ -83,6 +83,9 @@ def main(argv=None):
         print("smecli2: invalid --type value '%s' (allowed letters: b c d p f l s D, comma-separated)"%sme_types,file=sys.stderr); return 1
     config.SME_TYPES=sme_types
     config.CUSTOM_SEARCH_PATH=args.custom_path or None
+    if config.CUSTOM_SEARCH_PATH and not os.path.isdir(config.CUSTOM_SEARCH_PATH):
+        print('smecli2: ERROR: custom search path is not a directory: '+config.CUSTOM_SEARCH_PATH,file=sys.stderr)
+        return 2
     config.PACKAGE_MANAGER_FILTERS=args.package_managers
     actions=action_names(argv)
     broad_mode=any(flag in flag_argv for flag in ('--ALL','-A','--all'))
