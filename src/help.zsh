@@ -76,6 +76,12 @@ SEARCH GROUPS:
 
       Safer than --ALL, but still potentially large.
 
+ENVIRONMENT SEARCH FLAGS:
+  --environment, --env, -e
+      Search exported variables, shell startup assignments, systemd and
+      readable process environments, system environment files, and
+      documented application variables.
+
 SHELL SEARCH FLAGS:
   --aliases, -a
       Search loaded shell aliases.
