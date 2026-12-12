@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.7.0]
+
+### Features
+
+- map custom path flag in QML GUI (38c8d3dc)
+- allow custom path search in QML backend (d114c51b)
+- allow custom path search in Tk GUI (243f0c8b)
+- add custom path option and route diagnostics through footer (6b26835b)
+- add explicit custom filesystem path search (2340206e)
+
+### Fixes
+
+- build Termux and Arch packages independently (1d0aa76e)
+
+### Documentation
+
+- document custom path search option (25825b01)
+
+### Maintenance
+
+- generated new packages (8177f0c0)
+
+
 ## [3.6.2]
 
 ### Fixes
