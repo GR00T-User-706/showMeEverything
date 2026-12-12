@@ -44,12 +44,12 @@ SEARCH FLAGS:
   --builtins, -b         Search shell builtins.
   --command, -c          Search loaded commands.
   --functions, -f        Search shell functions.
-  --path, -P             Search PATH.
+  --path, -P             Search PATH.\n  --prefix, -t           Search Termux $PREFIX.\n  --custom-path DIR      Search an explicitly selected directory.\n  --apt, --pacman, --dnf, --zypper, --apk\n                         Restrict package searches; multiple selectors combine.
   --manpages, --man, -M  Search manpage descriptions.
   --process, -x          Search running processes.
   --systemd, -s          Search systemd units.
   --modules, -m          Search loaded kernel modules.
-  --packages, -p, --pkg  Search package repository/database.
+  --packages, -p, --pkg  Search package repository/database.\n  --apt, --pacman, --dnf, --zypper, --apk\n                         Select one or more package managers.
   --installed, -i        Search installed packages.
   --not-installed, -n    Search packages not installed.
   --files, -F            Search package file database.
