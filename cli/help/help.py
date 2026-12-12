@@ -49,7 +49,7 @@ SEARCH FLAGS:
   --functions, -f        Search shell functions.
   --path, -P             Search PATH.
   --prefix, -t           Search Termux $PREFIX.
-  --custom-path DIR      Search an explicitly selected directory.
+  --custom-path DIRECTORY Search an explicitly selected directory.
   --manpages, --man, -M  Search manpage descriptions.
   --process, -x          Search running processes.
   --systemd, -s          Search systemd units.
