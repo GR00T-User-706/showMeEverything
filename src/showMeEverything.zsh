@@ -191,11 +191,11 @@ smecli() {
                 FOOTER=0
             ;;
             --glob) REGEX=0 ;;
-            --apt) package_manager_filters+=(apt) ;;
-            --pacman) package_manager_filters+=(pacman) ;;
-            --dnf) package_manager_filters+=(dnf) ;;
-            --zypper) package_manager_filters+=(zypper) ;;
-            --apk) package_manager_filters+=(apk) ;;
+            --apt) [[ " ${package_manager_filters[*]} " == *" apt "* ]] || package_manager_filters+=(apt) ;;
+            --pacman) [[ " ${package_manager_filters[*]} " == *" pacman "* ]] || package_manager_filters+=(pacman) ;;
+            --dnf) [[ " ${package_manager_filters[*]} " == *" dnf "* ]] || package_manager_filters+=(dnf) ;;
+            --zypper) [[ " ${package_manager_filters[*]} " == *" zypper "* ]] || package_manager_filters+=(zypper) ;;
+            --apk) [[ " ${package_manager_filters[*]} " == *" apk "* ]] || package_manager_filters+=(apk) ;;
             -v|--version)
                 echo "SME_VERSION: $SME_VERSION"
                 echo "SME_SIGNATURE: $SME_SIGNATURE"
@@ -283,6 +283,21 @@ smecli() {
         esac
         shift
     done
+
+    # Keep action execution unique, matching the Python dispatcher.
+    local -a unique_actions=()
+    local seen_action duplicate_action
+    for fn in "${actions[@]}"; do
+        duplicate_action=false
+        for seen_action in "${unique_actions[@]}"; do
+            if [ "$seen_action" = "$fn" ]; then
+                duplicate_action=true
+                break
+            fi
+        done
+        [ "$duplicate_action" = false ] && unique_actions+=("$fn")
+    done
+    actions=("${unique_actions[@]}")
 
     if [[ ! "$SME_TYPES" =~ ^[bcdflpsD]+(,[bcdflpsD]+)*$ ]]; then
         echo "$0: invalid --type value '$SME_TYPES' (allowed letters: b c d p f l s D, comma-separated)" >&2
