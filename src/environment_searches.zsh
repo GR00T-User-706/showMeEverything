@@ -41,7 +41,7 @@ search_environment() {
     for file in "${env_files[@]}"; do
         [[ -f "$file" && -r "$file" ]] || continue
         while IFS= read -r line; do
-            line="${line##[[:space:]]#}"
+            line="${line#"${line%%[![:space:]]*}"}"
             [[ -z "$line" || "$line" == \#* || "$line" != *=* ]] && continue
             print -r -- "$line [$file]"
         done < "$file" >> "$tmp"
@@ -52,7 +52,7 @@ search_environment() {
     local root
     for root in "$HOME/.config" /etc /usr/share/doc /usr/share/man; do
         [[ -d "$root" ]] || continue
-        grep -RIlE "environment variable|env(ironment)?[[:space:]]+var|export[[:space:]]+" "$root" 2>/dev/null | while IFS= read -r file; do
+        grep -RIlEi "environment variable|env(ironment)?[[:space:]]+var|export[[:space:]]+" "$root" 2>/dev/null | while IFS= read -r file; do
             grep -Eoh "[A-Z][A-Z0-9_]{2,}" "$file" 2>/dev/null | sort -u | while IFS= read -r name; do
                 print -r -- "$name=<defined/documented> [$file]"
             done
