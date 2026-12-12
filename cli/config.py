@@ -13,6 +13,8 @@ REGEX = True
 SORT_MODE = False
 EXCLUDE_DOTFILES = False
 SME_TYPES = "f"
+CUSTOM_SEARCH_PATH = None
+PACKAGE_MANAGER_FILTERS = []
 CURRENT_SHELL = os.path.basename(os.environ.get("SHELL", "")) or "sh"
 
 
