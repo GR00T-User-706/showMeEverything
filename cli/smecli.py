@@ -90,7 +90,7 @@ def main(argv=None):
     actions=action_names(argv)
     broad_mode=any(flag in flag_argv for flag in ('--ALL','-A','--all'))
     if broad_mode:
-        allowed={'environment','path','command','builtins','aliases','functions','manpages','systemd','process','modules','packages','installed','files','not_installed','home','system','prefix','apt_installed','apt_not_installed','apt_files','pacman_installed','pacman_not_installed','pacman_files','dnf_installed','dnf_not_installed','dnf_files','zypper_installed','zypper_not_installed','zypper_files','apk_installed','apk_not_installed','apk_files'}
+        allowed={'environment','path','command','builtins','aliases','functions','manpages','systemd','process','modules','packages','installed','files','not_installed','home','system','prefix'}
         rejected=[name for name in actions if name not in allowed]
         if rejected:
             print('smecli2: when using --all/--ALL, custom searches and non-group actions are not allowed alongside.',file=sys.stderr)
