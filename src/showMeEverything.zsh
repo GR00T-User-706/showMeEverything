@@ -317,7 +317,7 @@ smecli() {
     local has_package_action=false
     for fn in "${actions[@]}"; do
         case "$fn" in
-            search_package_repo|search_installed_packages|search_packages_not_installed|search_package_files_db|search_*_installed_packages|search_*_packages_not_installed|search_*_package_files_db)
+            search_package_repo|search_installed_packages|search_packages_not_installed|search_package_files_db)
                 has_package_action=true
                 ;;
         esac
