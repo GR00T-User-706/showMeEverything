@@ -81,7 +81,11 @@ sme_pm_run() {
             pacman_files_db_search() {
                 local info="Searching Pacman file database for $1..."
                 header0 "$info"
-                sme_pm_run pacman file_database_search "$1" pacman -Fx '.*' | sme_filter "$1" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run pacman file_database_search "$1" pacman -Fx '.*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run pacman file_database_search "$1" pacman -F "$1" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
@@ -119,7 +123,11 @@ sme_pm_run() {
             apt_files_db_search() {
                 local info="Searching installed APT/DPKG file ownership for $1..."
                 header0 "$info"
-                sme_pm_run apt file_ownership_search "$1" dpkg -S '*' | sme_filter "$1" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run apt file_ownership_search "$1" dpkg -S '*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run apt file_ownership_search "$1" dpkg -S "*$1*" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
@@ -156,7 +164,11 @@ sme_pm_run() {
             dnf_files_db_search() {
                 local info="Searching DNF/RPM file ownership for $1..."
                 header0 "$info"
-                sme_pm_run dnf file_database_search "$1" repoquery -l '*' | sme_filter "$1" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run dnf file_database_search "$1" repoquery -l '*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run dnf file_database_search "$1" repoquery -f "*$1*" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
