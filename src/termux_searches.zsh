@@ -9,9 +9,5 @@ search_termux_prefix() {
 	fi
 	local info="Searching the termUX \$PREFIX:[$PREFIX] for $1..."
 	header0 "$info"
-	if [ "$REGEX" -eq 1 ]; then
-		find "$PREFIX" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
-	else
-		find "$PREFIX" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
-	fi
+	find "$PREFIX" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
 }

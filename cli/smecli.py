@@ -97,7 +97,10 @@ def main(argv=None):
             return 1
     if args.package_managers or args.package_manager_operations:
         from .package_manager_searches.detection import get_package_managers
+        selected_managers=config.PACKAGE_MANAGER_FILTERS
+        config.PACKAGE_MANAGER_FILTERS=[]
         available=get_package_managers()
+        config.PACKAGE_MANAGER_FILTERS=selected_managers
         requested=set(args.package_managers) | {manager for manager, _ in args.package_manager_operations}
         missing=sorted(requested - set(available))
         if missing:

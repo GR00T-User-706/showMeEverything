@@ -156,7 +156,7 @@ sme_pm_run() {
             dnf_files_db_search() {
                 local info="Searching DNF/RPM file ownership for $1..."
                 header0 "$info"
-                sme_pm_run dnf file_database_search "$1" repoquery -l | sme_filter "$1" | sme_sort
+                sme_pm_run dnf file_database_search "$1" repoquery -l '*' | sme_filter "$1" | sme_sort
             }
         }
     }
