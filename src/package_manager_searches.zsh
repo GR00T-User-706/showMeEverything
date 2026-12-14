@@ -304,3 +304,21 @@ sme_pm_run() {
         }
     }
 }
+
+
+# Explicit manager/operation entry points used by the manager-specific CLI flags.
+search_apt_installed_packages() { apt_installed_packages_search "$1"; }
+search_apt_packages_not_installed() { apt_search_not_installed "$1"; }
+search_apt_package_files_db() { apt_files_db_search "$1"; }
+search_pacman_installed_packages() { pacman_installed_packages_search "$1"; }
+search_pacman_packages_not_installed() { pacman_search_not_installed "$1"; }
+search_pacman_package_files_db() { pacman_files_db_search "$1"; }
+search_dnf_installed_packages() { dnf_installed_packages_search "$1"; }
+search_dnf_packages_not_installed() { dnf_search_not_installed "$1"; }
+search_dnf_package_files_db() { dnf_files_db_search "$1"; }
+search_zypper_installed_packages() { zypper_installed_packages_search "$1"; }
+search_zypper_packages_not_installed() { zypper_search_not_installed "$1"; }
+search_zypper_package_files_db() { zypper_files_db_search "$1"; }
+search_apk_installed_packages() { apk_installed_packages_search "$1"; }
+search_apk_packages_not_installed() { apk_search_not_installed "$1"; }
+search_apk_package_files_db() { apk_files_db_search "$1"; }
