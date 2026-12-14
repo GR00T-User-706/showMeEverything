@@ -48,7 +48,7 @@ OUTPUT OPTIONS:
       are logged silently in pipe mode.
 
   --glob
-      Use literal/fixed-string matching instead of regex mode.
+      Use literal/glob-style matching instead of regex mode.
 
   --include PATTERN
       Require an additional matching pattern (AND). Repeatable.
