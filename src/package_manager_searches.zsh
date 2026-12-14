@@ -81,7 +81,11 @@ sme_pm_run() {
             pacman_files_db_search() {
                 local info="Searching Pacman file database for $1..."
                 header0 "$info"
-                sme_pm_run pacman file_database_search "$1" pacman -F "$1" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run pacman file_database_search "$1" pacman -Fx '.*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run pacman file_database_search "$1" pacman -F "$1" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
@@ -95,11 +99,7 @@ sme_pm_run() {
             apt_full_repo_search() {
                 local info="Searching APT repo for $1..."
                 header0 "$info"
-                if [ -z "$1" ]; then
-                    sme_pm_run apt repository_search "$1" apt list | sme_sort
-                else
-                    sme_pm_run apt repository_search "$1" apt list | sme_sort | sme_filter "$1" | sme_sort
-                fi
+                sme_pm_run apt repository_search "$1" apt list | sme_filter "$1" | sme_sort
             }
 
             # -------- installed ---------- #
@@ -123,7 +123,11 @@ sme_pm_run() {
             apt_files_db_search() {
                 local info="Searching installed APT/DPKG file ownership for $1..."
                 header0 "$info"
-                sme_pm_run apt file_ownership_search "$1" dpkg -S "*$1*" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run apt file_ownership_search "$1" dpkg -S '*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run apt file_ownership_search "$1" dpkg -S "*$1*" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
@@ -160,7 +164,11 @@ sme_pm_run() {
             dnf_files_db_search() {
                 local info="Searching DNF/RPM file ownership for $1..."
                 header0 "$info"
-                sme_pm_run dnf file_database_search "$1" repoquery -f "*$1*" | sme_sort
+                if [ "$REGEX" -eq 1 ] || [ -z "$1" ]; then
+                    sme_pm_run dnf file_database_search "$1" repoquery -l '*' | sme_filter "$1" | sme_sort
+                else
+                    sme_pm_run dnf file_database_search "$1" repoquery -f "*$1*" | sme_filter "" | sme_sort
+                fi
             }
         }
     }
@@ -304,3 +312,21 @@ sme_pm_run() {
         }
     }
 }
+
+
+# Explicit manager/operation entry points used by the manager-specific CLI flags.
+search_apt_installed_packages() { apt_installed_packages_search "$1"; }
+search_apt_packages_not_installed() { apt_search_not_installed "$1"; }
+search_apt_package_files_db() { apt_files_db_search "$1"; }
+search_pacman_installed_packages() { pacman_installed_packages_search "$1"; }
+search_pacman_packages_not_installed() { pacman_search_not_installed "$1"; }
+search_pacman_package_files_db() { pacman_files_db_search "$1"; }
+search_dnf_installed_packages() { dnf_installed_packages_search "$1"; }
+search_dnf_packages_not_installed() { dnf_search_not_installed "$1"; }
+search_dnf_package_files_db() { dnf_files_db_search "$1"; }
+search_zypper_installed_packages() { zypper_installed_packages_search "$1"; }
+search_zypper_packages_not_installed() { zypper_search_not_installed "$1"; }
+search_zypper_package_files_db() { zypper_files_db_search "$1"; }
+search_apk_installed_packages() { apk_installed_packages_search "$1"; }
+search_apk_packages_not_installed() { apk_search_not_installed "$1"; }
+search_apk_package_files_db() { apk_files_db_search "$1"; }

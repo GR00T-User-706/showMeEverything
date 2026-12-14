@@ -366,3 +366,57 @@ message is written to stdout or stderr. The stdout result stream remains machine
 ## Project standards
 
 See [PROJECT_STANDARDS.md](docs/PROJECT_STANDARDS.md) for the project-specific documentation, packaging, contribution, and validation standards.
+
+
+## Search filters and package-manager operations
+
+The CLI uses extended regular expressions by default. Use `|` for alternation (OR);
+for example, `smecli --home 'foo|bar'` matches either alternative. Quote patterns
+so the shell passes them unchanged. `--glob` switches to case-insensitive literal
+substring matching.
+
+- `--include PATTERN`: an additional required match (AND). Repeatable.
+- `--exclude PATTERN`: remove results matching the pattern (AND NOT). Repeatable.
+- `--custom-path DIRECTORY`: search the specified directory; the directory argument is required.
+
+The primary search term and all `--include` patterns must match. A result matching
+any `--exclude` pattern is removed. No textual `AND`, `AND NOT`, or `OR` operators
+are parsed from search terms; use regular-expression syntax instead.
+
+An empty search term is an unrestricted full dump for every selected search action.
+This is intentional and applies to filesystem, shell, environment, and package-manager
+searches. Use `--include` or `--exclude` when a full inventory needs additional
+result filtering.
+
+### Package-manager selection
+
+The global operation flags remain:
+
+- `--pkg`: repository search.
+- `--installed`: installed packages.
+- `--not-installed`: available packages not installed.
+- `--files`: package file database / file ownership search.
+
+The manager selectors `--apt`, `--pacman`, `--dnf`, `--zypper`, and `--apk`
+restrict global package operations to the selected managers. A selector used by
+itself performs that manager's repository search, so `smecli --apt` is sufficient
+for an APT repository query.
+
+Manager-specific operation flags run directly without requiring a selector:
+`--apt-installed`, `--apt-not-installed`, `--apt-files`; equivalent
+`--pacman-*`, `--dnf-*`, `--zypper-*`, and `--apk-*` flags are available for
+the same three operations.
+
+`--pkg-full` runs all four package operations (repository, installed,
+not-installed, and files). It can be combined with manager selectors, for example
+`smecli --pkg-full --apt` to run all four APT operations.
+
+Examples:
+
+```bash
+smecli --apt
+smecli --apt-installed python
+smecli --pacman-files 'libssl|libcrypto'
+smecli --pkg-full --apt
+smecli --home --include 'config|settings' --exclude 'backup|cache'
+```

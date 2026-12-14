@@ -28,89 +28,81 @@ sme_sort() {
     fi
 }
 
-# Filter stdin line-by-line. $1 = negate(0/1), $2 = pattern clause.
+# Filtering uses extended regular expressions by default (-E).
+# --glob switches to fixed-string matching (-F). Empty patterns match all.
+typeset -ga SME_INCLUDE_PATTERNS=()
+typeset -ga SME_EXCLUDE_PATTERNS=()
+
 sme_clause() {
     local neg="$1"
+    local pattern="${2:-}"
+    local no_color="${3:-0}"
     local gropts=(-i)
-    if  [ "$REGEX" = 1 ]; then
+    [ -z "$pattern" ] && { cat; return 0; }
+    if [ "$REGEX" = 1 ]; then
         gropts+=(-E)
     else
         gropts+=(-F)
     fi
-    if [ "$PIPE_MODE" = 0 ] && [ "$COLOR_MODE" = 1 ] ; then
-        gropts+=(--color=always)
-    elif  [ "$PIPE_MODE" = 1 ] && [ "$COLOR_MODE" = 0 ]; then
+    if [ "$no_color" = 1 ] || [ "$PIPE_MODE" = 1 ] || [ "$COLOR_MODE" = 0 ]; then
         gropts+=(--color=never)
     else
-        echo "${RED}FATAL${NC}: invalid PIPE_MODE/COLOR_MODE state" >&2
-        exit 2
+        gropts+=(--color=always)
     fi
     if [ "$neg" = 1 ]; then
-        grep "${gropts[@]}" -v -- "$2"
+        grep "${gropts[@]}" -v -- "$pattern"
     else
-        grep "${gropts[@]}" -- "$2"
+        grep "${gropts[@]}" -- "$pattern"
     fi
 }
 
-# Filter stdin against a full pattern supporting the combinators
-# AND, AND NOT, OR (case-insensitive, whitespace-delimited).
-# AND/AND NOT bind tighter than OR; evaluation is left to right.
 sme_filter() {
     local pattern="${1:-}"
-    local lp="${pattern:l}"
-    if [[ "$lp" != *" and "* && "$lp" != *" or "* ]]; then
-        sme_clause 0 "$pattern"
-        return
+    local tmp next status include_pattern exclude_pattern
+    local has_filters=0
+    [[ -n "$pattern" ]] && has_filters=1
+    (( ${#SME_INCLUDE_PATTERNS[@]} > 0 )) && has_filters=1
+    (( ${#SME_EXCLUDE_PATTERNS[@]} > 0 )) && has_filters=1
+    if [ "$has_filters" = 0 ]; then
+        cat
+        return 0
     fi
-    local tmp
-    tmp="$(mktemp "${TMPDIR:-/tmp}/sme-filter.XXXXXX")" || { sme_clause 0 "$pattern"; return; }
-    cat > "$tmp"
-    local -a toks
-    toks=("${(@f)$(printf '%s' "$pattern" | sed -E 's/([[:space:]]+(AND[[:space:]]+NOT|AND|OR)[[:space:]]+)/\n\1\n/gI')}")
-    local -a alts=()
-    local cur="" t tl last_op=""
-    for t in "${toks[@]}"; do
-        t="${t#"${t%%[![:space:]]*}"}"
-        t="${t%"${t##*[![:space:]]}"}"
-        [ -z "$t" ] && continue
-        tl="${t:l}"
-        if [[ "$tl" == "and" || "$tl" == "and not" || "$tl" == "or" ]]; then
-            last_op="$tl"
-            continue
-        fi
-        local neg=0
-        [ "$last_op" = "and not" ] && neg=1
-        cur+="${cur:+$'\n'}${neg}${t}"
-        if [ "$last_op" = "or" ]; then
-            alts+=("$cur")
-            cur=""
-        fi
-        last_op=""
-    done
-    [ -n "$cur" ] && alts+=("$cur")
-    local out="$tmp.out"
-    : > "$out"
-    local a it neg clause result
-    for a in "${alts[@]}"; do
-        result="$tmp.alt"
-        local first=1
-        for it in "${(@f)a}"; do
-            neg="${it:0:1}"
-            clause="${it:1}"
-            if [ "$first" = 1 ]; then
-                sme_clause "$neg" "$clause" < "$tmp" > "$result"
-                first=0
-            else
-                sme_clause "$neg" "$clause" < "$result" > "$result.2"
-                mv "$result.2" "$result"
-            fi
-        done
-        cat "$result" >> "$out"
-    done
-    awk '!seen[$0]++' "$out"
-    rm -f -- "$tmp" "$tmp.out" "$tmp.alt" "$tmp.alt.2"
-}
 
+    tmp="$(mktemp "${TMPDIR:-/tmp}/sme-filter.XXXXXX")" || return 1
+    next="$tmp.next"
+    cat > "$tmp"
+
+    if [ -n "$pattern" ]; then
+        sme_clause 0 "$pattern" 1 < "$tmp" > "$next"
+        status=$?
+        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        mv -- "$next" "$tmp"
+    fi
+    for include_pattern in "${SME_INCLUDE_PATTERNS[@]}"; do
+        [ -z "$include_pattern" ] && continue
+        sme_clause 0 "$include_pattern" 1 < "$tmp" > "$next"
+        status=$?
+        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        mv -- "$next" "$tmp"
+    done
+    for exclude_pattern in "${SME_EXCLUDE_PATTERNS[@]}"; do
+        [ -z "$exclude_pattern" ] && continue
+        sme_clause 1 "$exclude_pattern" 1 < "$tmp" > "$next"
+        status=$?
+        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        mv -- "$next" "$tmp"
+    done
+
+    if [ -n "$pattern" ]; then
+        sme_clause 0 "$pattern" < "$tmp"
+        status=$?
+        (( status > 1 )) && { rm -f -- "$tmp" "$next"; return "$status"; }
+    else
+        cat "$tmp"
+    fi
+    rm -f -- "$tmp" "$next"
+    return 0
+}
 
 
 #header and footer functions for global use
@@ -148,6 +140,9 @@ smecli() {
     local has_all=false
     local has_system=false
     local -a package_manager_filters=()
+    local -a direct_package_managers=()
+    local -a include_patterns=()
+    local -a exclude_patterns=()
     local custom_search_path=""
     if [ "${SMECLI_GUI_MODE:-0}" -eq 1 ]; then
         PIPE_MODE=1
@@ -191,11 +186,45 @@ smecli() {
                 FOOTER=0
             ;;
             --glob) REGEX=0 ;;
+            --include)
+                shift
+                if [ $# -eq 0 ] || [[ "$1" == --* ]]; then
+                    print -u2 -- "ERROR: --include requires a pattern argument"
+                    return 2
+                fi
+                include_patterns+=("$1")
+            ;;
+            --exclude)
+                shift
+                if [ $# -eq 0 ] || [[ "$1" == --* ]]; then
+                    print -u2 -- "ERROR: --exclude requires a pattern argument"
+                    return 2
+                fi
+                exclude_patterns+=("$1")
+            ;;
+            --pkg-full)
+                actions+=(search_package_repo search_installed_packages search_packages_not_installed search_package_files_db)
+            ;;
             --apt) [[ " ${package_manager_filters[*]} " == *" apt "* ]] || package_manager_filters+=(apt) ;;
             --pacman) [[ " ${package_manager_filters[*]} " == *" pacman "* ]] || package_manager_filters+=(pacman) ;;
             --dnf) [[ " ${package_manager_filters[*]} " == *" dnf "* ]] || package_manager_filters+=(dnf) ;;
             --zypper) [[ " ${package_manager_filters[*]} " == *" zypper "* ]] || package_manager_filters+=(zypper) ;;
             --apk) [[ " ${package_manager_filters[*]} " == *" apk "* ]] || package_manager_filters+=(apk) ;;
+            --apt-installed) actions+=(search_apt_installed_packages); direct_package_managers+=(apt) ;;
+            --apt-not-installed) actions+=(search_apt_packages_not_installed); direct_package_managers+=(apt) ;;
+            --apt-files) actions+=(search_apt_package_files_db); direct_package_managers+=(apt) ;;
+            --pacman-installed) actions+=(search_pacman_installed_packages); direct_package_managers+=(pacman) ;;
+            --pacman-not-installed) actions+=(search_pacman_packages_not_installed); direct_package_managers+=(pacman) ;;
+            --pacman-files) actions+=(search_pacman_package_files_db); direct_package_managers+=(pacman) ;;
+            --dnf-installed) actions+=(search_dnf_installed_packages); direct_package_managers+=(dnf) ;;
+            --dnf-not-installed) actions+=(search_dnf_packages_not_installed); direct_package_managers+=(dnf) ;;
+            --dnf-files) actions+=(search_dnf_package_files_db); direct_package_managers+=(dnf) ;;
+            --zypper-installed) actions+=(search_zypper_installed_packages); direct_package_managers+=(zypper) ;;
+            --zypper-not-installed) actions+=(search_zypper_packages_not_installed); direct_package_managers+=(zypper) ;;
+            --zypper-files) actions+=(search_zypper_package_files_db); direct_package_managers+=(zypper) ;;
+            --apk-installed) actions+=(search_apk_installed_packages); direct_package_managers+=(apk) ;;
+            --apk-not-installed) actions+=(search_apk_packages_not_installed); direct_package_managers+=(apk) ;;
+            --apk-files) actions+=(search_apk_package_files_db); direct_package_managers+=(apk) ;;
             -v|--version)
                 echo "SME_VERSION: $SME_VERSION"
                 echo "SME_SIGNATURE: $SME_SIGNATURE"
@@ -284,6 +313,19 @@ smecli() {
         shift
     done
 
+    # A package-manager selector without an operation means repository search.
+    local has_package_action=false
+    for fn in "${actions[@]}"; do
+        case "$fn" in
+            search_package_repo|search_installed_packages|search_packages_not_installed|search_package_files_db)
+                has_package_action=true
+                ;;
+        esac
+    done
+    if (( ${#package_manager_filters[@]} > 0 )) && [ "$has_package_action" = false ]; then
+        actions+=(search_package_repo)
+    fi
+
     # Keep action execution unique, matching the Python dispatcher.
     local -a unique_actions=()
     local seen_action duplicate_action
@@ -326,7 +368,7 @@ smecli() {
     if [ "$has_ALL" = true ] || [ "$has_all" = true ]; then
         for fn in "${actions[@]}"; do
             case "$fn" in
-                search_environment|search_path|search_loaded_commands|search_builtins|search_aliases|search_shell_functions|search_manpages|search_systemd_units|search_running_processes|loaded_kernel_modules|search_package_repo|search_installed_packages|search_package_files_db|search_packages_not_installed|search_home_directory|search_system_dirs|search_termux_prefix)
+                search_environment|search_path|search_loaded_commands|search_builtins|search_aliases|search_shell_functions|search_manpages|search_systemd_units|search_running_processes|loaded_kernel_modules|search_package_repo|search_installed_packages|search_package_files_db|search_packages_not_installed|search_home_directory|search_system_dirs|search_termux_prefix|search_*_installed_packages|search_*_packages_not_installed|search_*_package_files_db)
                     # allowed (part of ALL/all)
                     ;;
                 *)
@@ -369,18 +411,12 @@ smecli() {
     # PACKAGE MANAGER SELECTION
     #=========================================================#
     SME_PACKAGE_MANAGER_FILTERS=("${package_manager_filters[@]}")
-    if [ ${#package_manager_filters[@]} -gt 0 ]; then
-        local has_package_action=false manager
-        for fn in "${actions[@]}"; do
-            case "$fn" in
-                search_package_repo|search_installed_packages|search_package_files_db|search_packages_not_installed) has_package_action=true ;;
-            esac
-        done
-        if [ "$has_package_action" = false ]; then
-            print -u2 -- "ERROR: package-manager selectors require --pkg, --installed, --files, or --not-installed"
-            return 2
-        fi
-        for manager in "${package_manager_filters[@]}"; do
+    SME_INCLUDE_PATTERNS=("${include_patterns[@]}")
+    SME_EXCLUDE_PATTERNS=("${exclude_patterns[@]}")
+    if [ ${#package_manager_filters[@]} -gt 0 ] || [ ${#direct_package_managers[@]} -gt 0 ]; then
+        local -a requested_managers=("${package_manager_filters[@]}" "${direct_package_managers[@]}")
+        local manager
+        for manager in "${requested_managers[@]}"; do
             case "$manager" in
                 apt) command -v apt-cache >/dev/null 2>&1 && command -v dpkg-query >/dev/null 2>&1 ;;
                 pacman) command -v pacman >/dev/null 2>&1 ;;

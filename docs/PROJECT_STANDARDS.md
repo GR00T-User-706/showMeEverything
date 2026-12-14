@@ -39,3 +39,25 @@ Move toward external usability through accurate documentation and explicit suppo
 ## Documentation-only changes
 
 Documentation changes do not alter the CLI's version or installer behavior. Record documentation additions in the changelog without implying that support, compatibility, or functionality has expanded.
+
+
+## Authoritative CLI search semantics
+
+The CLI search interface has a single pattern-filter contract across its Zsh and Python implementations:
+
+- Extended regular expressions are enabled by default. Regex alternation `|` expresses OR.
+- `--glob` uses literal/glob-style matching.
+- `--include PATTERN` is repeatable and every non-empty include pattern must match (AND).
+- `--exclude PATTERN` is repeatable and any matching exclude pattern removes the result (AND NOT).
+- The primary search term and all include patterns are combined with AND.
+- Do not parse or document textual `AND`, `AND NOT`, or `OR` phrase operators.
+- `--custom-path DIRECTORY` remains a required-argument flag.
+- An empty search term means a full, unrestricted dump for every selected search action. Do not add implicit defaults or hidden filters.
+
+### Package-manager flags
+
+Global operations remain `--pkg`, `--installed`, `--not-installed`, and `--files`. Manager selectors are `--apt`, `--pacman`, `--dnf`, `--zypper`, and `--apk`. A selector alone runs that manager's repository query; when combined with a global operation, it restricts the operation to the selected manager(s).
+
+Direct manager-specific operation flags are `--<manager>-installed`, `--<manager>-not-installed`, and `--<manager>-files` for each supported manager. They must not require a separate manager selector and must not invoke other managers. `--pkg-full` runs all four package operations and honors manager selectors.
+
+These rules are interface requirements, not suggestions. Keep code, built-in help, manuals, README, and AI-agent instructions synchronized.

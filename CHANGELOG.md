@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+
+- replace phrase-based AND / AND NOT / OR parsing with explicit repeatable --include and --exclude regex filters
+- add direct manager-specific installed, not-installed, and file-database search flags for APT, Pacman, DNF, Zypper, and APK
+- add --pkg-full to run all four package search operations
+- make a package-manager selector alone perform that manager's repository search
+
+### Behavior
+
+- define an empty search term as an unrestricted full dump for every selected search action
+- use extended regular expression alternation (|) for OR
+
+### Documentation
+
+- document the search-filter and package-manager operation contract for users and AI agents
+
 ## [3.7.1]
 
 ### Fixes

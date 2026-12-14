@@ -12,6 +12,6 @@ search_termux_prefix() {
 	if [ "$REGEX" -eq 1 ]; then
 		find "$PREFIX" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
 	else
-		find "$PREFIX" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+		find "$PREFIX" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
 	fi
 }

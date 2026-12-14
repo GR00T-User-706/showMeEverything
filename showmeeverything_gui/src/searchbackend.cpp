@@ -32,6 +32,13 @@ SearchBackend::SearchBackend(QObject* parent)
     << "--process" << "-x" << "process" << "x"
 
     << "--packages" << "-p" << "--pkg" << "packages" << "pkg" << "p"
+    << "--apt" << "--pacman" << "--dnf" << "--zypper" << "--apk"
+    << "--apt-installed" << "--apt-not-installed" << "--apt-files"
+    << "--pacman-installed" << "--pacman-not-installed" << "--pacman-files"
+    << "--dnf-installed" << "--dnf-not-installed" << "--dnf-files"
+    << "--zypper-installed" << "--zypper-not-installed" << "--zypper-files"
+    << "--apk-installed" << "--apk-not-installed" << "--apk-files"
+    << "--pkg-full" << "--include" << "--exclude"
 
     << "--path" << "-P" << "path" << "P"
     << "--custom-path" << "custom-path"
@@ -87,6 +94,7 @@ void SearchBackend::runSearch(const QString& args)
         {"modules", "--modules"}, {"m", "--modules"},
         {"process", "--process"}, {"x", "--process"},
         {"packages", "--packages"}, {"pkg", "--packages"}, {"p", "--packages"},
+        {"include", "--include"}, {"exclude", "--exclude"},
         {"path", "--path"}, {"P", "--path"},
         {"custom-path", "--custom-path"},
         {"systemd", "--systemd"}, {"s", "--systemd"},

@@ -31,18 +31,18 @@ arguments are searched independently, in the order supplied. The search
 term is optional for most flags; an empty search matches everything and can
 produce very large output.
 .PP
-Regex matching is enabled by default and is case-insensitive. Pattern
-combinators
-.B AND ,
-.B "AND NOT"
-and
-.B OR
-(case-insensitive, whitespace-delimited) may be embedded in a search term.
-.B AND
-and
-.B "AND NOT"
-bind more tightly than
-.BR OR .
+Extended regular expression matching is the default;
+.B --glob
+switches to literal/glob-style matching. Use
+.B |
+for regex alternation (OR), for example
+.BR 'foo|bar' .
+An empty search term is unrestricted and produces the full result set for
+each selected search action. The primary search term and every
+.B --include
+pattern are ANDed together; results matching any
+.B --exclude
+pattern are removed.
 .SH OPTIONS
 .SS Output and matching options
 .TP
@@ -72,6 +72,14 @@ case-insensitive
 name matching with the supplied pattern wrapped in
 .BR *...* .
 Matching behavior therefore depends on the search domain.
+.TP
+.BR \-\-include " PATTERN"
+Require each supplied include pattern to match. Repeatable; all include
+patterns are combined with AND.
+.TP
+.BR \-\-exclude " PATTERN"
+Reject results matching any supplied exclude pattern. Repeatable; each
+exclude pattern is combined with AND NOT.
 .TP
 .BR \-\-excludeDotFiles ", " \-\-nodot
 Exclude dotfiles from HOME and custom-path searches.
@@ -183,22 +191,27 @@ Search repository packages that are not installed.
 Search package-managed file databases or file-ownership records. Output
 format depends on the package-manager backend.
 .PP
-Package-manager selectors:
-.BR \-\-apt ,
-.BR \-\-pacman ,
-.BR \-\-dnf ,
-.BR \-\-zypper ,
-and
-.BR \-\-apk .
-Without a selector, every detected supported package manager is queried.
-Multiple selectors may be combined. A selector requires a package search
-flag such as
-.BR --packages ,
-.BR --installed ,
-.BR --not-installed ,
-or
-.BR --files .
-.SS Filesystem searches
+Package manager selectors:
+.BR \-\-apt ", " \-\-pacman ", " \-\-dnf ", " \-\-zypper ", " \-\-apk .
+A selector alone performs that manager's repository search. When combined
+with a global package operation, it restricts that operation to the selected
+manager(s). Without a selector, global package operations query every
+detected supported manager.
+.PP
+Manager-specific operation flags run directly without a separate selector:
+.BR \-\-apt\-installed ", " \-\-apt\-not\-installed ", " \-\-apt\-files ;
+.BR \-\-pacman\-installed ", " \-\-pacman\-not\-installed ", " \-\-pacman\-files ;
+.BR \-\-dnf\-installed ", " \-\-dnf\-not\-installed ", " \-\-dnf\-files ;
+.BR \-\-zypper\-installed ", " \-\-zypper\-not\-installed ", " \-\-zypper\-files ;
+.BR \-\-apk\-installed ", " \-\-apk\-not\-installed ", " \-\-apk\-files .
+.TP
+.BR \-\-pkg\-full
+Run repository, installed, not-installed, and package-file database searches.
+Manager selectors still restrict which managers are queried.
+.SS Filesystem search flags
+.TP
+.BR \-\-custom-path " DIRECTORY"
+Search the explicitly supplied directory. DIRECTORY is required.
 .TP
 .BR \-\-home ", " \-H
 Search the current user's
@@ -283,11 +296,66 @@ invalid
 .B --type
 value.
 .TP
-.B 2
-A required argument is missing or invalid, a requested custom search
-directory is not a directory, or a requested package manager is unavailable.
-.SH EXAMPLES
-.SS Targeted searches
+Basic searches
+.B smecli \-\-path python
+.br
+.B smecli \-\-installed firefox
+.br
+.B smecli \-\-home notes
+.br
+.B smecli \-\-systemd ssh
+.br
+.B smecli \-c python ssh git
+.TP
+Broad scans
+.B smecli \-\-all network \-\-less
+.br
+.B smecli \-\-ALL usb \-\-less
+.TP
+Regex alternation and explicit filters
+.B smecli \-\-home 'foo|bar'
+.br
+.B smecli \-\-home \-\-include 'config|settings' \-\-exclude 'backup|cache'
+.br
+.B smecli \-\-pkg\-full \-\-apt
+.TP
+Machine-parseable output
+.B smecli \-\-installed python \-\-pipe
+.PP
+.SS Use cases with command substitution
+Because
+.B \-\-pipe
+keeps stdout to result lines only, its output is safe to capture with
+.B $(...)
+in shell scripts.
+.PP
+Mass-install every matching package that is not yet installed (APT):
+.PP
+.RS
+.nf
+sudo apt install \-y $(smecli \-\-not\-installed \-\-apt \-\-pipe '^python3\-')
+.fi
+.RE
+.PP
+Mass-install matching packages with Pacman:
+.PP
+.RS
+.nf
+sudo pacman \-S \-\-noconfirm $(smecli \-\-not\-installed \-\-pacman \-\-pipe '^vlc')
+.fi
+.RE
+.PP
+Reinstall (or verify) every installed package whose name matches:
+.PP
+.RS
+.nf
+sudo apt install \-y \-\-reinstall $(smecli \-\-installed \-\-apt \-\-pipe '^libssl')
+.fi
+.RE
+.PP
+Find which installed package owns a file path fragment and act on it:
+.PP
+.RS
 .nf
 smecli --path git
 smecli --command ssh

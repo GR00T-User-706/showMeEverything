@@ -1,31 +1,29 @@
 import re
 from .. import config
 
-_OPS=re.compile(r'\s+(AND\s+NOT|AND|OR)\s+',re.IGNORECASE)
 
-def _match_clause(value,clause):
-    if config.REGEX: return re.search(clause,value,re.IGNORECASE) is not None
-    return clause.casefold() in value.casefold()
+def _match_clause(value, pattern):
+    if not pattern:
+        return True
+    if config.REGEX:
+        return re.search(pattern, value, re.IGNORECASE) is not None
+    return pattern.casefold() in value.casefold()
 
-def matches(value,pattern):
-    if not pattern: return True
-    parts=_OPS.split(pattern)
-    if len(parts)==1: return _match_clause(value,pattern)
-    # AND / AND NOT bind tighter than OR; evaluation is left to right.
-    or_acc=False
-    chain=_match_clause(value,parts[0])
-    i=1
-    while i<len(parts):
-        op=parts[i].upper()
-        m=_match_clause(value,parts[i+1])
-        i+=2
-        if op=='AND NOT': m=not m
-        if op.startswith('AND'): chain=chain and m
-        else:
-            or_acc=or_acc or chain
-            chain=m
-    return or_acc or chain
 
-def filter_results(items,pattern):
+def matches(value, pattern):
+    """Match one regex (default) or literal substring (--glob) pattern."""
+    return _match_clause(value, pattern)
+
+
+def filter_results(items, pattern='', include_patterns=(), exclude_patterns=()):
+    """Apply the search pattern, every include (AND), and every exclude (AND NOT)."""
+    includes = tuple(p for p in include_patterns if p)
+    excludes = tuple(p for p in exclude_patterns if p)
     for item in items:
-        if matches(item,pattern): yield item
+        if pattern and not _match_clause(item, pattern):
+            continue
+        if any(not _match_clause(item, include) for include in includes):
+            continue
+        if any(_match_clause(item, exclude) for exclude in excludes):
+            continue
+        yield item

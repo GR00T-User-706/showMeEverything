@@ -995,3 +995,42 @@ By design, **never traverses other users' home directories**. Search scope is li
 **Document Version**: 1.0 (based on commit 1bab516e445a48b60e23ab93d3c8c46982b28aed)  
 **Last Updated**: 2026-05-08  
 **Author**: Technical analysis tool (system prompt: senior architect)
+
+
+# Current CLI Search and Package-Manager Contract
+
+This section defines the current interface semantics and supersedes older descriptions in this document where they conflict.
+
+## Pattern filters
+
+Extended regular expressions are the default matching mode. Alternation is written with the regular-expression pipe operator, for example `foo|bar`. The shell examples should quote patterns so the shell passes the expression unchanged. `--glob` selects literal/glob-style matching instead.
+
+`--include PATTERN` is repeatable. Every supplied non-empty include pattern must match a result, so includes combine with AND.
+
+`--exclude PATTERN` is repeatable. A result matching any supplied non-empty exclude pattern is removed, so excludes combine with AND NOT.
+
+The primary search term and every include pattern are combined with AND. There is no textual phrase parser for AND, AND NOT, or OR.
+
+`--custom-path DIRECTORY` remains a required-argument flag.
+
+An empty search term is an unrestricted full dump for every selected search action. It must not be replaced with a default pattern or hidden filter.
+
+## Package-manager operation flags
+
+The supported manager selectors are `--apt`, `--pacman`, `--dnf`, `--zypper`, and `--apk`. A selector used alone performs that manager's repository query. When combined with a global package operation, it restricts that operation to the selected manager(s).
+
+The global package operation flags remain `--pkg`, `--installed`, `--not-installed`, and `--files`. Without manager selectors, they query all detected supported managers.
+
+Direct manager-specific operations are available for installed packages, not-installed packages, and file databases: `--<manager>-installed`, `--<manager>-not-installed`, and `--<manager>-files`, where manager is apt, pacman, dnf, zypper, or apk. Each direct flag runs only that manager and operation.
+
+`--pkg-full` runs all four package operations: repository, installed, not-installed, and file database. Manager selectors still restrict the selected managers.
+
+## Examples
+
+```bash
+smecli --home 'foo|bar'
+smecli --home --include 'config|settings' --exclude 'backup|cache'
+smecli --apt
+smecli --apt-installed python
+smecli --pkg-full --apt
+```
