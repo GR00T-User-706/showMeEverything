@@ -62,7 +62,7 @@ OUTPUT OPTIONS:
 SEARCH GROUPS:
   --ALL, -A
       Aggressive full scan:
-      PATH, commands, builtins, aliases, functions, manpages,
+      environment, PATH, commands, builtins, aliases, functions,
       systemd units, running processes, kernel modules,
       package repository, installed packages, package file DB,
       not-installed packages, HOME, system directories, and the termux $PREFIX.
@@ -71,7 +71,7 @@ SEARCH GROUPS:
       Very large output, especially without SEARCH_TERM.
   --all
       Broad user/system scan without the full system directory sweep:
-      PATH, commands, builtins, aliases, functions, manpages,
+      environment, PATH, commands, builtins, aliases, functions,
       systemd units, running processes, package searches, and HOME.
 
       Safer than --ALL, but still potentially large.
