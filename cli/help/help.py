@@ -20,6 +20,8 @@ OUTPUT OPTIONS:
                          --less; warnings/diagnostics go to stderr. Backend
                          errors are logged silently.
   --glob                 Literal/fixed-string matching.
+  --include PATTERN      Require an additional matching pattern (AND); repeatable.
+  --exclude PATTERN      Reject a matching pattern (AND NOT); repeatable.
   --type LETTERS         find -type letters to search: b c d p f l s D,
                          comma-separated (e.g. --type d, --type f,d).
                          Default: f.
@@ -27,12 +29,15 @@ OUTPUT OPTIONS:
   --nodot                Exclude dotfiles from HOME searches.
   -v, --version          Print SME version/signature.
 
-PATTERN COMBINATORS:
-  A search term may combine sub-patterns with AND, AND NOT, and OR
-  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
-  than OR; evaluation is left to right.
-    smecli2 --home "conf AND NOT backup"
-    smecli2 --path "bin OR sbin"
+PATTERN FILTERS:
+  --include PATTERN
+      Require every supplied include pattern to match (AND). Repeatable.
+  --exclude PATTERN
+      Reject results matching any supplied exclude pattern (AND NOT). Repeatable.
+  Regex mode uses extended regular expressions. Use | for OR:
+      smecli2 --home 'foo|bar'
+      smecli2 --home --include 'config|settings' --exclude 'backup|cache'
+  An empty search term means an unrestricted full dump for that action.
 
 SEARCH FLAGS:
   --ALL, -A              Aggressive full scan.
@@ -54,12 +59,26 @@ SEARCH FLAGS:
   --process, -x          Search running processes.
   --systemd, -s          Search systemd units.
   --modules, -m          Search loaded kernel modules.
-  --packages, -p, --pkg  Search package repository/database.
+  --packages, -p, --pkg  Search package repositories.
   --apt, --pacman, --dnf, --zypper, --apk
-                         Select one or more package managers.
+                         Select manager(s); a selector alone searches that
+                         manager's repository. Selectors restrict global
+                         package operation flags.
   --installed, -i        Search installed packages.
   --not-installed, -n    Search packages not installed.
-  --files, -F            Search package file database.
+  --files, -F            Search package file databases.
+  --apt-installed, --apt-not-installed, --apt-files
+                         Run the named APT operation directly.
+  --pacman-installed, --pacman-not-installed, --pacman-files
+                         Run the named Pacman operation directly.
+  --dnf-installed, --dnf-not-installed, --dnf-files
+                         Run the named DNF operation directly.
+  --zypper-installed, --zypper-not-installed, --zypper-files
+                         Run the named Zypper operation directly.
+  --apk-installed, --apk-not-installed, --apk-files
+                         Run the named APK operation directly.
+  --pkg-full             Run repository, installed, not-installed, and file
+                         database searches; manager selectors still apply.
   --home, -H             Search HOME.
   --system, -R           Search major system directories.
   --usr, -U              Search /usr.
@@ -93,12 +112,16 @@ BASIC EXAMPLES:
   smecli2 --systemd ssh
   smecli2 --packages nmap
   smecli2 --not-installed python
+  smecli2 --apt
+  smecli2 --apt-installed python
+  smecli2 --pkg-full --pacman
+  smecli2 --home --include 'config|settings' --exclude backup
   smecli2 -c python ssh git
 
 IMPORTANT:
   At least one search flag is required.
   Multiple SEARCH_TERM arguments are searched independently. SEARCH_TERM is optional for most flags.
-  Empty searches can produce huge output.
+  An empty search term is an unrestricted full dump for every selected search action and can produce huge output.
   Use --less or redirect output when running broad scans.
 
 HELP:
@@ -302,12 +325,19 @@ COMMON USE:
   Exclude dotfiles from HOME searches:
     smecli2 --home config --excludeDotFiles
 
-PATTERN COMBINATORS:
-  A search term may combine sub-patterns with AND, AND NOT, and OR
-  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
-  than OR; evaluation is left to right.
-    smecli2 --home "conf AND NOT backup"
-    smecli2 --path "bin OR sbin"
+PATTERN FILTERS:
+  --include PATTERN
+      Require every supplied include pattern to match (AND). Repeatable.
+  --exclude PATTERN
+      Reject results matching any supplied exclude pattern (AND NOT). Repeatable.
+
+  Regex mode uses extended regular expressions by default. Use | for OR:
+      smecli2 --home 'foo|bar'
+      smecli2 --home --include 'config|settings' --exclude 'backup|cache'
+
+  The primary search term and every --include pattern are ANDed together.
+  A result matching any --exclude pattern is removed.
+  An empty search term means an unrestricted full dump for that action.
 
 NOTES:
   - Regex mode is enabled by default.
