@@ -72,6 +72,8 @@ ApplicationWindow {
         "apk-not-installed": "--apk-not-installed",
         "apk-files": "--apk-files",
         "pkg-full": "--pkg-full",
+        "include": "--include",
+        "exclude": "--exclude",
         "path": "--path",
         "P": "--path",
         "custom-path": "--custom-path",
