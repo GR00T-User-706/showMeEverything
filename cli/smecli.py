@@ -28,7 +28,7 @@ def pager(path):
     finally:
         termios.tcsetattr(fd,termios.TCSADRAIN,old); print()
 
-def emit(actions,terms,use_pager):
+def emit(actions,terms,use_pager,include_patterns=(),exclude_patterns=()):
     terms = terms or [""]
     live_pager = use_pager and sys.stdin.isatty() and sys.stdout.isatty() and shutil.which('less')
     fallback_pager = use_pager and sys.stdin.isatty() and sys.stdout.isatty() and not live_pager
@@ -38,7 +38,7 @@ def emit(actions,terms,use_pager):
     output = stream if stream else (process.stdin if process else sys.stdout)
     try:
         for term in terms:
-            for name,results in execute(actions,term):
+            for name,results in execute(actions,term,include_patterns,exclude_patterns):
                 if not config.PIPE_MODE:
                     output.write('#=========================================================#\nSearching '+name+' for '+term+'...\n#=========================================================#\n')
                     output.flush()
@@ -90,19 +90,16 @@ def main(argv=None):
     actions=action_names(argv)
     broad_mode=any(flag in flag_argv for flag in ('--ALL','-A','--all'))
     if broad_mode:
-        allowed={'environment','path','command','builtins','aliases','functions','manpages','systemd','process','modules','packages','installed','files','not_installed','home','system','prefix'}
+        allowed={'environment','path','command','builtins','aliases','functions','manpages','systemd','process','modules','packages','installed','files','not_installed','home','system','prefix','apt_installed','apt_not_installed','apt_files','pacman_installed','pacman_not_installed','pacman_files','dnf_installed','dnf_not_installed','dnf_files','zypper_installed','zypper_not_installed','zypper_files','apk_installed','apk_not_installed','apk_files'}
         rejected=[name for name in actions if name not in allowed]
         if rejected:
             print('smecli2: when using --all/--ALL, custom searches and non-group actions are not allowed alongside.',file=sys.stderr)
             return 1
-    package_actions={'packages','installed','files','not_installed'}
-    if args.package_managers and not package_actions.intersection(actions):
-        print('smecli2: package-manager selectors require a package search flag (--pkg, --installed, --files, or --not-installed).',file=sys.stderr)
-        return 2
-    if args.package_managers:
+    if args.package_managers or args.package_manager_operations:
         from .package_manager_searches.detection import get_package_managers
         available=get_package_managers()
-        missing=[name for name in args.package_managers if name not in available]
+        requested=set(args.package_managers) | {manager for manager, _ in args.package_manager_operations}
+        missing=sorted(requested - set(available))
         if missing:
             print('smecli2: requested package manager(s) unavailable: '+', '.join(missing),file=sys.stderr)
             return 2
@@ -112,7 +109,7 @@ def main(argv=None):
     terms=list(args.search_terms)+list(unknown)
     if unknown:
         print('smecli2: WARNING: unknown option(s) '+' '.join(unknown)+' treated as search term(s); for valid flags try [smecli2 --help]',file=sys.stderr)
-    try: emit(actions,terms,args.less and not args.pipe)
+    try: emit(actions,terms,args.less and not args.pipe,args.include_patterns,args.exclude_patterns)
     except KeyboardInterrupt: print('smecli2: interrupted',file=sys.stderr); return 130
     except Exception as exc: print('smecli2: '+str(exc),file=sys.stderr); return 1
     from .package_manager_searches.backend import diagnostics
