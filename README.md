@@ -196,7 +196,7 @@ showMeEverything
 >- System directories (/usr, /etc, /sys, /var, ...)
 >- Your home directory
 >- Package databases on supported Linux distributions
->- Flags can overlap and will stack behavior unless explicitly overridden by mutually exclusive modes.
+>- Multiple search flags can be combined. `--ALL`, `--all`, and `--system` are mutually exclusive broad-scan modes.
 
 ---
 ## Current Support
