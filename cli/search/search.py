@@ -51,6 +51,8 @@ A.update(MANAGER_ACTIONS)
 def execute(actions, pattern, include_patterns=(), exclude_patterns=()):
     for name in actions:
         results = A[name](pattern)
+        # Search actions own primary-pattern semantics; this final pass applies
+        # only the cross-cutting include/exclude filters.
         yield name, sort_results(
-            filter_results(results, pattern, include_patterns, exclude_patterns)
+            filter_results(results, '', include_patterns, exclude_patterns)
         )
