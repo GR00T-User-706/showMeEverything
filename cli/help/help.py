@@ -20,9 +20,10 @@ OUTPUT OPTIONS:
                          --less; warnings/diagnostics go to stderr. Backend
                          errors are logged silently.
   --glob                 Literal substring matching instead of regex mode.
-  --type LETTERS         find -type letters to search: b c d p f l s D,
-                         comma-separated (e.g. --type d, --type f,d).
-                         Default: f.
+  --type LETTERS         Filesystem entry types: b c d p f l s, comma-
+                         separated (e.g. --type d or --type f,d). Default: f.
+                         D passes validation but currently matches no entries
+                         in the Python filesystem search implementation.
   --excludeDotFiles,
   --nodot                Exclude dotfiles from HOME and custom-path searches.
   -v, --version          Print SME version/signature.
@@ -58,7 +59,7 @@ SEARCH FLAGS:
   --installed, -i        Search installed packages.
   --not-installed, -n    Search packages not installed.
   --files, -F            Search package file database.
-  --home, -H             Search HOME.
+  --home, -H             Search HOME, excluding $HOME/.cache.
   --system, -R           Search major system directories.
   --usr, -U              Search /usr.
   --etc, -E              Search /etc.
@@ -126,8 +127,9 @@ OUTPUT OPTIONS:
       Exclude dotfiles from HOME-based searches.
 
   --type LETTERS
-      find -type letters to search for: b c d p f l s D,
-      comma-separated (e.g. --type d or --type f,d). Default: f.
+      Filesystem entry types: b c d p f l s, comma-separated.
+      Default: f. D passes validation but currently matches no entries
+      in the Python filesystem search implementation.
 
   -v, --version
       Print SME version/signature.
@@ -217,7 +219,7 @@ PACKAGE SEARCH FLAGS:
 
 FILESYSTEM SEARCH FLAGS:
   --home, -H
-      Search $HOME.
+      Search $HOME, excluding $HOME/.cache.
 
   --system, -R
       Search major system directories:

@@ -153,7 +153,7 @@ FILESYSTEM SEARCH FLAGS:
       This opt-in search is not included in --all or --ALL.
 
   --home, -H
-      Search $HOME.
+      Search $HOME, excluding $HOME/.cache.
 
   --system, -R
       Search major system directories:
