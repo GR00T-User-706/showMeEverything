@@ -245,12 +245,20 @@ COMMON USE:
   Exclude dotfiles from HOME searches:
     smecli --home config --excludeDotFiles
 
-PATTERN COMBINATORS:
-  A search term may combine sub-patterns with AND, AND NOT, and OR
-  (case-insensitive, whitespace-delimited). AND / AND NOT bind tighter
-  than OR; evaluation is left to right.
-    smecli --home "conf AND NOT backup"
-    smecli --path "bin OR sbin"
+PATTERN FILTERS:
+  --include PATTERN
+      Require every supplied include pattern to match (AND). Repeatable.
+
+  --exclude PATTERN
+      Reject results matching any supplied exclude pattern (AND NOT). Repeatable.
+
+  Regex mode uses extended regular expressions by default. Use | for OR:
+      smecli --home 'foo|bar'
+      smecli --home --include 'config|settings' --exclude 'backup|cache'
+
+  The primary search term and every --include pattern are ANDed together.
+  A result matching any --exclude pattern is removed.
+  An empty search term means an unrestricted full dump for that action.
 
 NOTES:
   - Regex mode is enabled by default.
