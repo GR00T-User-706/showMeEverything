@@ -368,7 +368,7 @@ The following interface rules are mandatory for all AI agents and contributors. 
 
 - Do not implement or document phrase operators named `AND`, `AND NOT`, or `OR`. Search terms are patterns, not a phrase-expression language.
 - Extended regular expressions are the default. Alternation uses `|` (for example, `foo|bar` means foo OR bar). Quote regex patterns in shell examples.
-- `--glob` switches to literal/fixed-string matching.
+- `--glob` switches to literal/glob-style matching.
 - `--include PATTERN` is a required-argument, repeatable filter. Every non-empty include pattern must match a result (AND).
 - `--exclude PATTERN` is a required-argument, repeatable filter. A result matching any non-empty exclude pattern is removed (AND NOT).
 - The primary search term and all include patterns are ANDed. Exclude patterns are applied as negative matches.
