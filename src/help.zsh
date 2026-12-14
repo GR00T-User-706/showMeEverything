@@ -22,12 +22,16 @@ BASIC EXAMPLES:
   smecli --systemd ssh
   smecli --packages nmap
   smecli --not-installed python
+  smecli --apt
+  smecli --apt-installed python
+  smecli --pkg-full --pacman
+  smecli --home --include 'config|settings' --exclude backup
   smecli -c python ssh git
 
 IMPORTANT:
   At least one search flag is required.
-  Multiple SEARCH_TERM arguments are searched independently. SEARCH_TERM is optional for most flags.
-  Empty searches can produce huge output.
+  Multiple SEARCH_TERM arguments are searched independently. SEARCH_TERM is optional.
+  An empty search term means an unrestricted full dump for every selected action.
   Use --less or redirect output when running broad scans.
 
 OUTPUT OPTIONS:
@@ -44,7 +48,21 @@ OUTPUT OPTIONS:
       are logged silently in pipe mode.
 
   --glob
-      Use literal/glob-style matching instead of regex mode.
+      Use literal/fixed-string matching instead of regex mode.
+
+  --include PATTERN
+      Require an additional matching pattern (AND). Repeatable.
+
+  --exclude PATTERN
+      Reject results matching the pattern (AND NOT). Repeatable.
+
+  Regex mode uses extended regular expressions by default. Use | for OR:
+      smecli --home 'foo|bar'
+      smecli --home --include 'config|settings' --exclude 'backup|cache'
+
+  The primary search term and every --include pattern are ANDed together.
+  A result matching any --exclude pattern is removed.
+  An empty search term means an unrestricted full dump for that action.
 
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
@@ -115,36 +133,34 @@ TERMUX SEARCH FLAGS:
       search the termux specific \$PREFIX $PREFIX
 PACKAGE SEARCH FLAGS:
   --packages, -p, --pkg
-      Search detected package manager repository/database.
+      Search package repositories across all detected managers, or only
+      managers selected with --apt, --pacman, --dnf, --zypper, or --apk.
 
   --installed, -i
-      Search installed packages.
+      Search installed packages across selected/detected managers.
 
   --not-installed, -n
       Search packages available in repositories but not installed.
 
   --files, -F
-      Search package-managed file database / file ownership.
+      Search package-managed file databases / file ownership.
 
-  PACKAGE MANAGER SELECTION:
-  --apt
-      Restrict package searches to APT/dpkg.
+  --apt, --pacman, --dnf, --zypper, --apk
+      Select package manager(s). A selector used alone performs that
+      manager's repository search. Selectors also restrict global package
+      operation flags. Multiple selectors may be combined.
 
-  --pacman
-      Restrict package searches to Pacman.
+  Manager-specific operations:
+      --apt-installed, --apt-not-installed, --apt-files
+      --pacman-installed, --pacman-not-installed, --pacman-files
+      --dnf-installed, --dnf-not-installed, --dnf-files
+      --zypper-installed, --zypper-not-installed, --zypper-files
+      --apk-installed, --apk-not-installed, --apk-files
+      Each flag directly runs the named operation for that manager.
 
-  --dnf
-      Restrict package searches to DNF.
-
-  --zypper
-      Restrict package searches to Zypper/RPM.
-
-  --apk
-      Restrict package searches to APK.
-
-  Multiple selectors may be combined in any order.
-  Without one of these flags, package searches query every detected supported package manager.
-  Selectors require a package search flag.
+  --pkg-full
+      Run repository, installed, not-installed, and file database searches.
+      Manager selectors still restrict which managers are queried.
 
 FILESYSTEM SEARCH FLAGS:
   --custom-path DIRECTORY
