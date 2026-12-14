@@ -25,20 +25,18 @@ output). Use
 .B --less
 or redirect output when running broad scans.
 .PP
-Regex matching is the default;
+Extended regular expression matching is the default;
 .B --glob
-switches to literal/glob-style matching. Pattern combinators
-.B AND ,
-.B "AND NOT"
-and
-.B OR
-(case-insensitive, whitespace-delimited) may be embedded in a search term;
-.B AND
-and
-.B "AND NOT"
-bind tighter than
-.BR OR ,
-evaluation is left to right.
+switches to literal fixed-string matching. Use
+.B |
+for regex alternation (OR), for example
+.BR 'foo|bar' .
+An empty search term is unrestricted and produces the full result set for
+each selected search action. The primary search term and every
+.B --include
+pattern are ANDed together; results matching any
+.B --exclude
+pattern are removed.
 .SH OPTIONS
 .SS Output options
 .TP
@@ -58,7 +56,15 @@ errors are logged silently in pipe mode. Use this mode whenever the output
 is consumed by another program, including command substitution.
 .TP
 .BR \-\-glob
-Use literal/glob-style matching instead of regex mode.
+Use literal fixed-string matching instead of regex mode.
+.TP
+.BR \-\-include " PATTERN"
+Require each supplied include pattern to match. Repeatable; all include
+patterns are combined with AND.
+.TP
+.BR \-\-exclude " PATTERN"
+Reject results matching any supplied exclude pattern. Repeatable; each
+exclude pattern is combined with AND NOT.
 .TP
 .BR \-\-excludeDotFiles ", " \-\-nodot
 Exclude dotfiles from HOME-based searches.
@@ -137,9 +143,23 @@ Search packages available in repositories but not installed.
 .BR \-\-files ", " \-F
 Search the package-managed file database / file ownership.
 .PP
-Package manager selection (restricts package searches to one backend):
+Package manager selectors:
 .BR \-\-apt ", " \-\-pacman ", " \-\-dnf ", " \-\-zypper ", " \-\-apk .
-Without one of these, every detected supported package manager is queried.
+A selector alone performs that manager's repository search. When combined
+with a global package operation, it restricts that operation to the selected
+manager(s). Without a selector, global package operations query every
+detected supported manager.
+.PP
+Manager-specific operation flags run directly without a separate selector:
+.BR \-\-apt\-installed ", " \-\-apt\-not\-installed ", " \-\-apt\-files ;
+.BR \-\-pacman\-installed ", " \-\-pacman\-not\-installed ", " \-\-pacman\-files ;
+.BR \-\-dnf\-installed ", " \-\-dnf\-not\-installed ", " \-\-dnf\-files ;
+.BR \-\-zypper\-installed ", " \-\-zypper\-not\-installed ", " \-\-zypper\-files ;
+.BR \-\-apk\-installed ", " \-\-apk\-not\-installed ", " \-\-apk\-files .
+.TP
+.BR \-\-pkg\-full
+Run repository, installed, not-installed, and package-file database searches.
+Manager selectors still restrict which managers are queried.
 .SS Filesystem search flags
 .TP
 .BR \-\-home ", " \-H
@@ -198,10 +218,12 @@ Broad scans
 .br
 .B smecli \-\-ALL usb \-\-less
 .TP
-Pattern combinators
-.B smecli \-\-home "conf AND NOT backup"
+Regex alternation and explicit filters
+.B smecli \-\-home 'foo|bar'
 .br
-.B smecli \-\-path "bin OR sbin"
+.B smecli \-\-home \-\-include 'config|settings' \-\-exclude 'backup|cache'
+.br
+.B smecli \-\-pkg\-full \-\-apt
 .TP
 Machine-parseable output
 .B smecli \-\-installed python \-\-pipe
