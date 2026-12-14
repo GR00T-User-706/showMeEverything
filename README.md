@@ -268,10 +268,14 @@ sudo ./install
 >- you can re-run the install script anytime you grap an update off this repo, or anytime you modify the files 
 >- leave the signature at the top of the file its so the install script "
 ## Usage
->-- i repeat
->-- Flags can overlap and will stack behavior for the time being i recommend not stacking all flags with anything other then --pipe and or --less
->-- the search <STRING> accepts the same formatting as grep to my knowledge like "dat|a|pa|rts"
->-- Im still finding the full usage of this tool 
+
+- Multiple search flags can be combined; each selected search runs for each supplied search term.
+- `--ALL`, `--all`, and `--system` are mutually exclusive broad-scan modes.
+- `--custom-path` is an opt-in search and is not included in `--all` or `--ALL`.
+- Search terms are case-insensitive extended regular expressions by default. The `AND`, `AND NOT`, and `OR` combinators can combine clauses.
+- `--glob` changes matching behavior. In the Zsh CLI, stream searches use fixed-string matching while filesystem searches use case-insensitive name matching. The Python `smecli2` implementation uses literal substring matching instead.
+- `--pipe` removes presentation output but does not quote or escape results. Its output is line-oriented, not NUL-delimited.
+- `smecli` (Zsh) and `smecli2` (Python) are separate implementations. Consult each command's help because their option sets and matching behavior are not identical. 
 # <CENTER> **WARNING:** <br/> **UNLESS YOU KNOW EXACTLY WHAT UR DOING <BR/>AND ARE WILLIING TO ACCEPT THE CONSEQUENCES<BR/> NEVER PIPE THIS TOOL INTO CHOWN, CHMOD, OR RM -RF <BR/>THE OUTCOME COULD BE FATAL TO YOUR ENTIRE SYSTEM <BR/>THIS IS YOUR ONLY WARNING** 
 
 
@@ -284,8 +288,31 @@ sudo ./install
 >smecli --packages bash      # package manager aware package search
 >smecli --help               # shows all options
 >smecli --pipe --home ollama # --pipe = machine parseable formatting on the data stream to stdout
-#### You can use this tool with command substitution and get some interesting outcomes
->nano "$(smecli --pipe --home "showmeeverything|ollama")"
+#### Using search results as command arguments
+
+For package names from `--not-installed`, command substitution can pass the names as separate arguments because package names contain no shell whitespace:
+
+```sh
+sudo apt install -y -- $(smecli --not-installed --apt --pipe '^python3-')
+```
+
+For filesystem paths, do not wrap the complete output in one quoted command substitution. Split on result lines so paths containing spaces remain single arguments.
+
+In Zsh:
+
+```zsh
+files=("${(@f)$(smecli --pipe --home 'showmeeverything|ollama')}")
+(( ${#files} )) && nano -- "${files[@]}"
+```
+
+In Bash:
+
+```bash
+mapfile -t files < <(smecli --pipe --home 'showmeeverything|ollama')
+(( ${#files[@]} )) && nano -- "${files[@]}"
+```
+
+The output format cannot represent filenames containing newline characters unambiguously.
 >```
 
 ### GUI:
