@@ -358,3 +358,33 @@ Before changing project behavior, packaging, interfaces, configuration, or relea
 ## Atomic Commit Discipline
 
 Create atomic, fine-grained commits. Every commit MUST contain the smallest logically independent, coherent, and defensible unit of change. Determine commit boundaries by logical changes, NOT file count, line count, directory, or development session. Multiple independent changes in one file MUST be separate commits; one logical change spanning multiple files MAY share a commit. Implement, validate, and commit each independent change before proceeding to the next. Use selective staging, including individual hunks when necessary. Never bundle unrelated changes or accumulate massive diffs into convenience commits. Preserve valid intermediate states wherever practical. Optimize for rollback precision, regression isolation, traceability, and effective `git bisect`, NOT minimizing commit count. When changes cannot reasonably be separated, explain why. When in doubt, separate independent changes.
+
+
+## Search CLI Contract (Authoritative)
+
+The following interface rules are mandatory for all AI agents and contributors. Keep this section aligned with both the Zsh and Python CLI implementations and every user-facing help surface.
+
+### Pattern matching and filters
+
+- Do not implement or document phrase operators named `AND`, `AND NOT`, or `OR`. Search terms are patterns, not a phrase-expression language.
+- Extended regular expressions are the default. Alternation uses `|` (for example, `foo|bar` means foo OR bar). Quote regex patterns in shell examples.
+- `--glob` switches to literal/fixed-string matching.
+- `--include PATTERN` is a required-argument, repeatable filter. Every non-empty include pattern must match a result (AND).
+- `--exclude PATTERN` is a required-argument, repeatable filter. A result matching any non-empty exclude pattern is removed (AND NOT).
+- The primary search term and all include patterns are ANDed. Exclude patterns are applied as negative matches.
+- `--custom-path DIRECTORY` is the third required-argument search flag. Its directory argument remains mandatory.
+- An empty search term means an unrestricted full dump for that search action. Never silently substitute a default pattern, placeholder, or implicit filter. This rule applies to every search action, including package-manager operations.
+
+### Package-manager operation contract
+
+Supported manager names in the current CLI interface are `apt`, `pacman`, `dnf`, `zypper`, and `apk`.
+
+- Preserve the global operation flags: `--pkg`, `--installed`, `--not-installed`, and `--files`.
+- `--apt`, `--pacman`, `--dnf`, `--zypper`, and `--apk` select managers for global package operations.
+- A manager selector used without another package operation defaults to that manager's repository search. For example, `smecli --apt` runs the APT repository query.
+- Provide direct manager-specific operation flags for installed, not-installed, and file-database searches: `--apt-installed`, `--apt-not-installed`, `--apt-files`, and the equivalent `--pacman-*`, `--dnf-*`, `--zypper-*`, and `--apk-*` flags.
+- Manager-specific operation flags must execute only the named manager and operation; they must not accidentally fan out to other managers.
+- `--pkg-full` runs repository, installed, not-installed, and file-database searches. Manager selectors may restrict the managers used by this full operation.
+- Global package operation flags without a manager selector query all detected supported managers.
+
+Do not change these semantics, add a separate OR flag, or reintroduce phrase-combinator parsing without explicit maintainer authorization. Update the Python parser/dispatcher, Zsh parser/dispatcher, both help implementations, man page, README, technical documentation, and changelog together whenever this contract changes.
