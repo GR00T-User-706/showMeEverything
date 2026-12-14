@@ -26,7 +26,7 @@ OUTPUT OPTIONS:
                          comma-separated (e.g. --type d, --type f,d).
                          Default: f.
   --excludeDotFiles,
-  --nodot                Exclude dotfiles from HOME searches.
+  --nodot                Exclude dotfiles from HOME and custom-path searches.
   -v, --version          Print SME version/signature.
 
 PATTERN FILTERS:
@@ -42,8 +42,6 @@ PATTERN FILTERS:
 SEARCH FLAGS:
   --ALL, -A              Aggressive full scan.
   --all                  Broad scan without system-directory sweep.
-  --environment, --env, -e
-                         Search environment and shell variables.
   --environment, --env, -e
                          Search environment, shell variables, process
                          environments, environment configuration, and
@@ -145,14 +143,15 @@ OUTPUT OPTIONS:
       are written to the persistent error log without printing diagnostics.
 
   --glob
-      Use literal/glob-style matching instead of regex mode.
+      Use literal substring matching instead of regex mode.
 
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
 
   --type LETTERS
-      find -type letters to search for: b c d p f l s D,
-      comma-separated (e.g. --type d or --type f,d). Default: f.
+      Filesystem entry types: b c d p f l s, comma-separated.
+      Default: f. D passes validation but currently matches no entries
+      in the Python filesystem search implementation.
 
   -v, --version
       Print SME version/signature.
@@ -200,7 +199,7 @@ SHELL SEARCH FLAGS:
       Search loaded shell functions.
 
   --path, -P
-      Search executable files in $PATH.
+      Search entries in directories listed in $PATH. The default search type is regular files; executable permission bits are not checked.
 
   --prefix, -t
       Search the Termux $PREFIX when running inside Termux.
@@ -242,7 +241,7 @@ PACKAGE SEARCH FLAGS:
 
 FILESYSTEM SEARCH FLAGS:
   --home, -H
-      Search $HOME.
+      Search $HOME, excluding $HOME/.cache.
 
   --system, -R
       Search major system directories:

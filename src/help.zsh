@@ -42,13 +42,14 @@ OUTPUT OPTIONS:
       Sort search results alphabetically, case-insensitive.
 
   --pipe
-      True machine-parseable output: stdout carries result lines only.
-      ANSI color, headers, and footer are disabled, --less is ignored,
-      and all warnings/diagnostics go to stderr. Package backend errors
-      are logged silently in pipe mode.
+      Emit result lines only on stdout. ANSI color, headers, and footer
+      are disabled; --less is ignored. Package-manager stderr and failures
+      are written to the diagnostic log. A log-path notice is still emitted
+      on stderr when backend diagnostics occur. Other diagnostics may also
+      use stderr. Output is line-oriented, not NUL-delimited or escaped.
 
   --glob
-      Use literal/glob-style matching instead of regex mode.
+      Disable regex matching. Stream searches use case-insensitive fixed-string matching; filesystem searches use find name matching with the supplied pattern wrapped in *...*.
 
   --include PATTERN
       Require an additional matching pattern (AND). Repeatable.
@@ -65,7 +66,7 @@ OUTPUT OPTIONS:
   An empty search term means an unrestricted full dump for that action.
 
   --excludeDotFiles, --nodot
-      Exclude dotfiles from HOME-based searches.
+      Exclude dotfiles from HOME and custom-path searches.
 
   --type LETTERS
       find -type letters to search for: b c d p f l s D,
@@ -80,7 +81,7 @@ OUTPUT OPTIONS:
 SEARCH GROUPS:
   --ALL, -A
       Aggressive full scan:
-      PATH, commands, builtins, aliases, functions, manpages,
+      environment, PATH, commands, builtins, aliases, functions,
       systemd units, running processes, kernel modules,
       package repository, installed packages, package file DB,
       not-installed packages, HOME, system directories, and the termux $PREFIX.
@@ -89,7 +90,7 @@ SEARCH GROUPS:
       Very large output, especially without SEARCH_TERM.
   --all
       Broad user/system scan without the full system directory sweep:
-      PATH, commands, builtins, aliases, functions, manpages,
+      environment, PATH, commands, builtins, aliases, functions,
       systemd units, running processes, package searches, and HOME.
 
       Safer than --ALL, but still potentially large.
@@ -114,7 +115,7 @@ SHELL SEARCH FLAGS:
       Search loaded shell functions.
 
   --path, -P
-      Search executable files in $PATH.
+      Search entries in directories listed in $PATH. The default search type is regular files; executable permission bits are not checked.
 
 DOCUMENTATION / PROCESS FLAGS:
   --manpages, --man, -M
@@ -168,7 +169,7 @@ FILESYSTEM SEARCH FLAGS:
       This opt-in search is not included in --all or --ALL.
 
   --home, -H
-      Search $HOME.
+      Search $HOME, excluding $HOME/.cache.
 
   --system, -R
       Search major system directories:

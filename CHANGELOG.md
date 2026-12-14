@@ -210,6 +210,12 @@ Release manifests and package metadata must stay synchronized with it.
 - Fixed Zsh package-manager diagnostic logging to use the captured exit-status variable instead of the read-only `status` parameter.
 
 ### Documentation
+- Corrected the smecli(1) reference against the current Zsh implementation.
+- Added the man-page version as a SemVer Forge text-pattern synchronization target.
+- Clarified the separate smecli and smecli2 help surfaces and their matching behavior.
+- Corrected command-substitution guidance for package names versus filesystem results.
+- Corrected README usage guidance and shell-specific path-array examples.
+- Documented the HOME .cache exclusion and the current Python --type D limitation.
 - Added project-specific standards documenting the original CLI as the core product, current limited installer scope, optional GUI boundaries, and gradual productization.
 
 ## [3.3.0] - 2026-11-02
