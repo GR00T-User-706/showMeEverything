@@ -19,7 +19,7 @@ OUTPUT OPTIONS:
                          lines only. Disables color, headers, footer; ignores
                          --less; warnings/diagnostics go to stderr. Backend
                          errors are logged silently.
-  --glob                 Literal/fixed-string matching.
+  --glob                 Literal/glob-style matching.
   --include PATTERN      Require an additional matching pattern (AND); repeatable.
   --exclude PATTERN      Reject a matching pattern (AND NOT); repeatable.
   --type LETTERS         find -type letters to search: b c d p f l s D,
