@@ -38,16 +38,17 @@ OUTPUT OPTIONS:
       Sort search results alphabetically, case-insensitive.
 
   --pipe
-      True machine-parseable output: stdout carries result lines only.
-      ANSI color, headers, and footer are disabled, --less is ignored,
-      and all warnings/diagnostics go to stderr. Package backend errors
-      are logged silently in pipe mode.
+      Emit result lines only on stdout. ANSI color, headers, and footer
+      are disabled; --less is ignored. Package-manager stderr and failures
+      are written to the diagnostic log. A log-path notice is still emitted
+      on stderr when backend diagnostics occur. Other diagnostics may also
+      use stderr. Output is line-oriented, not NUL-delimited or escaped.
 
   --glob
-      Use literal/glob-style matching instead of regex mode.
+      Disable regex matching. Stream searches use case-insensitive fixed-string matching; filesystem searches use find name matching with the supplied pattern wrapped in *...*.
 
   --excludeDotFiles, --nodot
-      Exclude dotfiles from HOME-based searches.
+      Exclude dotfiles from HOME and custom-path searches.
 
   --type LETTERS
       find -type letters to search for: b c d p f l s D,
@@ -96,7 +97,7 @@ SHELL SEARCH FLAGS:
       Search loaded shell functions.
 
   --path, -P
-      Search executable files in $PATH.
+      Search entries in directories listed in $PATH. The default search type is regular files; executable permission bits are not checked.
 
 DOCUMENTATION / PROCESS FLAGS:
   --manpages, --man, -M
