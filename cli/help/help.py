@@ -19,12 +19,12 @@ OUTPUT OPTIONS:
                          lines only. Disables color, headers, footer; ignores
                          --less; warnings/diagnostics go to stderr. Backend
                          errors are logged silently.
-  --glob                 Literal/fixed-string matching.
+  --glob                 Literal substring matching instead of regex mode.
   --type LETTERS         find -type letters to search: b c d p f l s D,
                          comma-separated (e.g. --type d, --type f,d).
                          Default: f.
   --excludeDotFiles,
-  --nodot                Exclude dotfiles from HOME searches.
+  --nodot                Exclude dotfiles from HOME and custom-path searches.
   -v, --version          Print SME version/signature.
 
 PATTERN COMBINATORS:
@@ -37,8 +37,6 @@ PATTERN COMBINATORS:
 SEARCH FLAGS:
   --ALL, -A              Aggressive full scan.
   --all                  Broad scan without system-directory sweep.
-  --environment, --env, -e
-                         Search environment and shell variables.
   --environment, --env, -e
                          Search environment, shell variables, process
                          environments, environment configuration, and
@@ -122,7 +120,7 @@ OUTPUT OPTIONS:
       are written to the persistent error log without printing diagnostics.
 
   --glob
-      Use literal/glob-style matching instead of regex mode.
+      Use literal substring matching instead of regex mode.
 
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
@@ -177,7 +175,7 @@ SHELL SEARCH FLAGS:
       Search loaded shell functions.
 
   --path, -P
-      Search executable files in $PATH.
+      Search entries in directories listed in $PATH. The default search type is regular files; executable permission bits are not checked.
 
   --prefix, -t
       Search the Termux $PREFIX when running inside Termux.
