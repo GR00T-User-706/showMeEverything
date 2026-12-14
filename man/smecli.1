@@ -27,7 +27,7 @@ or redirect output when running broad scans.
 .PP
 Extended regular expression matching is the default;
 .B --glob
-switches to literal fixed-string matching. Use
+switches to literal/glob-style matching. Use
 .B |
 for regex alternation (OR), for example
 .BR 'foo|bar' .
@@ -56,7 +56,7 @@ errors are logged silently in pipe mode. Use this mode whenever the output
 is consumed by another program, including command substitution.
 .TP
 .BR \-\-glob
-Use literal fixed-string matching instead of regex mode.
+Use literal/glob-style matching instead of regex mode.
 .TP
 .BR \-\-include " PATTERN"
 Require each supplied include pattern to match. Repeatable; all include
