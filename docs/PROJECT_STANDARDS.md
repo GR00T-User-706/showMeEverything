@@ -46,7 +46,7 @@ Documentation changes do not alter the CLI's version or installer behavior. Reco
 The CLI search interface has a single pattern-filter contract across its Zsh and Python implementations:
 
 - Extended regular expressions are enabled by default. Regex alternation `|` expresses OR.
-- `--glob` uses literal/fixed-string matching.
+- `--glob` uses literal/glob-style matching.
 - `--include PATTERN` is repeatable and every non-empty include pattern must match (AND).
 - `--exclude PATTERN` is repeatable and any matching exclude pattern removes the result (AND NOT).
 - The primary search term and all include patterns are combined with AND.
