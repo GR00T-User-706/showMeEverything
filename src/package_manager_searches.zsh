@@ -81,7 +81,7 @@ sme_pm_run() {
             pacman_files_db_search() {
                 local info="Searching Pacman file database for $1..."
                 header0 "$info"
-                sme_pm_run pacman file_database_search "$1" pacman -Fl | sme_filter "$1" | sme_sort
+                sme_pm_run pacman file_database_search "$1" pacman -Fx '.*' | sme_filter "$1" | sme_sort
             }
         }
     }
