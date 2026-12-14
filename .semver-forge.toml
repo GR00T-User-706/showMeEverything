@@ -27,5 +27,12 @@ perf = "patch"
 revert = "patch"
 
 [sync]
-targets = [{ type = "text", file = "VERSION" }, { type = "shell", file = "src/config.zsh", key = "SME_VERSION" }, { type = "yaml", file = "showmeeverything-termux.yaml", key = "control.Version" }, { type = "shell", file = "packaging/arch/cli/PKGBUILD", key = "pkgver" }, { type = "shell", file = "packaging/arch/gui/PKGBUILD", key = "pkgver"  }]
+targets = [
+  { type = "text", file = "VERSION" },
+  { type = "shell", file = "src/config.zsh", key = "SME_VERSION" },
+  { type = "yaml", file = "showmeeverything-termux.yaml", key = "control.Version" },
+  { type = "shell", file = "packaging/arch/cli/PKGBUILD", key = "pkgver" },
+  { type = "shell", file = "packaging/arch/gui/PKGBUILD", key = "pkgver" },
+  { type = "text-pattern", file = "man/smecli.1", pattern = "showMeEverything {version}" },
+]
 

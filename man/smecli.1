@@ -1,4 +1,4 @@
-.TH SMECLI 1 "2026-12-08" "showMeEverything 3.4.3" "User Commands"
+.TH SMECLI 1 "2026-12-13" "showMeEverything 3.7.1" "User Commands"
 .SH NAME
 smecli \- system-wide introspection and recursive search emitter
 .SH SYNOPSIS
@@ -12,84 +12,122 @@ smecli \- system-wide introspection and recursive search emitter
 .RI [ SEARCH_TERM ...]
 .SH DESCRIPTION
 .B smecli
-is a multi-domain system introspection tool. It emits raw search results
-across shell runtime state, running processes, systemd units, kernel
-modules, package-manager databases, and the filesystem, streamed directly
-to stdout.
+is the Zsh-backed command-line interface for
+.BR showMeEverything .
+It searches shell runtime state, environment variables, filesystem paths,
+running processes, systemd unit files, loaded kernel modules, manpage
+descriptions, and supported package-manager databases.
+.PP
+This manual documents the Zsh implementation invoked as
+.BR smecli .
+The separately packaged Python implementation is invoked as
+.BR smecli2
+and has its own parser and help output. The two implementations do not
+currently expose identical option sets or matching behavior.
 .PP
 At least one search flag is required. Multiple
 .I SEARCH_TERM
-arguments are searched independently, and the search term is optional for
-most flags (an empty search matches everything, which can produce enormous
-output). Use
-.B --less
-or redirect output when running broad scans.
+arguments are searched independently, in the order supplied. The search
+term is optional for most flags; an empty search matches everything and can
+produce very large output.
 .PP
-Regex matching is the default;
-.B --glob
-switches to literal/glob-style matching. Pattern combinators
+Regex matching is enabled by default and is case-insensitive. Pattern
+combinators
 .B AND ,
 .B "AND NOT"
 and
 .B OR
-(case-insensitive, whitespace-delimited) may be embedded in a search term;
+(case-insensitive, whitespace-delimited) may be embedded in a search term.
 .B AND
 and
 .B "AND NOT"
-bind tighter than
-.BR OR ,
-evaluation is left to right.
+bind more tightly than
+.BR OR .
 .SH OPTIONS
-.SS Output options
+.SS Output and matching options
 .TP
 .BR \-\-less
-Page output through
+Page human-readable output through
 .BR "less \-R" .
+Ignored when
+.B --pipe
+is enabled.
 .TP
 .BR \-\-sort
-Sort results alphabetically, case-insensitive.
+Sort each search result set alphabetically, case-insensitive.
 .TP
 .BR \-\-pipe
-True machine-parseable mode: stdout carries result lines only. ANSI color,
-headers, and the footer are disabled,
-.B \-\-less
-is ignored, and all warnings/diagnostics go to stderr. Package-backend
-errors are logged silently in pipe mode. Use this mode whenever the output
-is consumed by another program, including command substitution.
+Emit result lines on stdout without section headers, terminal metadata,
+footer, or ANSI color. Package-manager stderr and failures are written to
+the diagnostic log instead of being printed. When package-manager
+diagnostics occur, a log-path notice is still written to stderr. Other
+usage and runtime diagnostics may also be written to stderr. This is a
+line-oriented output mode, not a NUL-delimited or shell-escaped format.
 .TP
 .BR \-\-glob
-Use literal/glob-style matching instead of regex mode.
+Disable regular-expression matching. Stream-based searches use
+case-insensitive fixed-string matching. Filesystem searches use
+case-insensitive
+.B find
+name matching with the supplied pattern wrapped in
+.BR *...* .
+Matching behavior therefore depends on the search domain.
 .TP
 .BR \-\-excludeDotFiles ", " \-\-nodot
-Exclude dotfiles from HOME-based searches.
+Exclude dotfiles from HOME and custom-path searches.
 .TP
 .BR \-\-type " LETTERS"
-Restrict filesystem walks to
+Restrict filesystem searches to
 .BR find \-type
-letters: b c d p f l s D, comma-separated (e.g.
-.BR "f,d" ).
-Default: f.
+letters
+.BR b ,
+.BR c ,
+.BR d ,
+.BR p ,
+.BR f ,
+.BR l ,
+.BR s ,
+or
+.BR D .
+Separate multiple types with commas, for example
+.BR --type f,d .
+The default is
+.BR f
+(regular files). This option affects filesystem walks, not package,
+process, shell, or environment searches.
 .TP
 .BR \-v ", " \-\-version
-Print version/signature.
+Print the SME version and signature.
 .TP
 .BR \-h ", " \-\-help
-Show built-in help.
+Show the built-in Zsh CLI help.
+.TP
+.B --
+Stop option parsing. All following arguments are treated as search terms.
 .SS Search groups
 .TP
 .BR \-\-ALL ", " \-A
-Aggressive full scan: PATH, commands, builtins, aliases, functions,
-manpages, systemd units, running processes, kernel modules, package
-repository, installed packages, package file DB, not-installed packages,
-HOME, system directories, and the termux $PREFIX. Very large output,
-especially without a search term.
+Aggressive full scan: environment, PATH entries, loaded commands,
+builtins, aliases, functions, manpage descriptions, systemd units, running
+processes, loaded kernel modules, package repositories, installed packages,
+package file databases, not-installed packages, HOME, major system
+directories, and the Termux prefix when available. Output can be enormous.
 .TP
 .B \-\-all
-Broad user/system scan without the full system-directory sweep: PATH,
-commands, builtins, aliases, functions, manpages, systemd units, running
-processes, package searches, and HOME. Safer than
-.BR \-\-ALL .
-.SS Shell search flags
+Broad user/system scan without the major system-directory sweep or Termux
+prefix scan: environment, PATH entries, loaded commands, builtins, aliases,
+functions, manpage descriptions, systemd units, running processes, package
+searches, and HOME.
+.SS Environment and shell searches
+.TP
+.BR \-\-environment ", " \-\-env ", " \-e
+Search the current exported environment, readable process environments,
+systemd system and user environments, shell startup assignments, system
+environment configuration, and documented application environment-variable
+names. Results include their discovery source. Application variables found
+in documentation may be shown as defined/documented names without a value.
+The search reads configuration and process data; it does not execute the
+applications it discovers.
 .TP
 .BR \-\-aliases ", " \-a
 Search loaded shell aliases.
@@ -104,195 +142,226 @@ Search the loaded shell command list.
 Search loaded shell functions.
 .TP
 .BR \-\-path ", " \-P
-Search executable files in $PATH.
-.SS Documentation / process flags
+Search entries found in directories listed in
+.BR $PATH .
+The default filesystem type is regular files; the search does not verify
+that each result has its executable permission bit set.
+.TP
+.BR \-\-prefix ", " \-t
+Search the Termux
+.BR $PREFIX .
+This flag is intended for Termux environments.
+.SS Documentation and process searches
 .TP
 .BR \-\-manpages ", " \-\-man ", " \-M
-Search manpage descriptions with
+Search manpage descriptions using
 .BR apropos .
 .TP
 .BR \-\-process ", " \-x
-Search running processes.
+Search the output of the running-process listing.
 .TP
 .BR \-\-systemd ", " \-s
-Search systemd unit files.
+Search systemd unit-file listings using
+.BR systemctl .
 .TP
 .BR \-\-modules ", " \-m
-Search loaded kernel modules.
-.SS Termux search flag
-.TP
-.BR \-\-prefix ", " \-t
-Search the termux-specific $PREFIX.
-.SS Package search flags
+Search loaded kernel modules using
+.BR lsmod
+when available.
+.SS Package searches
 .TP
 .BR \-\-packages ", " \-p ", " \-\-pkg
-Search the detected package manager repository/database.
+Search the repositories/databases of detected supported package managers.
 .TP
 .BR \-\-installed ", " \-i
 Search installed packages.
 .TP
-.BR \-\-not\-installed ", " \-n
-Search packages available in repositories but not installed.
+.BR \-\-not-installed ", " \-n
+Search repository packages that are not installed.
 .TP
 .BR \-\-files ", " \-F
-Search the package-managed file database / file ownership.
+Search package-managed file databases or file-ownership records. Output
+format depends on the package-manager backend.
 .PP
-Package manager selection (restricts package searches to one backend):
-.BR \-\-apt ", " \-\-pacman ", " \-\-dnf ", " \-\-zypper ", " \-\-apk .
-Without one of these, every detected supported package manager is queried.
-.SS Filesystem search flags
+Package-manager selectors:
+.BR \-\-apt ,
+.BR \-\-pacman ,
+.BR \-\-dnf ,
+.BR \-\-zypper ,
+and
+.BR \-\-apk .
+Without a selector, every detected supported package manager is queried.
+Multiple selectors may be combined. A selector requires a package search
+flag such as
+.BR --packages ,
+.BR --installed ,
+.BR --not-installed ,
+or
+.BR --files .
+.SS Filesystem searches
 .TP
 .BR \-\-home ", " \-H
-Search $HOME.
+Search the current user's
+.BR $HOME , excluding
+.BR $HOME/.cache .
+.TP
+.BR \-\-custom-path " DIRECTORY"
+Search the explicitly supplied directory. The directory argument is
+required. This opt-in search is not included in
+.BR --all
+or
+.BR --ALL .
 .TP
 .BR \-\-system ", " \-R
-Search major system directories: /bin, /boot, /dev, /etc, /home, /lib,
-/lib64, /mnt, /opt, /proc, /run, /sbin, /srv, /sys, /tmp, /usr, /var.
+Search the major system directories:
+.BR /bin ,
+.BR /boot ,
+.BR /dev ,
+.BR /etc ,
+.BR /home ,
+.BR /lib ,
+.BR /lib64 ,
+.BR /mnt ,
+.BR /opt ,
+.BR /proc ,
+.BR /run ,
+.BR /sbin ,
+.BR /srv ,
+.BR /sys ,
+.BR /tmp ,
+.BR /usr ,
+and
+.BR /var .
 .TP
-.B \-\-usr, " \-U"; search /usr.
+.BR \-\-usr ", " \-U
+Search
+.BR /usr .
 .TP
-.B \-\-etc, " \-E"; search /etc.
+.BR \-\-etc ", " \-E
+Search
+.BR /etc .
 .TP
-.B \-\-var, " \-V"; search /var.
+.BR \-\-var ", " \-V
+Search
+.BR /var .
 .TP
-.B \-\-opt, " \-O"; search /opt.
+.BR \-\-opt ", " \-O
+Search
+.BR /opt .
 .TP
-.B \-\-boot, " \-B"; search /boot.
+.BR \-\-boot ", " \-B
+Search
+.BR /boot .
 .TP
-.B \-\-lib, " \-L"; search /lib.
+.BR \-\-lib ", " \-L
+Search
+.BR /lib .
 .TP
-.B \-\-bin; search /bin.
+.B \-\-bin
+Search
+.BR /bin .
 .TP
-.B \-\-sbin; search /sbin.
+.B \-\-sbin
+Search
+.BR /sbin .
 .SS Mutually exclusive modes
 .BR \-\-ALL ,
-.B \-\-all
+.B \-\-all ,
 and
 .B \-\-system
-must not be combined; conflicting combinations are rejected with exit
+must not be combined. Conflicting combinations are rejected with exit
 status 1.
 .SH EXIT STATUS
 .TP
 .B 0
-Search ran (even if nothing matched).
+The requested search completed. This does not mean that matching results
+were found.
 .TP
 .B 1
-Usage error: no search flag, conflicting broad-scan flags, or an invalid
-.B \-\-type
+Usage error, including no search flag, conflicting broad-scan modes, or an
+invalid
+.B --type
 value.
+.TP
+.B 2
+A required argument is missing or invalid, a requested custom search
+directory is not a directory, or a requested package manager is unavailable.
 .SH EXAMPLES
-.TP
-Basic searches
-.B smecli \-\-path python
-.br
-.B smecli \-\-installed firefox
-.br
-.B smecli \-\-home notes
-.br
-.B smecli \-\-systemd ssh
-.br
-.B smecli \-c python ssh git
-.TP
-Broad scans
-.B smecli \-\-all network \-\-less
-.br
-.B smecli \-\-ALL usb \-\-less
-.TP
-Pattern combinators
-.B smecli \-\-home "conf AND NOT backup"
-.br
-.B smecli \-\-path "bin OR sbin"
-.TP
-Machine-parseable output
-.B smecli \-\-installed python \-\-pipe
+.SS Targeted searches
+.nf
+smecli --path git
+smecli --command ssh
+smecli --installed firefox
+smecli --home notes
+smecli --custom-path /srv/projects config
+smecli --environment OLLAMA_
+smecli --systemd ssh
+smecli --manpages network
+.fi
+.SS Broad scans
+.nf
+smecli --all network --less
+smecli --ALL usb --less
+smecli --system firmware --less
+.fi
+.SS Pattern matching
+.nf
+smecli --home 'conf AND NOT backup'
+smecli --path 'bin OR sbin'
+smecli --home '*.conf' --glob
+.fi
+.SS Machine-oriented output
+.nf
+smecli --installed python --pipe
+smecli --files libssl --pipe
+.fi
 .PP
-.SS Use cases with command substitution
-Because
-.B \-\-pipe
-keeps stdout to result lines only, its output is safe to capture with
-.B $(...)
-in shell scripts.
-.PP
-Mass-install every matching package that is not yet installed (APT):
+.B --pipe
+removes presentation output, but does not quote or escape result values.
+Do not assume arbitrary filesystem paths can be safely expanded with shell
+command substitution: spaces are subject to shell word splitting, and
+filenames containing newlines cannot be represented unambiguously by this
+line-oriented interface.
+.SS Command substitution for package names
+The
+.B --not-installed
+search emits package names for the selected package manager. Package names
+do not contain shell whitespace, so this specific result can be expanded as
+arguments:
 .PP
 .RS
 .nf
-sudo apt install \-y $(smecli \-\-not\-installed \-\-apt \-\-pipe '^python3\-')
+sudo apt install -y -- $(smecli --not-installed --apt --pipe '^python3-')
+sudo pacman -S --needed --noconfirm -- $(smecli --not-installed --pacman --pipe '^vlc')
 .fi
 .RE
 .PP
-Mass-install matching packages with Pacman:
+These examples are for package-name results only. Do not apply the same
+pattern to filesystem paths, package file-ownership records, or formatted
+installed-package listings.
+.SS Processing path results
+For line-oriented processing of paths that do not contain newline
+characters, read each result as a complete line rather than expanding the
+entire output as shell words:
 .PP
 .RS
 .nf
-sudo pacman \-S \-\-noconfirm $(smecli \-\-not\-installed \-\-pacman \-\-pipe '^vlc')
-.fi
-.RE
-.PP
-Reinstall (or verify) every installed package whose name matches:
-.PP
-.RS
-.nf
-sudo apt install \-y \-\-reinstall $(smecli \-\-installed \-\-apt \-\-pipe '^libssl')
-.fi
-.RE
-.PP
-Find which installed package owns a file path fragment and act on it:
-.PP
-.RS
-.nf
-smecli \-\-files \-\-pipe libssl | xargs \-n1 dpkg \-S
-.fi
-.RE
-.PP
-List binaries available on PATH that match a pattern, for scripting:
-.PP
-.RS
-.nf
-for bin in $(smecli \-\-path \-\-pipe 'git'); do command \-v "$bin"; done
-.fi
-.RE
-.PP
-Audit running processes and feed the matches into another tool:
-.PP
-.RS
-.nf
-smecli \-\-process \-\-pipe ssh | xargs \-r ps \-o pid,user,args \-p
-.fi
-.RE
-.PP
-Back up configuration dotfiles by name pattern:
-.PP
-.RS
-.nf
-tar czf conf.tgz $(smecli \-\-home \-\-glob \-\-pipe '*.conf')
-.fi
-.RE
-.PP
-Capture a full-system dump for forensics:
-.PP
-.RS
-.nf
-smecli \-\-ALL a > system_dump.txt
-.fi
-.RE
-.PP
-Post-filter a broad scan in a pipeline:
-.PP
-.RS
-.nf
-smecli \-\-ALL a | grep ssh | less
+smecli --home --pipe '.*\\.conf$' |
+while IFS= read -r path; do
+    printf '%s\\n' "$path"
+done
 .fi
 .RE
 .SH FILES
 .TP
 .I $PREFIX/lib/showMeEverything/showMeEverything.zsh
-Main Zsh implementation (Termux package layout);
+Main Zsh implementation in the Termux package layout.
+.TP
 .I /usr/lib/showMeEverything/showMeEverything.zsh
-on Arch.
+Main Zsh implementation on Arch Linux.
 .TP
 .I $PREFIX/bin/smecli
-Entry point on PATH.
+Termux command entry point.
 .SH SEE ALSO
 .BR apropos (1),
 .BR find (1),
