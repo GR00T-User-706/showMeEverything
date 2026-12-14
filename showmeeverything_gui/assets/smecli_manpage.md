@@ -16,7 +16,7 @@ smecli --path '^(foo|bar)'
 ```
 
 Quote patterns so the shell passes them unchanged. `--glob` switches to case-insensitive
-literal/fixed-string matching.
+literal/glob-style matching.
 
 - `--include PATTERN`: every supplied include pattern must match (AND). Repeatable.
 - `--exclude PATTERN`: results matching any supplied exclude pattern are removed (AND NOT). Repeatable.
