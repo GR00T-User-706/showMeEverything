@@ -1003,7 +1003,7 @@ This section defines the current interface semantics and supersedes older descri
 
 ## Pattern filters
 
-Extended regular expressions are the default matching mode. Alternation is written with the regular-expression pipe operator, for example `foo|bar`. The shell examples should quote patterns so the shell passes the expression unchanged. `--glob` selects literal/fixed-string matching instead.
+Extended regular expressions are the default matching mode. Alternation is written with the regular-expression pipe operator, for example `foo|bar`. The shell examples should quote patterns so the shell passes the expression unchanged. `--glob` selects literal/glob-style matching instead.
 
 `--include PATTERN` is repeatable. Every supplied non-empty include pattern must match a result, so includes combine with AND.
 
