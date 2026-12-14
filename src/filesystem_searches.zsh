@@ -12,13 +12,13 @@ search_home_directory() {
         if [ "$REGEX" -eq 1 ]; then
             find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+            find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     else
         if [ "$REGEX" -eq 1 ]; then
             find "$HOME" -not -path "$exclude_dirs/*" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$HOME" -not -path "$exclude_dirs/*" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+            find "$HOME" -not -path "$exclude_dirs/*" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     fi
 }
@@ -35,7 +35,7 @@ search_system_dirs() {
         if [ "$REGEX" -eq 1 ]; then
             find "$d" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$d" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+            find "$d" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     done
 }
@@ -47,7 +47,7 @@ search_usr() {
     if [ "$REGEX" -eq 1 ]; then
         find /usr "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /usr "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /usr "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -59,7 +59,7 @@ search_etc() {
     if [ "$REGEX" -eq 1 ]; then
         find /etc "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /etc "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /etc "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -71,7 +71,7 @@ search_sys() {
     if [ "$REGEX" -eq 1 ]; then
         find /sys "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /sys "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /sys "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -83,7 +83,7 @@ search_var() {
     if [ "$REGEX" -eq 1 ]; then
         find /var "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /var "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /var "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -95,7 +95,7 @@ search_opt() {
     if [ "$REGEX" -eq 1 ]; then
         find /opt "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /opt "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /opt "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -106,7 +106,7 @@ search_boot() {
     if [ "$REGEX" -eq 1 ]; then
         find /boot "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /boot "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /boot "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -117,7 +117,7 @@ search_lib() {
     if [ "$REGEX" -eq 1 ]; then
         find /lib "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /lib "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /lib "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -128,7 +128,7 @@ search_bin() {
     if [ "$REGEX" -eq 1 ]; then
         find /bin "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /bin "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /bin "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -139,7 +139,7 @@ search_sbin() {
     if [ "$REGEX" -eq 1 ]; then
         find /sbin "${EXCLUDES[@]}" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
     else
-        find /sbin "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+        find /sbin "${EXCLUDES[@]}" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
     fi
 }
 
@@ -160,13 +160,13 @@ search_custom_path() {
         if [ "$REGEX" -eq 1 ]; then
             find "$search_root" -type "$SME_TYPES" ! -path '*/.*' 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$search_root" -type "$SME_TYPES" ! -path '*/.*' -iname "*$1*" 2>/dev/null | sme_sort
+            find "$search_root" -type "$SME_TYPES" ! -path '*/.*' -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     else
         if [ "$REGEX" -eq 1 ]; then
             find "$search_root" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
-            find "$search_root" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_sort
+            find "$search_root" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     fi
 }
