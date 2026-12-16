@@ -1,4 +1,5 @@
-import Qt.labs.platform 1.1
+import QtCore
+import QtQuick.Dialogs
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
@@ -50,8 +51,32 @@ ApplicationWindow {
         "packages": "--packages",
         "pkg": "--packages",
         "p": "--packages",
+        "apt": "--apt",
+        "pacman": "--pacman",
+        "dnf": "--dnf",
+        "zypper": "--zypper",
+        "apk": "--apk",
+        "apt-installed": "--apt-installed",
+        "apt-not-installed": "--apt-not-installed",
+        "apt-files": "--apt-files",
+        "pacman-installed": "--pacman-installed",
+        "pacman-not-installed": "--pacman-not-installed",
+        "pacman-files": "--pacman-files",
+        "dnf-installed": "--dnf-installed",
+        "dnf-not-installed": "--dnf-not-installed",
+        "dnf-files": "--dnf-files",
+        "zypper-installed": "--zypper-installed",
+        "zypper-not-installed": "--zypper-not-installed",
+        "zypper-files": "--zypper-files",
+        "apk-installed": "--apk-installed",
+        "apk-not-installed": "--apk-not-installed",
+        "apk-files": "--apk-files",
+        "pkg-full": "--pkg-full",
+        "include": "--include",
+        "exclude": "--exclude",
         "path": "--path",
         "P": "--path",
+        "custom-path": "--custom-path",
         "systemd": "--systemd",
         "s": "--systemd",
         "system": "--system",
@@ -70,7 +95,19 @@ ApplicationWindow {
         "lib": "--lib",
         "L": "--lib",
         "bin": "--bin",
-        "sbin": "--sbin"
+        "sbin": "--sbin",
+        "not-installed": "--not-installed",
+        "n": "--not-installed",
+        "environment": "--environment",
+        "env": "--environment",
+        "e": "--environment",
+        "prefix": "--prefix",
+        "t": "--prefix",
+        "type": "--type",
+        "less": "--less",
+        "sort": "--sort",
+        "pipe": "--pipe",
+        "glob": "--glob"
     })
 
     // Helper functions
@@ -320,9 +357,9 @@ ApplicationWindow {
 
         title: "Save Output"
         folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
-        fileMode: FileDialog.SaveFile // This makes it a "Save As" dialog
+        fileMode: FileDialog.Save // This makes it a "Save As" dialog
         onAccepted: {
-            searchBackend.saveToFile(fileDialog.selectedFile.toString())
+            searchBackend.saveToFile(fileDialog.file.toString())
         }
     }
 

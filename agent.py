@@ -30,6 +30,22 @@ def generate_contributor_guide():
 			content += value + "\n\n"
 			content += "\t- ## Commit Messages\n\t- ## Pull Requests\n"
 
+	content += """
+
+## Search CLI Contract (Authoritative)
+
+- Extended regular expressions are the default; use | for OR. Do not parse phrase operators AND, AND NOT, or OR.
+- --include PATTERN is repeatable and every include must match (AND).
+- --exclude PATTERN is repeatable and any matching exclude removes the result (AND NOT).
+- --custom-path DIRECTORY remains a required-argument flag.
+- An empty search term means an unrestricted full dump for every selected search action. Never insert an implicit default filter.
+- Global package operations remain --pkg, --installed, --not-installed, and --files.
+- --apt, --pacman, --dnf, --zypper, and --apk select managers; a selector alone runs that manager's repository search.
+- --<manager>-installed, --<manager>-not-installed, and --<manager>-files run that operation directly for the named manager.
+- --pkg-full runs repository, installed, not-installed, and file-database searches; manager selectors still apply.
+- Keep the Python and Zsh implementations, help output, manuals, README, changelog, and AI-agent instructions synchronized.
+"""
+
 	# Create a file named AGENTS.md with the generated content
 	Path("AGENTS.md").write_text(content)
 

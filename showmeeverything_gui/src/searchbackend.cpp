@@ -32,8 +32,16 @@ SearchBackend::SearchBackend(QObject* parent)
     << "--process" << "-x" << "process" << "x"
 
     << "--packages" << "-p" << "--pkg" << "packages" << "pkg" << "p"
+    << "--apt" << "--pacman" << "--dnf" << "--zypper" << "--apk"
+    << "--apt-installed" << "--apt-not-installed" << "--apt-files"
+    << "--pacman-installed" << "--pacman-not-installed" << "--pacman-files"
+    << "--dnf-installed" << "--dnf-not-installed" << "--dnf-files"
+    << "--zypper-installed" << "--zypper-not-installed" << "--zypper-files"
+    << "--apk-installed" << "--apk-not-installed" << "--apk-files"
+    << "--pkg-full" << "--include" << "--exclude"
 
     << "--path" << "-P" << "path" << "P"
+    << "--custom-path" << "custom-path"
 
     << "--systemd" << "-s" << "systemd" << "s"
 
@@ -49,7 +57,17 @@ SearchBackend::SearchBackend(QObject* parent)
     << "--boot" << "-B" << "boot" << "B"
     << "--lib" << "-L" << "lib" << "L"
     << "--bin" << "bin"
-    << "--sbin" << "sbin";
+    << "--sbin" << "sbin"
+
+    << "--not-installed" << "-n" << "not-installed" << "n"
+    << "--environment" << "--env" << "-e" << "environment" << "env" << "e"
+    << "--prefix" << "-t" << "prefix" << "t"
+    << "--less" << "less"
+    << "--sort" << "sort"
+    << "--glob" << "glob"
+    << "--type" << "type"
+    << "--full-help" << "full-help"
+    << "-v" << "--version" << "version";
 }
 void SearchBackend::runSearch(const QString& args)
 {
@@ -76,16 +94,33 @@ void SearchBackend::runSearch(const QString& args)
         {"modules", "--modules"}, {"m", "--modules"},
         {"process", "--process"}, {"x", "--process"},
         {"packages", "--packages"}, {"pkg", "--packages"}, {"p", "--packages"},
+        {"include", "--include"}, {"exclude", "--exclude"},
         {"path", "--path"}, {"P", "--path"},
+        {"custom-path", "--custom-path"},
         {"systemd", "--systemd"}, {"s", "--systemd"},
         {"system", "--system"}, {"R", "--system"},
         {"usr", "--usr"}, {"U", "--usr"}, {"etc", "--etc"}, {"E", "--etc"},
         {"var", "--var"}, {"V", "--var"}, {"opt", "--opt"}, {"O", "--opt"},
         {"boot", "--boot"}, {"B", "--boot"}, {"lib", "--lib"}, {"L", "--lib"},
-        {"bin", "--bin"}, {"sbin", "--sbin"}
+        {"bin", "--bin"}, {"sbin", "--sbin"},
+        {"not-installed", "--not-installed"}, {"n", "--not-installed"},
+        {"environment", "--environment"}, {"env", "--environment"}, {"e", "--environment"},
+        {"prefix", "--prefix"}, {"t", "--prefix"},
+        {"type", "--type"}, {"less", "--less"}, {"sort", "--sort"},
+        {"pipe", "--pipe"}, {"glob", "--glob"}
     };
     if (!argList.isEmpty() && aliases.contains(argList.first()))
         argList[0] = aliases.value(argList.first());
+
+    // Enforce the allowlist on every flag token; tokens after "--" are search terms.
+    for (int i = 0; i < argList.size(); ++i) {
+        if (argList.at(i) == "--")
+            break;
+        if (argList.at(i).startsWith('-') && !m_allowedArgs.contains(argList.at(i))) {
+            appendOutput("Error: flag not allowed by this GUI: " + argList.at(i) + "\nUse --help for available flags\n");
+            return;
+        }
+    }
 
     if (m_process && m_running) {
         m_process->terminate();
@@ -97,11 +132,17 @@ void SearchBackend::runSearch(const QString& args)
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert("SMECLI_GUI_MODE", "1");
     m_process->setProcessEnvironment(env);
-    m_process->setProgram("showMeEverything");
+    // The CLI backend is configurable via SME_GUI_CLI; default to the zsh CLI.
+    QString program = qEnvironmentVariable("SME_GUI_CLI");
+    if (program.isEmpty())
+        program = "showMeEverything";
+    m_process->setProgram(program);
     m_process->setArguments(argList);
 
     connect(m_process, &QProcess::readyReadStandardOutput, this,
         &SearchBackend::onReadyReadStandardOutput);
+    connect(m_process, &QProcess::readyReadStandardError, this,
+        &SearchBackend::onReadyReadStandardError);
     connect(m_process,
         QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
         &SearchBackend::onProcessFinished);
@@ -141,6 +182,15 @@ void SearchBackend::onReadyReadStandardOutput()
         // Also accumulate full output for save/copy
         m_output += data;
         emit outputChanged();
+    }
+}
+void SearchBackend::onReadyReadStandardError()
+{
+    if (m_process) {
+        QString data = QString::fromUtf8(m_process->readAllStandardError());
+        m_output += data;
+        emit outputChanged();
+        emit outputLine(data);
     }
 }
 void SearchBackend::appendOutput(const QString& text)

@@ -9,9 +9,13 @@ import os
 import shlex
 
 
-SEARCH_SCRIPT = shutil.which("showMeEverything")
+# The CLI backend is configurable via SME_GUI_CLI. This is the Python GUI,
+# so it pairs with the Python CLI (smecli2) by default.
+SEARCH_SCRIPT = os.environ.get("SME_GUI_CLI")
 if not SEARCH_SCRIPT:
-    SEARCH_SCRIPT = "/usr/local/bin/showMeEverything"  # fallback
+    SEARCH_SCRIPT = shutil.which("smecli2") or shutil.which("showMeEverything")
+if not SEARCH_SCRIPT:
+    SEARCH_SCRIPT = "/usr/local/bin/smecli2"  # fallback
 
 FLAG_GROUPS = {
     "ALL": ["--ALL", "-A"],
@@ -29,7 +33,31 @@ FLAG_GROUPS = {
     "not-installed": ["--not-installed", "-n"],
     "process": ["--process", "-x"],
     "packages": ["--packages", "-p", "--pkg"],
+    "apt": ["--apt"],
+    "pacman": ["--pacman"],
+    "dnf": ["--dnf"],
+    "zypper": ["--zypper"],
+    "apk": ["--apk"],
+    "apt-installed": ["--apt-installed"],
+    "apt-not-installed": ["--apt-not-installed"],
+    "apt-files": ["--apt-files"],
+    "pacman-installed": ["--pacman-installed"],
+    "pacman-not-installed": ["--pacman-not-installed"],
+    "pacman-files": ["--pacman-files"],
+    "dnf-installed": ["--dnf-installed"],
+    "dnf-not-installed": ["--dnf-not-installed"],
+    "dnf-files": ["--dnf-files"],
+    "zypper-installed": ["--zypper-installed"],
+    "zypper-not-installed": ["--zypper-not-installed"],
+    "zypper-files": ["--zypper-files"],
+    "apk-installed": ["--apk-installed"],
+    "apk-not-installed": ["--apk-not-installed"],
+    "apk-files": ["--apk-files"],
+    "pkg-full": ["--pkg-full"],
+    "include": ["--include"],
+    "exclude": ["--exclude"],
     "path": ["--path", "-P"],
+    "custom-path": ["--custom-path"],
     "systemd": ["--systemd", "-s"],
     "system": ["--system", "-R"],
     "excludeDotFiles": ["--excludeDotFiles", "--nodot"],
@@ -41,6 +69,16 @@ FLAG_GROUPS = {
     "lib": ["--lib", "-L"],
     "bin": ["--bin"],
     "sbin": ["--sbin"],
+    "not-installed": ["--not-installed", "-n"],
+    "environment": ["--environment", "--env", "-e"],
+    "prefix": ["--prefix", "-t"],
+    "less": ["--less"],
+    "sort": ["--sort"],
+    "pipe": ["--pipe"],
+    "glob": ["--glob"],
+    "type": ["--type"],
+    "full-help": ["--full-help"],
+    "version": ["-v", "--version"],
 }
 ALLOWED_ARGS = [arg for group in FLAG_GROUPS.values() for arg in group]
 ARG_MAP = {arg: group[0] for group in FLAG_GROUPS.values() for arg in group}
@@ -69,6 +107,13 @@ def run_search_thread(arg):
     first = parts[0]
     if first in ARG_MAP:
         parts[0] = ARG_MAP[first]
+    # Enforce the allowlist on every flag token; tokens after "--" are search terms.
+    for i, token in enumerate(parts):
+        if token == "--":
+            break
+        if token.startswith("-") and token not in ALLOWED_ARGS:
+            append_text(f"Error: flag not allowed by this GUI: {token}\nUse Help for available flags\n")
+            return
     cmd = [SEARCH_SCRIPT, *parts]
     try:
         env = os.environ.copy()

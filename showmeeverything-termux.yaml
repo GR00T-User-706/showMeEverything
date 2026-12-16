@@ -1,8 +1,8 @@
 control:
   Package: showmeeverything-cli
-  Version: 3.2.1
+  Version: 3.7.1
   Architecture: all
-  Maintainer: GR00T-User-706
+  Maintainer: GR00T-User-706:johnathon brock mattson mccarty
   Depends: python
   Description: |-
     showMeEverything command-line tools
@@ -16,16 +16,22 @@ data_files:
 
   lib/showMeEverything/showMeEverything.zsh:
     source: src/showMeEverything.zsh
-    perm: "755"
+    perm: '755'
     symlink_destinations:
-      - bin/showMeEverything
-      - bin/smecli
+    - bin/showMeEverything
+    - bin/smecli
+
+  lib/showMeEverything/environment_searches.zsh:
+    source: src/environment_searches.zsh
 
   lib/showMeEverything/config.zsh:
     source: src/config.zsh
 
   lib/showMeEverything/shell_searches.zsh:
     source: src/shell_searches.zsh
+
+  lib/showMeEverything/termux_searches.zsh:
+    source: src/termux_searches.zsh
 
   lib/showMeEverything/package_manager_searches.zsh:
     source: src/package_manager_searches.zsh
@@ -38,8 +44,14 @@ data_files:
 
   bin/smecli2:
     source: packaging/smecli2
-    perm: "755"
+    perm: '755'
+
+  share/man/man1/smecli.1:
+    source: man/smecli.1
 
   lib/python3.14/site-packages/cli:
     source: cli
     source_recurse: true
+
+  lib/python3.14/site-packages/VERSION:
+    source: VERSION

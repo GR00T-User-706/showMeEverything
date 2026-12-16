@@ -13,6 +13,9 @@ REGEX = True
 SORT_MODE = False
 EXCLUDE_DOTFILES = False
 INCLUDE_MOUNTS = False
+SME_TYPES = "f"
+CUSTOM_SEARCH_PATH = None
+PACKAGE_MANAGER_FILTERS = []
 CURRENT_SHELL = os.path.basename(os.environ.get("SHELL", "")) or "sh"
 
 
@@ -23,3 +26,5 @@ def terminal_info():
         os.environ.get("USER", ""),
         socket.gethostname(),
     )
+
+# Package-manager diagnostic state is maintained by package_manager_searches.backend.
