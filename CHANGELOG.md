@@ -1,5 +1,66 @@
 # Changelog
 
+## [3.8.0]
+
+### Features
+
+- allow new CLI search and package flags (4950001f)
+- allow new CLI search and package flags (a54270f3)
+- allow new CLI search and package flags (ba9adbc9)
+- allow new CLI search and package flags (c7275bfc)
+- replace phrase combinators with include/exclude filters (f7c870b1)
+- add explicit package operations and pattern filters (40af9738)
+- add include/exclude filters and package manager operations (26071beb)
+
+### Fixes
+
+- preserve glob behavior for package file queries (c8e6de23)
+- preserve primary matching while applying shared filters (afef5ef8)
+- apply include and exclude filters in glob mode (86f41e91)
+- apply include and exclude filters in glob mode (1fc46b73)
+- apply include and exclude filters in glob mode (29ad4a5e)
+- keep direct manager operations out of broad scan modes (d5367db0)
+- keep direct manager operations out of broad scan modes (63471e81)
+- map include and exclude filter aliases (11b6d90e)
+- map include and exclude filter aliases (b6dd813f)
+- enumerate pacman file database for full dumps (83f08640)
+- enumerate pacman file database for full dumps (509a87f9)
+- honor filters across package manager selections (8edc77e2)
+- apply regex filters to package file inventories (ee0f6e8a)
+
+### Documentation
+
+- clarify non-regex glob matching semantics (6d4f751e)
+- clarify non-regex glob matching semantics (4e788ec3)
+- clarify non-regex glob matching semantics (42241b2b)
+- clarify non-regex glob matching semantics (b3857f9c)
+- clarify non-regex glob matching semantics (6f4cc462)
+- clarify non-regex glob matching semantics (b2763c14)
+- clarify non-regex glob matching semantics (7812cd38)
+- preserve CLI search contract in guide generator (43011955)
+- remove legacy pattern syntax from man/smecli.1 (0682dbdb)
+- remove legacy pattern syntax from src/help.zsh (9f5f5c5a)
+- align technical_documentation_for_showMeEverything/showMeEverything.texi with current search semantics (db71b4b5)
+- align showmeeverything_gui/assets/smecli_manpage.md with current search semantics (d0265a98)
+- record authoritative CLI search contract (ebc0218d)
+- record authoritative CLI search contract (2082277e)
+- update CHANGELOG.md for search filter contract (49930b5e)
+- update README.md for search filter contract (db6269e1)
+- update man/smecli.1 for search filter contract (a8c7ae59)
+- update src/help.zsh for search filter contract (1864fca0)
+- update cli/help/help.py for search filter contract (050363d8)
+- clarify filesystem exclusions and Python type behavior (6b9631bd)
+- clarify broad-scan flag combinations (19f006ce)
+- correct README search and argument examples (63c741c6)
+- clarify Zsh help matching and pipe output (7819f8d2)
+- correct Zsh manual and help details (7b2fa48a)
+- align smecli manual and help with current behavior (8937bfbe)
+
+### Maintenance
+
+- cover search filter and package manager contract (73a5ad79)
+
+
 ## [Unreleased]
 
 ### Features
