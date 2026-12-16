@@ -1,13 +1,31 @@
 readonly SME_SIG_FILESYSTEM="gr00t-user--706"
 # SME MODULE: FILESYSTEM SEARCHES
-# The functions below are preserved from the original showMeEverything source.
+
+# HOME scans stay on HOME's filesystem unless --includeMounts is supplied.
+# This prevents accidental traversal into FUSE/ADBFS and other mounted trees.
 search_home_directory() {
-    local info="Searching the home directory $HOME for $1 (excluding .cache)..."
-    local exclude_dirs="$HOME/.cache"
-    local dotfiles="$HOME/.*"
+    local info="Searching the home directory $HOME for $1 (excluding .cache; mounted filesystems excluded by default)..."
+    local -a find_args
+    find_args=("$HOME" -type d -name .cache -prune -o)
+
+    if [ "$EXCLUDE_DOTFILES" = true ]; then
+        find_args+=(-type d -name '.*' -prune -o)
+    fi
+    if [ "$INCLUDE_MOUNTS" != true ]; then
+        find_args+=(-xdev)
+    fi
+
+    if [ "$REGEX" -eq 1 ]; then
+        find_args+=(-type f -print)
+    else
+        find_args+=(-type f -iname "*$1*" -print)
+    fi
 
     header0 "$info"
-
+    if [ "$REGEX" -eq 1 ]; then
+        find "${find_args[@]}" 2>/dev/null | sme_grep "$1" | sme_sort
+    else
+        find "${find_args[@]}" 2>/dev/null | sme_sort
     if [ "$exclude_dotfiles" = true ]; then
         if [ "$REGEX" -eq 1 ]; then
             find "$HOME" -not -path "$exclude_dirs/*" -not -path "$HOME/.*" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
@@ -22,19 +40,23 @@ search_home_directory() {
         fi
     fi
 }
+
 search_system_dirs() {
+    local info="Searching system directories (/usr, /etc, /sys, /dev, /var, /opt, /boot, /lib, /bin, /sbin) for $1..."
+    local dirs=(/usr /etc /sys /dev /var /opt /boot /lib /bin /sbin)
     local info="Searching system directories (/bin, /boot, /dev, /etc, /home, /lib, /lib64, /mnt, /opt, /proc, /run, /sbin, /srv, /sys, /tmp, /usr, /var) for $1..."
     local dirs=(/bin /boot /dev /etc /home /lib /lib64 /mnt /opt /proc /run /sbin /srv /sys /tmp /usr /var)
     local d
-
     header0 "$info"
-
     for d in "${dirs[@]}"; do
         [ -d "$d" ] || continue
-
         if [ "$REGEX" -eq 1 ]; then
             find "$d" -type "$SME_TYPES" 2>/dev/null | sme_filter "$1" | sme_sort
         else
+            find "$d" -type f -iname "*$1*" 2>/dev/null | sme_sort
+        fi
+    done
+}
             find "$d" -type "$SME_TYPES" -iname "*$1*" 2>/dev/null | sme_filter "" | sme_sort
         fi
     done
@@ -143,7 +165,7 @@ search_sbin() {
     fi
 }
 
-# Search one explicitly selected filesystem path. This search is opt-in and is
+# Search one explicitly selected filesystem pat⁹h. This search is opt-in and is
 # deliberately excluded from the --all and --ALL action groups.
 search_custom_path() {
     local search_root="${CUSTOM_SEARCH_PATH:-}"

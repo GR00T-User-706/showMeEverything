@@ -26,8 +26,9 @@ HEADER=1
 FOOTER=1
 REGEX=1
 SORT_MODE=0
-# find -type letters to search for (b,c,d,p,f,l,s,D comma-separated)
-SME_TYPES="f"
+EXCLUDE_DOTFILES=false
+INCLUDE_MOUNTS=false
+SME_TYPES=(⁰
 if [ -n "${ZSH_VERSION:-}" ]; then
     current_shell="zsh"
 elif [ -n "${BASH_VERSION:-}" ]; then

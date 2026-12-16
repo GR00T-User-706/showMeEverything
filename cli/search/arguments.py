@@ -1,60 +1,25 @@
-from types import SimpleNamespace
 
-FLAGS = {
+
+
+rom types import SimpleNamespace
+
+FLAGS={
     '--ALL': 'all_aggressive', '-A': 'all_aggressive', '--all': 'all',
     '--aliases': 'aliases', '-a': 'aliases', '--bin': 'bin', '--boot': 'boot', '-B': 'boot',
-    '--builtins': 'builtins', '-b': 'builtins', '--command': 'command', '-c': 'command',
-    '--environment': 'environment', '--env': 'environment', '-e': 'environment',
-    '--etc': 'etc', '-E': 'etc', '--files': 'files', '-F': 'files',
-    '--functions': 'functions', '-f': 'functions', '--home': 'home', '-H': 'home',
-    '--installed': 'installed', '-i': 'installed', '--lib': 'lib', '-L': 'lib',
-    '--manpages': 'manpages', '--man': 'manpages', '-M': 'manpages',
-    '--modules': 'modules', '-m': 'modules', '--not-installed': 'not_installed', '-n': 'not_installed',
-    '--process': 'process', '-x': 'process', '--packages': 'packages', '-p': 'packages', '--pkg': 'packages',
-    '--path': 'path', '-P': 'path', '--sbin': 'sbin', '--systemd': 'systemd', '-s': 'systemd',
-    '--system': 'system', '-R': 'system', '--usr': 'usr', '-U': 'usr', '--var': 'var', '-V': 'var',
-    '--opt': 'opt', '-O': 'opt', '--prefix': 'prefix', '-t': 'prefix', '--custom-path': 'custom_path',
-}
-MODIFIERS = {
-    '--less': 'less', '--sort': 'sort', '--pipe': 'pipe', '--glob': 'glob',
-    '--excludeDotFiles': 'exclude_dotfiles', '--nodot': 'exclude_dotfiles',
-    '--pkg-full': 'pkg_full',
-}
-PACKAGE_FLAGS = {
-    '--apt': 'apt', '--pacman': 'pacman', '--dnf': 'dnf',
-    '--zypper': 'zypper', '--apk': 'apk',
-}
-PACKAGE_OPERATION_FLAGS = {
-    f'--{manager}-{suffix}': (manager, operation)
-    for manager in ('apt', 'pacman', 'dnf', 'zypper', 'apk')
-    for suffix, operation in (
-        ('installed', 'installed'),
-        ('not-installed', 'not_installed'),
-        ('files', 'files'),
-    )
-}
-
+  ': 'builtins', '-b':'builtins', '--command': 'command', '-c': 'command',
+    '--environment': 'environment', '--env': 'environment', '-e':'environment', 
+    '--etc': 'etc','-E': 'etc', '---not-installed':'not_installed','-n':'not_installed',
+    '--process':'process','-x':'process','--packages':'packages','-p':'packages','--pkg':'packages',
+    '--path':'path','-P':'path','--sbin':'sbin','--systemd':'systemd','-s':'systemd',
+    '--system':'system','-R':'system','--usr':'usr','-U':'usr', '--va,'--pipe':'pipe','--glob':'glob',
+    '--excludeDotFiles':'exclude_dotfiles','--nodot':'exclude_dotfiles',
+    '--includeMounts':'include_mounts'}
 
 def parse_arguments(argv):
-    values = {key: False for key in set(FLAGS.values())}
-    values.update({key: False for key in (
-        'help', 'full_help', 'version', 'less', 'sort', 'pipe', 'glob',
-        'exclude_dotfiles', 'pkg_full',
-    )})
-    values['type'] = 'f'
-    values['custom_path'] = None
-    values['package_managers'] = []
-    values['package_manager_operations'] = []
-    values['include_patterns'] = []
-    values['exclude_patterns'] = []
-    terms = []
-    unknown = []
-    errors = []
-    stop = False
-    i = 0
-
-    while i < len(argv):
-        arg = argv[i]
+    values={k:False for k in set(FLAGS.values())}
+    values.update({k:False for k in ('help','full_help','version','less','sort','pipe','glob','exclude_dotfiles','include_mounts')})
+    terms=[]; stop=False
+    for arg in argv:
         if stop:
             terms.append(arg)
             i += 1

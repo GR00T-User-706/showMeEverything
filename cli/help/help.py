@@ -26,7 +26,8 @@ OUTPUT OPTIONS:
                          comma-separated (e.g. --type d, --type f,d).
                          Default: f.
   --excludeDotFiles,
-  --nodot                Exclude dotfiles from HOME and custom-path searches.
+  --nodot                Exclude dotfiles from HOME searches.
+      --includeMounts     Include mounted filesystems beneath HOME.
   -v, --version          Print SME version/signature.
 
 PATTERN FILTERS:
@@ -148,6 +149,9 @@ OUTPUT OPTIONS:
   --excludeDotFiles, --nodot
       Exclude dotfiles from HOME-based searches.
 
+  --includeMounts
+      Include mounted filesystems beneath HOME, including FUSE/ADBFS.
+      By default HOME searches stay on HOME's filesystem.
   --type LETTERS
       Filesystem entry types: b c d p f l s, comma-separated.
       Default: f. D passes validation but currently matches no entries

@@ -72,6 +72,10 @@ OUTPUT OPTIONS:
       find -type letters to search for: b c d p f l s D,
       comma-separated (e.g. --type d or --type f,d). Default: f.
 
+  --includeMounts
+      Include mounted filesystems beneath HOME, including FUSE/ADBFS.
+      By default HOME searches stay on HOME's filesystem.
+
   -v, --version
       Print SME version/signature.
 

@@ -107,6 +107,8 @@ def main(argv=None):
             print('smecli2: requested package manager(s) unavailable: '+', '.join(missing),file=sys.stderr)
             return 2
     if not actions:
+        print('smecli2: No search flags given'); print('smecli2: for more information try [smecli2 --help]'); return 1
+    config.PIPE_MODE=args.pipe; config.COLOR_MODE=not args.pipe; config.REGEX=not args.glob; config.SORT_MODE=args.sort; config.EXCLUDE_DOTFILES=args.exclude_dotfiles; config.INCLUDE_MOUNTS=args.include_mounts
         print('smecli2: No search flags given',file=sys.stderr); print('smecli2: for more information try [smecli2 --help]',file=sys.stderr); return 1
     config.PIPE_MODE=args.pipe; config.COLOR_MODE=not args.pipe; config.REGEX=not args.glob; config.SORT_MODE=args.sort; config.EXCLUDE_DOTFILES=args.exclude_dotfiles
     terms=list(args.search_terms)+list(unknown)
