@@ -114,3 +114,81 @@ attempting to build Arch CLI package showMeEverything-cli
 ==> ERROR: Could not resolve all dependencies.
 Arch CLI build failed; skipping GUI build
 Already up to date.
+[main 058c6cc] build: generated new packages
+ 5 files changed, 238 insertions(+), 2 deletions(-)
+ create mode 100644 .logs/updates/2026-12-18-Update.log
+ create mode 100644 .logs/updates/2026-12-22-Update.log
+ create mode 100644 showmeeverything-cli_3.8.0_all.deb
+To github.com:GR00T-User-706/showMeEverything.git
+   2433a91..058c6cc  main -> main
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ showmeeverything-cli : Depends: python3.14 but it is not installable
+E: Unable to correct problems, you have held broken packages.
+SVF will synchronize metadata to version 3.8.0.
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/VERSION
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/src/config.zsh
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/showmeeverything-termux.yaml
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/cli/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/gui/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/man/smecli.1
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+SVF will record the current Git history boundary in /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/.semver-forge.toml; the version remains 3.8.0.
+current: 3.8.0
+next: 3.8.0
+impact: null
+commit_count: 1
+changed: False
+authorized: True
+synchronization: []
+changelog: null
+attempting to build Termux package showmeeverything
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+attempting to build Arch CLI package showMeEverything-cli
+==> Making package: showmeeverything-cli 3.8.0-1 (Tue Dec 22 03:23:47 2026)
+==> Checking runtime dependencies...
+==> Missing dependencies:
+  -> zsh
+  -> python
+==> ERROR: Could not resolve all dependencies.
+Arch CLI build failed; skipping GUI build
+Already up to date.

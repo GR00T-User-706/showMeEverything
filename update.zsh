@@ -1,4 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/zsh
+setopt pipefail
+
 log_it() {
 	local SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 	local LOG_LOCAL_DIR="$SCRIPT_DIR/.logs/updates"
@@ -13,10 +15,10 @@ log_it() {
 	fi
 	
 	{
-		set_ver
-		build_pkg
-		update_repo
-		install_sme
+		set_ver || exit $?
+		build_pkg || exit $?
+		update_repo || exit $?
+		install_sme || exit $?
 	} 2>&1 | tee -a "$LOG_LOCAL_DIR/$log_name" >> "$LOG_SYSTEM_DIR/$log_name"
 }
 
@@ -69,16 +71,23 @@ build_pkg() {
 		ARCH_BUILD="unavailable"
 	fi
 
-	if [[ "$ARCH_BUILD" == "failed" ]] && [[ "$TCP_BUILD" == "failed" ]]; then
-		echo "both builds failed exit code 1" && exit 1
+	if [[ "$TCP_BUILD" != "success" ]] && [[ "$ARCH_BUILD" != "success" ]]; then
+		echo "No package build succeeded (Termux: $TCP_BUILD, Arch: $ARCH_BUILD); skipping repository update and installation"
+		return 1
 	fi
 }
 
 update_repo() {
-	
+	local repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+	local commit_message="build: Termux ${TCP_BUILD}, Arch CLI ${ARCH_CLI_BUILD}, Arch GUI ${ARCH_GUI_BUILD}"
+	local deb_name="showmeeverything-cli_$(<"$repo_root/VERSION")_all.deb"
+
 	git pull || return
-	git add . || return
-	git commit -m "build: generated new packages" || return
+	git add -A -- . ':(exclude)showmeeverything-cli_*.deb' || return
+	if [[ "$TCP_BUILD" == "success" ]]; then
+		git add -- "$deb_name" || return
+	fi
+	git commit -m "$commit_message" || return
 	git push || return
 }
 
