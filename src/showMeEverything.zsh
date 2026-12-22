@@ -58,7 +58,7 @@ sme_clause() {
 
 sme_filter() {
     local pattern="${1:-}"
-    local tmp next status include_pattern exclude_pattern
+    local tmp next match_status include_pattern exclude_pattern
     local has_filters=0
     [[ -n "$pattern" ]] && has_filters=1
     (( ${#SME_INCLUDE_PATTERNS[@]} > 0 )) && has_filters=1
@@ -74,29 +74,29 @@ sme_filter() {
 
     if [ -n "$pattern" ]; then
         sme_clause 0 "$pattern" 1 < "$tmp" > "$next"
-        status=$?
-        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        match_status=$?
+        if (( match_status > 1 )); then rm -f -- "$tmp" "$next"; return "$match_status"; fi
         mv -- "$next" "$tmp"
     fi
     for include_pattern in "${SME_INCLUDE_PATTERNS[@]}"; do
         [ -z "$include_pattern" ] && continue
         sme_clause 0 "$include_pattern" 1 < "$tmp" > "$next"
-        status=$?
-        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        match_status=$?
+        if (( match_status > 1 )); then rm -f -- "$tmp" "$next"; return "$match_status"; fi
         mv -- "$next" "$tmp"
     done
     for exclude_pattern in "${SME_EXCLUDE_PATTERNS[@]}"; do
         [ -z "$exclude_pattern" ] && continue
         sme_clause 1 "$exclude_pattern" 1 < "$tmp" > "$next"
-        status=$?
-        if (( status > 1 )); then rm -f -- "$tmp" "$next"; return "$status"; fi
+        match_status=$?
+        if (( match_status > 1 )); then rm -f -- "$tmp" "$next"; return "$match_status"; fi
         mv -- "$next" "$tmp"
     done
 
     if [ -n "$pattern" ]; then
         sme_clause 0 "$pattern" < "$tmp"
-        status=$?
-        (( status > 1 )) && { rm -f -- "$tmp" "$next"; return "$status"; }
+        match_status=$?
+        (( match_status > 1 )) && { rm -f -- "$tmp" "$next"; return "$match_status"; }
     else
         cat "$tmp"
     fi

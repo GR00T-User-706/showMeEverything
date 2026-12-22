@@ -192,3 +192,81 @@ attempting to build Arch CLI package showMeEverything-cli
 ==> ERROR: Could not resolve all dependencies.
 Arch CLI build failed; skipping GUI build
 Already up to date.
+[main 7669d02] build: Termux success, Arch CLI failed, Arch GUI skipped
+ 5 files changed, 98 insertions(+), 11 deletions(-)
+To github.com:GR00T-User-706/showMeEverything.git
+   058c6cc..7669d02  main -> main
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  showmeeverything-cli
+1 upgraded, 0 newly installed, 0 to remove and 27 not upgraded.
+Need to get 0 B/28.9 kB of archives.
+After this operation, 108 kB disk space will be freed.
+Get:1 /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/showmeeverything-cli_3.8.0_all.deb showmeeverything-cli all 3.8.0 [28.9 kB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 172530 files and directories currently installed.)
+Preparing to unpack .../showmeeverything-cli_3.8.0_all.deb ...
+Unpacking showmeeverything-cli (3.8.0) over (3.7.1) ...
+dpkg: warning: unable to delete old directory '/data/data/com.termux/files/usr/lib/python3.14/site-packages/cli/filesystem_searches/__pycache__': Directory not empty
+Setting up showmeeverything-cli (3.8.0) ...
+Processing triggers for mandoc (1.14.6-8) ...
+SVF will synchronize metadata to version 3.8.0.
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/VERSION
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/src/config.zsh
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/showmeeverything-termux.yaml
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/cli/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/gui/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/man/smecli.1
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+SVF will record the current Git history boundary in /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/.semver-forge.toml; the version remains 3.8.0.
+current: 3.8.0
+next: 3.8.0
+impact: null
+commit_count: 1
+changed: False
+authorized: True
+synchronization: []
+changelog: null
+attempting to build Termux package showmeeverything
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+attempting to build Arch CLI package showMeEverything-cli
+==> Making package: showmeeverything-cli 3.8.0-1 (Tue Dec 22 03:48:46 2026)
+==> Checking runtime dependencies...
+==> Missing dependencies:
+  -> zsh
+  -> python
+==> ERROR: Could not resolve all dependencies.
+Arch CLI build failed; skipping GUI build
+Already up to date.
