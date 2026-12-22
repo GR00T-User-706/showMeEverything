@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.2]
+
+### Maintenance
+
+- new package version built minor bug fixed, package searches failing with search filter or PATTERN (b4c09602)
+
+
 ## [3.8.1]
 
 ### Fixes
