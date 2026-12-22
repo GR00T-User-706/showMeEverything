@@ -1,0 +1,120 @@
+SVF will synchronize metadata to version 3.8.0.
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/VERSION
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/src/config.zsh
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/showmeeverything-termux.yaml
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/cli/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/gui/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/man/smecli.1
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+SVF will record the current Git history boundary in /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/.semver-forge.toml; the version remains 3.8.0.
+current: 3.8.0
+next: 3.8.0
+impact: null
+commit_count: 0
+changed: False
+authorized: True
+synchronization: []
+changelog: null
+attempting to build Termux package showmeeverything
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+[E] Getting md5hash of source file "cli/__pycache__/config.cpython-314.pyc" failed with err:
+[Errno 13] Permission denied: 'cli/__pycache__/config.cpython-314.pyc'
+[E] create_data_tar failed
+[E] create_deb_package for the manifest "./showmeeverything-termux.yaml" failed with exit code "1"
+attempting to build Arch CLI package showMeEverything-cli
+==> Making package: showmeeverything-cli 3.8.0-1 (Fri Dec 18 09:32:51 2026)
+==> Checking runtime dependencies...
+==> Missing dependencies:
+  -> zsh
+  -> python
+==> ERROR: Could not resolve all dependencies.
+Arch CLI build failed; skipping GUI build
+both builds failed exit code 1
+SVF will synchronize metadata to version 3.8.0.
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/VERSION
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/src/config.zsh
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/showmeeverything-termux.yaml
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/cli/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/packaging/arch/gui/PKGBUILD
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+-
+  file: /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/man/smecli.1
+  old_version: 3.8.0
+  new_version: 3.8.0
+  changed: False
+SVF will record the current Git history boundary in /data/data/com.termux/files/home/Development/GR00T-USER-706/showMeEverything/.semver-forge.toml; the version remains 3.8.0.
+current: 3.8.0
+next: 3.8.0
+impact: null
+commit_count: 0
+changed: False
+authorized: True
+synchronization: []
+changelog: null
+attempting to build Termux package showmeeverything
+/data/data/com.termux/files/usr/bin/termux-create-package:1580: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("o" in clazz and "t" in perm and stat.S_ISVTX)
+/data/data/com.termux/files/usr/bin/termux-create-package:1578: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("u" in clazz and "s" in perm and stat.S_ISUID) & \
+/data/data/com.termux/files/usr/bin/termux-create-package:1579: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  ~("g" in clazz and "s" in perm and stat.S_ISGID) & \
+[E] Getting md5hash of source file "cli/__pycache__/config.cpython-314.pyc" failed with err:
+[Errno 13] Permission denied: 'cli/__pycache__/config.cpython-314.pyc'
+[E] create_data_tar failed
+[E] create_deb_package for the manifest "./showmeeverything-termux.yaml" failed with exit code "1"
+attempting to build Arch CLI package showMeEverything-cli
+==> Making package: showmeeverything-cli 3.8.0-1 (Fri Dec 18 09:38:44 2026)
+==> Checking runtime dependencies...
+==> Missing dependencies:
+  -> zsh
+  -> python
+==> ERROR: Could not resolve all dependencies.
+Arch CLI build failed; skipping GUI build
+both builds failed exit code 1
