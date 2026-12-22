@@ -256,13 +256,13 @@
 - document --type and pattern combinators in zsh help (1a54f54d)
 - enforce atomic fine-grained commit discipline (ccab4a8e)
 
-
+## SEMVER-FORGE OWNERSHIP INIT
+- THIS MARKES THE MOMENT SEMVER-FORGE TOOK OWNERSHIP OF GENERATING THIS FILE AND ITS CONTENTS
 All notable changes to **showMeEverything** are documented here.
 
 The repository-root VERSION file is the single source of truth for package versions.
 Release manifests and package metadata must stay synchronized with it.
 
-## [Unreleased]
 
 ### Added
 - Added optional package-manager selection flags (`--apt`, `--pacman`, `--dnf`, `--zypper`, and `--apk`) so package searches can target one backend when their output is being consumed by a specific package manager.
